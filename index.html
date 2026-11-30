@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>四年級改錯字練習</title>
+  <title>四年級國語文線上練習</title>
   <style>
     * {
       box-sizing: border-box;
@@ -24,7 +24,7 @@
     }
 
     .container {
-      max-width: 800px;
+      max-width: 850px;
       width: 100%;
     }
 
@@ -50,9 +50,31 @@
       color: #666;
     }
 
+    .section-block {
+      margin-bottom: 45px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      padding-left: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title.blue-bar {
+      border-left: 6px solid #4a90e2;
+    }
+
+    .section-title.green-bar {
+      border-left: 6px solid #38a169;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 20px;
     }
 
@@ -64,33 +86,28 @@
       background: #ffffff;
       text-decoration: none;
       color: #2c3e50;
-      padding: 28px 20px;
+      padding: 26px 20px;
       border-radius: 16px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
       border: 2px solid transparent;
       transition: all 0.25s ease;
-      position: relative;
-      overflow: hidden;
     }
 
     .card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 12px 24px rgba(74, 144, 226, 0.18);
-      border-color: #4a90e2;
     }
 
     .badge {
-      background-color: #e8f2fc;
-      color: #2b6cb0;
       font-size: 0.85rem;
       font-weight: bold;
       padding: 4px 12px;
       border-radius: 20px;
       margin-bottom: 12px;
+      transition: all 0.25s ease;
     }
 
     .card-title {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: bold;
       margin-bottom: 8px;
     }
@@ -100,13 +117,36 @@
       color: #888;
     }
 
-    .card:hover .badge {
+    /* 改錯字（藍色主題） */
+    .card.typo .badge {
+      background-color: #e8f2fc;
+      color: #2b6cb0;
+    }
+    .card.typo:hover {
+      box-shadow: 0 12px 24px rgba(74, 144, 226, 0.18);
+      border-color: #4a90e2;
+    }
+    .card.typo:hover .badge {
       background-color: #4a90e2;
       color: #ffffff;
     }
 
+    /* 課文文意測驗（綠色主題） */
+    .card.reading .badge {
+      background-color: #e6f6ec;
+      color: #276749;
+    }
+    .card.reading:hover {
+      box-shadow: 0 12px 24px rgba(56, 161, 105, 0.18);
+      border-color: #38a169;
+    }
+    .card.reading:hover .badge {
+      background-color: #38a169;
+      color: #ffffff;
+    }
+
     footer {
-      margin-top: 50px;
+      margin-top: 20px;
       text-align: center;
       font-size: 0.9rem;
       color: #888;
@@ -117,47 +157,93 @@
 
   <div class="container">
     <header>
-      <h1>✏️ 四年級改錯字練習</h1>
-      <p>請點選下方單元開始進行線上練習</p>
+      <h1>📚 四年級國語文線上練習</h1>
+      <p>請選擇下方練習項目與單元開始作答</p>
     </header>
 
-    <main class="grid">
-      <a href="G4A07改錯字.html" class="card">
-        <span class="badge">單元 07</span>
-        <div class="card-title">G4A07 改錯字</div>
-        <div class="card-sub">點擊開始練習 →</div>
-      </a>
+    <!-- 區塊一：改錯字練習 -->
+    <section class="section-block">
+      <h2 class="section-title blue-bar">✏️ 改錯字練習</h2>
+      <div class="grid">
+        <a href="G4A07改錯字.html" class="card typo">
+          <span class="badge">第 07 課</span>
+          <div class="card-title">G4A07 改錯字</div>
+          <div class="card-sub">點擊開始練習 →</div>
+        </a>
 
-      <a href="G4A08改錯字.html" class="card">
-        <span class="badge">單元 08</span>
-        <div class="card-title">G4A08 改錯字</div>
-        <div class="card-sub">點擊開始練習 →</div>
-      </a>
+        <a href="G4A08改錯字.html" class="card typo">
+          <span class="badge">第 08 課</span>
+          <div class="card-title">G4A08 改錯字</div>
+          <div class="card-sub">點擊開始練習 →</div>
+        </a>
 
-      <a href="G4A09改錯字_2-v3.html" class="card">
-        <span class="badge">單元 09</span>
-        <div class="card-title">G4A09 改錯字</div>
-        <div class="card-sub">點擊開始練習 →</div>
-      </a>
+        <a href="G4A09改錯字_2-v3.html" class="card typo">
+          <span class="badge">第 09 課</span>
+          <div class="card-title">G4A09 改錯字</div>
+          <div class="card-sub">點擊開始練習 →</div>
+        </a>
 
-      <a href="G4A10改錯字.html" class="card">
-        <span class="badge">單元 10</span>
-        <div class="card-title">G4A10 改錯字</div>
-        <div class="card-sub">點擊開始練習 →</div>
-      </a>
+        <a href="G4A10改錯字.html" class="card typo">
+          <span class="badge">第 10 課</span>
+          <div class="card-title">G4A10 改錯字</div>
+          <div class="card-sub">點擊開始練習 →</div>
+        </a>
 
-      <a href="G4A11改錯字.html" class="card">
-        <span class="badge">單元 11</span>
-        <div class="card-title">G4A11 改錯字</div>
-        <div class="card-sub">點擊開始練習 →</div>
-      </a>
+        <a href="G4A11改錯字.html" class="card typo">
+          <span class="badge">第 11 課</span>
+          <div class="card-title">G4A11 改錯字</div>
+          <div class="card-sub">點擊開始練習 →</div>
+        </a>
 
-      <a href="G4A12改錯字.html" class="card">
-        <span class="badge">單元 12</span>
-        <div class="card-title">G4A12 改錯字</div>
-        <div class="card-sub">點擊開始練習 →</div>
-      </a>
-    </main>
+        <a href="G4A12改錯字.html" class="card typo">
+          <span class="badge">第 12 課</span>
+          <div class="card-title">G4A12 改錯字</div>
+          <div class="card-sub">點擊開始練習 →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 區塊二：課文文意測驗 -->
+    <section class="section-block">
+      <h2 class="section-title green-bar">📖 課文文意測驗</h2>
+      <div class="grid">
+        <a href="G4A07課文文意測驗.html" class="card reading">
+          <span class="badge">第 07 課</span>
+          <div class="card-title">G4A07 課文文意測驗</div>
+          <div class="card-sub">點擊開始測驗 →</div>
+        </a>
+
+        <a href="G4A08課文文意測驗.html" class="card reading">
+          <span class="badge">第 08 課</span>
+          <div class="card-title">G4A08 課文文意測驗</div>
+          <div class="card-sub">點擊開始測驗 →</div>
+        </a>
+
+        <a href="G4A09課文文意測驗.html" class="card reading">
+          <span class="badge">第 09 課</span>
+          <div class="card-title">G4A09 課文文意測驗</div>
+          <div class="card-sub">點擊開始測驗 →</div>
+        </a>
+
+        <a href="G4A10課文文意測驗.html" class="card reading">
+          <span class="badge">第 10 課</span>
+          <div class="card-title">G4A10 課文文意測驗</div>
+          <div class="card-sub">點擊開始測驗 →</div>
+        </a>
+
+        <a href="G4A11課文文意測驗.html" class="card reading">
+          <span class="badge">第 11 課</span>
+          <div class="card-title">G4A11 課文文意測驗</div>
+          <div class="card-sub">點擊開始測驗 →</div>
+        </a>
+
+        <a href="G4A12課文文意測驗.html" class="card reading">
+          <span class="badge">第 12 課</span>
+          <div class="card-title">G4A12 課文文意測驗</div>
+          <div class="card-sub">點擊開始測驗 →</div>
+        </a>
+      </div>
+    </section>
 
     <footer>
       115 學年度國語文數位練習資源
