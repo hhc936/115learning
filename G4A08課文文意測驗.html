@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第八課 平凡的大俠 互動測驗</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hero: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans flex flex-col">
+
+  <!-- 頂部導覽與進度 Bar -->
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🦸‍♂️</span>
+        <h1 class="font-bold text-lg text-slate-900 hidden sm:block">第八課 平凡的大俠</h1>
+      </div>
+      
+      <!-- 右上角數據與進度 -->
+      <div class="flex items-center gap-4 text-sm font-semibold">
+        <div class="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full flex items-center gap-1 border border-emerald-200">
+          <i class="fa-solid fa-trophy text-emerald-600"></i>
+          得分: <span id="current-score" class="text-emerald-700 text-base font-bold">0</span>
+        </div>
+        <div class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="fa-solid fa-list-check text-slate-500"></i>
+          進度: <span id="progress-text" class="text-slate-800">0 / 20</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 進度條 -->
+    <div class="w-full bg-slate-100 h-1.5">
+      <div id="progress-bar" class="bg-emerald-500 h-1.5 transition-all duration-300 w-0"></div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-3xl mx-auto px-4 py-8 flex-1 w-full">
+    
+    <!-- 歡迎/開始畫面 -->
+    <div id="welcome-card" class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 text-center my-6">
+      <div class="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl border border-emerald-100">
+        ☔
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">第八課 平凡的大俠</h2>
+      <p class="text-slate-600 mb-6">準備好檢驗你的學習成果了嗎？共計 20 題選擇題，請仔細作答！</p>
+      <button onclick="quizApp.startQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200">
+        開始線上測驗 <i class="fa-solid fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+
+    <!-- 測驗進行區 -->
+    <div id="quiz-card" class="hidden space-y-6">
+      
+      <!-- 題目卡片 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 relative">
+        <div class="flex items-center justify-between mb-4">
+          <span id="question-number" class="bg-emerald-50 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-200">
+            第 1 題
+          </span>
+          <span class="text-xs text-slate-400 font-medium">難易度：中</span>
+        </div>
+        
+        <h3 id="question-text" class="text-lg font-bold text-slate-800 leading-relaxed mb-6">
+          題目載入中...
+        </h3>
+
+        <!-- 選項列表 -->
+        <div id="options-container" class="space-y-3">
+          <!-- 動態載入選項 -->
+        </div>
+
+        <!-- 即時反饋訊息區 -->
+        <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border flex items-start gap-3">
+          <div id="feedback-icon" class="text-xl mt-0.5"></div>
+          <div>
+            <h4 id="feedback-title" class="font-bold text-sm"></h4>
+            <p id="feedback-desc" class="text-sm mt-0.5"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下一題按鈕 -->
+      <div class="flex justify-end">
+        <button id="next-btn" onclick="quizApp.nextQuestion()" class="hidden bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 px-6 rounded-xl transition-all shadow">
+          下一題 <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 結算畫面 -->
+    <div id="result-card" class="hidden space-y-8">
+      
+      <!-- 總分卡片 -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 text-center">
+        <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl border border-emerald-100">
+          🎯
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800">測驗完成！</h2>
+        
+        <div class="my-6">
+          <div class="text-5xl font-black text-emerald-600 mb-2">
+            <span id="final-score">0</span> <span class="text-2xl text-slate-400 font-normal">/ 100 分</span>
+          </div>
+          <p id="accuracy-text" class="text-sm text-slate-500">答對題數：0 / 20</p>
+        </div>
+
+        <!-- 客製評語 -->
+        <div id="comment-box" class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 max-w-md mx-auto mb-6">
+          <h4 id="comment-title" class="font-bold text-emerald-900 mb-1">評語載入中</h4>
+          <p id="comment-desc" class="text-sm text-emerald-800"></p>
+        </div>
+
+        <button onclick="quizApp.restartQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition-all">
+          <i class="fa-solid fa-rotate-right mr-2"></i>重新測驗
+        </button>
+      </div>
+
+      <!-- 錯題檢討區 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+        <div class="flex items-center gap-2 mb-4 border-b pb-3">
+          <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+          <h3 class="font-bold text-lg text-slate-800">本次測驗錯題檢討</h3>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- 動態載入錯題 -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    第八課 平凡的大俠 互動線上測驗
+  </footer>
+
+  <script>
+    // 題目資料庫（已更新第12題答案為困惑不解）
+    const quizData = [
+      {
+        question: "根據平凡的大俠一課，「就在我不知所措的時候，有個大姐姐撐著一把傘經過」其中「不知所措」是代表當時主角的心情如何？",
+        options: ["鎮靜", "慌張", "興奮", "悲傷"],
+        answer: 1
+      },
+      {
+        question: "根據平凡的大俠一課，主角放學時的天氣如何？",
+        options: ["陽光普照", "陰晴不定", "突然下起大雨", "細雨綿綿"],
+        answer: 2
+      },
+      {
+        question: "根據平凡的大俠一課，大姐姐從背包裡拿出什麼東西給主角？",
+        options: ["一把雨傘", "一串鑰匙", "一件雨衣", "一本繪本"],
+        answer: 0
+      },
+      {
+        question: "根據平凡的大俠一課，下面哪一個不是主角所看見的雨中即景？",
+        options: ["很多人在騎樓下躲雨", "有的人拿出雨傘離開騎樓", "在騎樓下躲雨的人一個一個走了", "雨很快就停了"],
+        answer: 3
+      },
+      {
+        question: "根據平凡的大俠一課，媽媽問主角為什麼陽臺多了一把紅色的雨傘？這讓主角想起什麼？",
+        options: ["一位行動不便的老人", "一位熱心的大哥哥", "一位好心的大姐姐", "一位調皮的小弟弟"],
+        answer: 2
+      },
+      {
+        question: "根據平凡的大俠一課，大姐姐說「江湖救急，義所當為」，這句話是什麼含意？",
+        options: ["在別人遇到困難時，置之不理", "在別人碰到不公平的事，幫他主持公道", "在別人遇到危急的狀況時，不給予援助", "在別人遇到困難時，伸出援手幫助"],
+        answer: 3
+      },
+      {
+        question: "根據平凡的大俠一課，「江湖救急，義所當為」是哪一種表現？",
+        options: ["尊重", "禮貌", "勇敢", "誠實"],
+        answer: 2
+      },
+      {
+        question: "根據平凡的大俠一課，下面哪一個語詞是形容踩過水花、走路的聲音？",
+        options: ["轟隆轟隆", "叭噠叭噠", "嘩啦嘩啦", "劈里啪啦"],
+        answer: 1
+      },
+      {
+        question: "根據平凡的大俠一課，下面哪一個敘述不正確？",
+        options: ["早上主角去上學時沒有帶雨傘", "主角覺得借他雨傘的大姐姐很熱心", "放學時，主角和其他人在騎樓下躲雨", "大姐姐以「過客」形容自己幫助主角的行為"],
+        answer: 3
+      },
+      {
+        question: "根據平凡的大俠一課，可以得知大姐姐具有什麼特質？",
+        options: ["樂觀進取", "仗義直言", "熱心助人", "自私自利"],
+        answer: 2
+      },
+      {
+        question: "根據平凡的大俠一課，將上面的敘述依照課文內容先後排列：\n（甲、大姐姐撐傘經過，拿出傘給主角，說：「江湖救急，義所當為」／乙、放在陽臺上的紅雨傘，讓主角想起大姐姐和她說的話／丙、放學時下大雨，主角在騎樓下躲雨，但天色漸黑，雨卻未停／丁、主角覺得大姐姐帥氣的背影，就像電影裡的大俠）",
+        options: ["甲乙丙丁", "乙丙甲丁", "乙甲丁丙", "丙乙甲丁"],
+        answer: 3
+      },
+      {
+        question: "根據平凡的大俠一課，當大姐姐拿出一把紅色雨傘交給主角時，下面哪一個語詞適合用來形容當下主角的反應？",
+        options: ["感激涕零", "恍然大悟", "困惑不解", "手足舞蹈"],
+        answer: 2
+      },
+      {
+        question: "根據平凡的大俠一課，大姐姐脫口而出說了：「江湖救急，義所當為呀！」可以推論大姐姐是在什麼情形下說出這句話？",
+        options: ["再三思考", "不加思索", "猶豫許久", "怒氣沖沖"],
+        answer: 1
+      },
+      {
+        question: "根據平凡的大俠一課，下面哪一個行為符合大姐姐所說的「江湖救急，義所當為」？",
+        options: ["檢舉路上的違規停車", "待人親切有禮", "將撿到的鋸款留在身邊", "看見老婆婆跌倒，趕緊扶她起來"],
+        answer: 3
+      },
+      {
+        question: "根據平凡的大俠一課，主角怎麼描述大姐姐在幫助他後離開的背影？",
+        options: ["消失在人群", "像電影裡的大俠", "快樂的哼著歌", "垂頭喪氣的走了"],
+        answer: 1
+      },
+      {
+        question: "在平凡的大俠一課中，作者為什麼把大姐姐的背影比喻成「電影裡的大俠」？",
+        options: ["她穿著紅衣服很特別，像電影中的人物", "她在別人需要幫助時，主動出手相助", "她走路和回頭的動作，像電影慢動作重播", "她講話很有說服力，讓人一聽就被說服"],
+        answer: 1
+      },
+      {
+        question: "在平凡的大俠一課中，作者站在騎樓下看著大雨，又看著躲雨的人一個個走了，心裡覺得「不知所措」的原因是什麼？",
+        options: ["他忘了帶傘，又不知道雨什麼時候會停", "外面天太黑了，他擔心自己會迷路", "他身上的書包太重，走路時非常吃力", "他怕媽媽責備，所以不敢自己回家"],
+        answer: 0
+      },
+      {
+        question: "課文題目叫做平凡的大俠，其中「平凡」和「大俠」合在一起，最主要想表達什麼？",
+        options: ["會幫助別人的人，一定都受過專業訓練", "只有冒著危險救人，才算真正的大俠", "值得敬佩的人，不一定有特別的身分", "只有做出很厲害的大事，才算真正的大俠"],
+        answer: 2
+      },
+      {
+        question: "在平凡的大俠一課中，作者把大姐姐的幫助寫得像電影畫面，最主要想呈現什麼效果？",
+        options: ["讓大姐姐在故事裡變得更神秘", "讓故事變得複雜，不容易理解", "讓讀者覺得這個故事像童話故事", "讓大姐姐助人的舉動更生動"],
+        answer: 3
+      },
+      {
+        question: "老師要同學們分享讀完平凡的大俠後學到的事，下面哪一位同學的說法最貼切？",
+        options: [
+          "小瑩：我覺得真正了不起的人，一定要很有名", 
+          "小雪：我覺得別人遇到困難時，能幫忙的話可以幫一下", 
+          "小智：我覺得幫助別人前，要先確認會不會得到回報", 
+          "小剛：就算情況很危險，為了得到稱讚，也一定要幫忙"
+        ],
+        answer: 1
+      }
+    ];
+
+    // 測驗應用程式邏輯
+    class QuizApp {
+      constructor(questions) {
+        this.questions = questions;
+        this.currentIndex = 0;
+        this.score = 0;
+        this.userAnswers = [];
+        this.optionPrefixes = ['A', 'B', 'C', 'D'];
+      }
+
+      startQuiz() {
+        this.currentIndex = 0;
+        this.score = 0;
+        this.userAnswers = new Array(this.questions.length).fill(null);
+
+        document.getElementById('welcome-card').classList.add('hidden');
+        document.getElementById('result-card').classList.add('hidden');
+        document.getElementById('quiz-card').classList.remove('hidden');
+
+        this.updateHeaderUI();
+        this.renderQuestion();
+      }
+
+      updateHeaderUI() {
+        document.getElementById('current-score').innerText = this.score;
+        document.getElementById('progress-text').innerText = `${this.currentIndex + 1} / ${this.questions.length}`;
+        
+        const progressPct = ((this.currentIndex + 1) / this.questions.length) * 100;
+        document.getElementById('progress-bar').style.width = `${progressPct}%`;
+      }
+
+      renderQuestion() {
+        const q = this.questions[this.currentIndex];
+        
+        document.getElementById('question-number').innerText = `第 ${this.currentIndex + 1} 題 / 共 ${this.questions.length} 題`;
+        
+        const formattedQuestion = q.question.replace(/\n/g, '<br>');
+        document.getElementById('question-text').innerHTML = formattedQuestion;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        document.getElementById('feedback-box').classList.add('hidden');
+        document.getElementById('next-btn').classList.add('hidden');
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `option-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-150 flex items-start gap-3 group`;
+          btn.onclick = () => this.selectOption(idx);
+          btn.id = `opt-btn-${idx}`;
+
+          btn.innerHTML = `
+            <span class="opt-prefix inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-600 group-hover:border-emerald-500 group-hover:text-emerald-600 shrink-0">
+              ${this.optionPrefixes[idx]}
+            </span>
+            <span class="text-slate-700 font-medium text-base pt-0.5 leading-snug">${opt}</span>
+          `;
+          container.appendChild(btn);
+        });
+      }
+
+      selectOption(selectedIndex) {
+        if (this.userAnswers[this.currentIndex] !== null) return;
+
+        const q = this.questions[this.currentIndex];
+        const isCorrect = selectedIndex === q.answer;
+        
+        this.userAnswers[this.currentIndex] = selectedIndex;
+
+        const pointsPerQuestion = 100 / this.questions.length;
+        if (isCorrect) {
+          this.score = Math.round(this.score + pointsPerQuestion);
+          document.getElementById('current-score').innerText = this.score;
+        }
+
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-emerald-50', 'hover:border-emerald-300');
+          
+          if (idx === q.answer) {
+            btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 flex items-start gap-3';
+            const prefix = btn.querySelector('.opt-prefix');
+            prefix.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500 text-white text-sm font-bold shrink-0';
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50/60 flex items-start gap-3';
+            const prefix = btn.querySelector('.opt-prefix');
+            prefix.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-500 text-white text-sm font-bold shrink-0';
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDesc = document.getElementById('feedback-desc');
+
+        feedbackBox.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackBox.className = 'mt-6 p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 flex items-start gap-3';
+          feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+          feedbackTitle.innerText = '答對了！非常棒！';
+          feedbackDesc.innerText = `正確解答為：(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+        } else {
+          feedbackBox.className = 'mt-6 p-4 rounded-xl border bg-rose-50 border-rose-200 text-rose-800 flex items-start gap-3';
+          feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+          feedbackTitle.innerText = '答錯了，再接再厲！';
+          feedbackDesc.innerText = `正確解答為：(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.classList.remove('hidden');
+        if (this.currentIndex === this.questions.length - 1) {
+          nextBtn.innerHTML = '查看測驗結果 <i class="fa-solid fa-square-poll-vertical ml-1"></i>';
+        } else {
+          nextBtn.innerHTML = '下一題 <i class="fa-solid fa-chevron-right ml-1"></i>';
+        }
+      }
+
+      nextQuestion() {
+        if (this.currentIndex < this.questions.length - 1) {
+          this.currentIndex++;
+          this.updateHeaderUI();
+          this.renderQuestion();
+        } else {
+          this.showResults();
+        }
+      }
+
+      showResults() {
+        document.getElementById('quiz-card').classList.add('hidden');
+        document.getElementById('result-card').classList.remove('hidden');
+
+        let correctCount = 0;
+        const wrongQuestions = [];
+
+        this.userAnswers.forEach((ans, idx) => {
+          if (ans === this.questions[idx].answer) {
+            correctCount++;
+          } else {
+            wrongQuestions.push({
+              questionNum: idx + 1,
+              data: this.questions[idx],
+              userAns: ans
+            });
+          }
+        });
+
+        const finalScore = correctCount === this.questions.length ? 100 : Math.round((correctCount / this.questions.length) * 100);
+
+        document.getElementById('final-score').innerText = finalScore;
+        document.getElementById('accuracy-text').innerText = `答對題數：${correctCount} / ${this.questions.length}`;
+
+        const commentTitle = document.getElementById('comment-title');
+        const commentDesc = document.getElementById('comment-desc');
+
+        if (finalScore === 100) {
+          commentTitle.innerText = '🌟 太厲害了！真正的正義大俠！';
+          commentDesc.innerText = '你對《平凡的大俠》課文內容瞭若指掌，完全掌握了熱心助人的精神與細節！';
+        } else if (finalScore >= 80) {
+          commentTitle.innerText = '🦸‍♂️ 優秀的熱心小助手！';
+          commentDesc.innerText = '觀念非常清晰，大部分題目都難不倒你！再複習一下錯題就更完美囉！';
+        } else if (finalScore >= 60) {
+          commentTitle.innerText = '🌱 充滿潛力的過客！';
+          commentDesc.innerText = '基本內容有掌握，不過有些細節容易混淆，快看看底下的錯題檢討進行補強吧！';
+        } else {
+          commentTitle.innerText = '💪 失敗為成功之母！';
+          commentDesc.innerText = '不要灰心！多讀幾次課文，並透過錯題檢討重新釐清，下一次一定能拿高分！';
+        }
+
+        const reviewList = document.getElementById('review-list');
+        reviewList.innerHTML = '';
+
+        if (wrongQuestions.length === 0) {
+          reviewList.innerHTML = `
+            <div class="text-center py-6 text-emerald-600 bg-emerald-50 rounded-xl border border-emerald-100">
+              <i class="fa-solid fa-award text-3xl mb-2"></i>
+              <p class="font-bold">太讚了！本次測驗沒有任何錯題！</p>
+            </div>
+          `;
+        } else {
+          wrongQuestions.forEach(item => {
+            const q = item.data;
+            const userChoice = item.userAns !== null ? `(${this.optionPrefixes[item.userAns]}) ${q.options[item.userAns]}` : '未作答';
+            const correctChoice = `(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-2';
+            itemDiv.innerHTML = `
+              <div class="flex justify-between items-start">
+                <span class="font-bold text-slate-800 text-base">第 ${item.questionNum} 題</span>
+              </div>
+              <p class="text-slate-700 font-medium">${q.question.replace(/\n/g, '<br>')}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200/80">
+                <div class="bg-rose-100/70 text-rose-800 p-2.5 rounded-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-xmark text-rose-500"></i>
+                  <span><strong>你的選擇：</strong> ${userChoice}</span>
+                </div>
+                <div class="bg-emerald-100/70 text-emerald-800 p-2.5 rounded-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600"></i>
+                  <span><strong>正確答案：</strong> ${correctChoice}</span>
+                </div>
+              </div>
+            `;
+            reviewList.appendChild(itemDiv);
+          });
+        }
+      }
+
+      restartQuiz() {
+        this.startQuiz();
+      }
+    }
+
+    const quizApp = new QuizApp(quizData);
+  </script>
+</body>
+</html>

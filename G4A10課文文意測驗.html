@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第十課 海中的熱帶雨林 互動測驗</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans flex flex-col">
+
+  <!-- 頂部導覽與進度 Bar -->
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🪸</span>
+        <h1 class="font-bold text-lg text-slate-900 hidden sm:block">第十課 海中的熱帶雨林</h1>
+      </div>
+      
+      <!-- 右上角數據與進度 -->
+      <div class="flex items-center gap-4 text-sm font-semibold">
+        <div class="bg-sky-50 text-sky-800 px-3 py-1 rounded-full flex items-center gap-1 border border-sky-200">
+          <i class="fa-solid fa-trophy text-sky-600"></i>
+          得分: <span id="current-score" class="text-sky-700 text-base font-bold">0</span>
+        </div>
+        <div class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="fa-solid fa-list-check text-slate-500"></i>
+          進度: <span id="progress-text" class="text-slate-800">0 / 19</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 進度條 -->
+    <div class="w-full bg-slate-100 h-1.5">
+      <div id="progress-bar" class="bg-sky-500 h-1.5 transition-all duration-300 w-0"></div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-3xl mx-auto px-4 py-8 flex-1 w-full">
+    
+    <!-- 歡迎/開始畫面 -->
+    <div id="welcome-card" class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 text-center my-6">
+      <div class="w-20 h-20 bg-sky-50 text-sky-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl border border-sky-100">
+        🐠
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">第十課 海中的熱帶雨林</h2>
+      <p class="text-slate-600 mb-6">準備好檢驗你的學習成果了嗎？共計 19 題選擇題，請仔細作答！</p>
+      <button onclick="quizApp.startQuiz()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200">
+        開始線上測驗 <i class="fa-solid fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+
+    <!-- 測驗進行區 -->
+    <div id="quiz-card" class="hidden space-y-6">
+      
+      <!-- 題目卡片 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 relative">
+        <div class="flex items-center justify-between mb-4">
+          <span id="question-number" class="bg-sky-50 text-sky-800 text-xs font-bold px-2.5 py-1 rounded-md border border-sky-200">
+            第 1 題
+          </span>
+          <span class="text-xs text-slate-400 font-medium">難易度：中</span>
+        </div>
+        
+        <h3 id="question-text" class="text-lg font-bold text-slate-800 leading-relaxed mb-6">
+          題目載入中...
+        </h3>
+
+        <!-- 選項列表 -->
+        <div id="options-container" class="space-y-3">
+          <!-- 動態載入選項 -->
+        </div>
+
+        <!-- 即時反饋訊息區 -->
+        <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border flex items-start gap-3">
+          <div id="feedback-icon" class="text-xl mt-0.5"></div>
+          <div>
+            <h4 id="feedback-title" class="font-bold text-sm"></h4>
+            <p id="feedback-desc" class="text-sm mt-0.5"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下一題按鈕 -->
+      <div class="flex justify-end">
+        <button id="next-btn" onclick="quizApp.nextQuestion()" class="hidden bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 px-6 rounded-xl transition-all shadow">
+          下一題 <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 結算畫面 -->
+    <div id="result-card" class="hidden space-y-8">
+      
+      <!-- 總分卡片 -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 text-center">
+        <div class="w-16 h-16 bg-sky-50 text-sky-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl border border-sky-100">
+          🎯
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800">測驗完成！</h2>
+        
+        <div class="my-6">
+          <div class="text-5xl font-black text-sky-600 mb-2">
+            <span id="final-score">0</span> <span class="text-2xl text-slate-400 font-normal">/ 100 分</span>
+          </div>
+          <p id="accuracy-text" class="text-sm text-slate-500">答對題數：0 / 19</p>
+        </div>
+
+        <!-- 客製評語 -->
+        <div id="comment-box" class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 max-w-md mx-auto mb-6">
+          <h4 id="comment-title" class="font-bold text-sky-900 mb-1">評語載入中</h4>
+          <p id="comment-desc" class="text-sm text-sky-800"></p>
+        </div>
+
+        <button onclick="quizApp.restartQuiz()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition-all">
+          <i class="fa-solid fa-rotate-right mr-2"></i>重新測驗
+        </button>
+      </div>
+
+      <!-- 錯題檢討區 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+        <div class="flex items-center gap-2 mb-4 border-b pb-3">
+          <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+          <h3 class="font-bold text-lg text-slate-800">本次測驗錯題檢討</h3>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- 動態載入錯題 -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    第十課 海中的熱帶雨林 互動線上測驗
+  </footer>
+
+  <script>
+    // 題目資料庫
+    const quizData = [
+      {
+        id: "05072680",
+        question: "根據海中的熱帶雨林一課，下面哪一項人類活動不會對珊瑚礁造成傷害？",
+        options: ["過度捕撈", "浮潛時不破壞環境", "隨意丟棄垃圾", "排放廢水"],
+        answer: 1
+      },
+      {
+        id: "05072681",
+        question: "甲、珊瑚礁是許多珊瑚聚集形成，珊瑚則是由成千上萬的珊瑚蟲所形成\n乙、海水溫度過高，珊瑚白化而漸漸死去\n丙、珊瑚礁和一百萬種以上的動植物生存息息相關，而有「海洋熱帶雨林」之稱\n丁、人類親近海洋，也要保護海洋，知道海洋活動規範\n根據海中的熱帶雨林一課，將上面的敘述依照課文內容先後排列：",
+        options: ["甲乙丙丁", "乙丁丙甲", "丙甲乙丁", "丙甲丁乙"],
+        answer: 2
+      },
+      {
+        id: "05072682",
+        question: "根據海中的熱帶雨林一課，下面哪一個地方是臺灣珊瑚礁最密集的地區之一？",
+        options: ["淡水河", "玉山國家公園", "蘇澳", "綠島"],
+        answer: 3
+      },
+      {
+        id: "05072683",
+        question: "根據海中的熱帶雨林一課，海水溫度長期過高時，珊瑚的外表會呈現什麼顏色？",
+        options: ["綠色", "白色", "黃色", "紅色"],
+        answer: 1
+      },
+      {
+        id: "05072684",
+        question: "根據海中的熱帶雨林一課，可以知道珊瑚礁有什麼特點而成為許多魚類、海星等海洋生物養育下一代的好地方？",
+        options: ["有足夠的食物", "沒有縫隙", "海洋生物無法藏身", "有美麗的顏色"],
+        answer: 0
+      },
+      {
+        id: "05072685",
+        question: "根據海中的熱帶雨林一課，下面有關珊瑚的敘述，哪一個選項錯誤？",
+        options: ["由成千上萬隻珊瑚蟲所形成", "許多珊瑚聚集形成珊瑚礁", "珊瑚長得像樹枝，所以是植物", "健康的珊瑚有美麗的顏色"],
+        answer: 2
+      },
+      {
+        id: "05072686",
+        question: "根據海中的熱帶雨林一課，為什麼健康的珊瑚有美麗的顏色？",
+        options: ["是生長在珊瑚礁裡海洋生物的顏色", "與生俱來的", "人類在其外表塗上顏色", "是住在珊瑚蟲體內海藻的顏色"],
+        answer: 3
+      },
+      {
+        id: "05072687",
+        question: "根據海中的熱帶雨林一課，珊瑚礁為什麼有「海洋熱帶雨林」之稱？",
+        options: ["生長在寒冷的氣候", "在海洋中的面積很大", "是海洋中孕育最多生物種類的地方", "生長環境適合植物生長"],
+        answer: 2
+      },
+      {
+        id: "05072688",
+        question: "根據海中的熱帶雨林一課，什麼是愛好海洋活動的人最喜歡的景觀？",
+        options: ["夕陽", "海天一色的美景", "繽紛的海底世界", "特殊的海島地形"],
+        answer: 2
+      },
+      {
+        id: "05072689",
+        question: "根據海中的熱帶雨林一課，是什麼原因使珊瑚「白化」？",
+        options: ["海水溫度過高", "人類亂丟垃圾", "海水溫度過低", "珊瑚蟲體內的海藻增加"],
+        answer: 0
+      },
+      {
+        id: "05072690",
+        question: "根據海中的熱帶雨林一課，在海洋活動時要遵守什麼規範？",
+        options: ["在浮潛時採集海洋生物", "把海底生物帶回家養", "在珊瑚礁活動時任意丟垃圾", "使用「海洋友善」的防晒用品"],
+        answer: 3
+      },
+      {
+        id: "05072691",
+        question: "根據海中的熱帶雨林一課，珊瑚礁生態面臨危機，這給予我們什麼省思？",
+        options: ["這是大自然的正常現象", "保護海洋生態的重要性", "人類的活動不會影響自然環境", "全球暖化對自然環境沒有影響"],
+        answer: 1
+      },
+      {
+        id: "05072692",
+        question: "根據海中的熱帶雨林一課，下面哪一項不是海水溫度長期過高對珊瑚所造成的影響？",
+        options: ["顏色愈加鮮豔", "使珊瑚白化", "珊瑚蟲失去體內的海藻", "珊瑚會逐漸死亡"],
+        answer: 0
+      },
+      {
+        id: "05072693",
+        question: "根據海中的熱帶雨林一課，為什麼珊瑚是動物而非植物？",
+        options: ["色彩豐富", "有其他動物藏身", "由很多隻珊瑚蟲組成", "可以到處移動"],
+        answer: 2
+      },
+      {
+        id: "05072694",
+        question: "根據海中的熱帶雨林一課，為了保有健康的珊瑚礁，我們可以怎麼做？",
+        options: ["不食用珊瑚礁生物", "使用具有汙染性的防晒用品", "濫捕海洋生物", "浮潛時，傷害海洋生物"],
+        answer: 0
+      },
+      {
+        id: "05072695",
+        question: "在海中的熱帶雨林一課中，如果人類持續排放汙染物，讓海水溫度升高，最可能造成什麼結果？",
+        options: ["珊瑚的顏色更鮮豔", "珊瑚白化現象加劇", "海洋生物數量增加", "珊瑚礁面積擴大"],
+        answer: 1
+      },
+      {
+        id: "05072696",
+        question: "在海中的熱帶雨林一課中，海洋生物選擇在珊瑚礁附近生活，主要是因為那裡能提供什麼？",
+        options: ["更大的活動空間", "避免自己被染色", "躲藏保護和食物來源", "更高的海水溫度"],
+        answer: 2
+      },
+      {
+        id: "05072697",
+        question: "如果要為海中的熱帶雨林一課換一個新標題，下面哪個最適合？",
+        options: ["珊瑚礁的形成與危機", "五彩繽紛的海底世界", "潛水活動安全守則", "海洋動物圖鑑"],
+        answer: 0
+      },
+      {
+        id: "05072698",
+        question: "根據海中的熱帶雨林一課的內容，作者想傳達什麼想法？",
+        options: ["描寫海洋的美麗景色", "介紹各種潛水活動的樂趣", "比較不同海島的環境特色", "說明珊瑚礁的重要性並呼籲保護"],
+        answer: 3
+      }
+    ];
+
+    // 測驗應用程式邏輯
+    class QuizApp {
+      constructor(questions) {
+        this.questions = questions;
+        this.currentIndex = 0;
+        this.score = 0;
+        this.userAnswers = [];
+        this.optionPrefixes = ['A', 'B', 'C', 'D'];
+      }
+
+      startQuiz() {
+        this.currentIndex = 0;
+        this.score = 0;
+        this.userAnswers = new Array(this.questions.length).fill(null);
+
+        document.getElementById('welcome-card').classList.add('hidden');
+        document.getElementById('result-card').classList.add('hidden');
+        document.getElementById('quiz-card').classList.remove('hidden');
+
+        this.updateHeaderUI();
+        this.renderQuestion();
+      }
+
+      updateHeaderUI() {
+        document.getElementById('current-score').innerText = this.score;
+        document.getElementById('progress-text').innerText = `${this.currentIndex + 1} / ${this.questions.length}`;
+        
+        const progressPct = ((this.currentIndex + 1) / this.questions.length) * 100;
+        document.getElementById('progress-bar').style.width = `${progressPct}%`;
+      }
+
+      renderQuestion() {
+        const q = this.questions[this.currentIndex];
+        
+        document.getElementById('question-number').innerText = `第 ${this.currentIndex + 1} 題 / 共 ${this.questions.length} 題`;
+        
+        const formattedQuestion = q.question.replace(/\n/g, '<br>');
+        document.getElementById('question-text').innerHTML = formattedQuestion;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        document.getElementById('feedback-box').classList.add('hidden');
+        document.getElementById('next-btn').classList.add('hidden');
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `option-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 transition-all duration-150 flex items-start gap-3 group`;
+          btn.onclick = () => this.selectOption(idx);
+          btn.id = `opt-btn-${idx}`;
+
+          btn.innerHTML = `
+            <span class="opt-prefix inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-600 group-hover:border-sky-500 group-hover:text-sky-600 shrink-0">
+              ${this.optionPrefixes[idx]}
+            </span>
+            <span class="text-slate-700 font-medium text-base pt-0.5 leading-snug">${opt}</span>
+          `;
+          container.appendChild(btn);
+        });
+      }
+
+      selectOption(selectedIndex) {
+        if (this.userAnswers[this.currentIndex] !== null) return;
+
+        const q = this.questions[this.currentIndex];
+        const isCorrect = selectedIndex === q.answer;
+        
+        this.userAnswers[this.currentIndex] = selectedIndex;
+
+        const pointsPerQuestion = 100 / this.questions.length;
+        if (isCorrect) {
+          this.score = Math.round(this.score + pointsPerQuestion);
+          document.getElementById('current-score').innerText = this.score;
+        }
+
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-sky-50', 'hover:border-sky-300');
+          
+          if (idx === q.answer) {
+            btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 flex items-start gap-3';
+            const prefix = btn.querySelector('.opt-prefix');
+            prefix.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500 text-white text-sm font-bold shrink-0';
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50/60 flex items-start gap-3';
+            const prefix = btn.querySelector('.opt-prefix');
+            prefix.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-500 text-white text-sm font-bold shrink-0';
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDesc = document.getElementById('feedback-desc');
+
+        feedbackBox.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackBox.className = 'mt-6 p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 flex items-start gap-3';
+          feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+          feedbackTitle.innerText = '答對了！非常棒！';
+          feedbackDesc.innerText = `正確解答為：(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+        } else {
+          feedbackBox.className = 'mt-6 p-4 rounded-xl border bg-rose-50 border-rose-200 text-rose-800 flex items-start gap-3';
+          feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+          feedbackTitle.innerText = '答錯了，再接再厲！';
+          feedbackDesc.innerText = `正確解答為：(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.classList.remove('hidden');
+        if (this.currentIndex === this.questions.length - 1) {
+          nextBtn.innerHTML = '查看測驗結果 <i class="fa-solid fa-square-poll-vertical ml-1"></i>';
+        } else {
+          nextBtn.innerHTML = '下一題 <i class="fa-solid fa-chevron-right ml-1"></i>';
+        }
+      }
+
+      nextQuestion() {
+        if (this.currentIndex < this.questions.length - 1) {
+          this.currentIndex++;
+          this.updateHeaderUI();
+          this.renderQuestion();
+        } else {
+          this.showResults();
+        }
+      }
+
+      showResults() {
+        document.getElementById('quiz-card').classList.add('hidden');
+        document.getElementById('result-card').classList.remove('hidden');
+
+        let correctCount = 0;
+        const wrongQuestions = [];
+
+        this.userAnswers.forEach((ans, idx) => {
+          if (ans === this.questions[idx].answer) {
+            correctCount++;
+          } else {
+            wrongQuestions.push({
+              questionNum: idx + 1,
+              data: this.questions[idx],
+              userAns: ans
+            });
+          }
+        });
+
+        const finalScore = correctCount === this.questions.length ? 100 : Math.round((correctCount / this.questions.length) * 100);
+
+        document.getElementById('final-score').innerText = finalScore;
+        document.getElementById('accuracy-text').innerText = `答對題數：${correctCount} / ${this.questions.length}`;
+
+        const commentTitle = document.getElementById('comment-title');
+        const commentDesc = document.getElementById('comment-desc');
+
+        if (finalScore === 100) {
+          commentTitle.innerText = '🌟 太厲害了！海洋生態大師！';
+          commentDesc.innerText = '你對《海中的熱帶雨林》課文內容瞭若指掌，完全掌握了珊瑚礁生態與海洋保護的核心知識！';
+        } else if (finalScore >= 80) {
+          commentTitle.innerText = '🪸 優秀的海洋守護者！';
+          commentDesc.innerText = '觀念非常清晰，大部分題目都難不倒你！再複習一下錯題就更完美囉！';
+        } else if (finalScore >= 60) {
+          commentTitle.innerText = '🌊 潛力十足的浮潛愛好者！';
+          commentDesc.innerText = '基本內容有掌握，不過有些細節容易混淆，快看看底下的錯題檢討進行補強吧！';
+        } else {
+          commentTitle.innerText = '💪 失敗為成功之母！';
+          commentDesc.innerText = '不要灰心！多讀幾次課文，並透過錯題檢討重新釐清，下一次一定能拿高分！';
+        }
+
+        const reviewList = document.getElementById('review-list');
+        reviewList.innerHTML = '';
+
+        if (wrongQuestions.length === 0) {
+          reviewList.innerHTML = `
+            <div class="text-center py-6 text-emerald-600 bg-emerald-50 rounded-xl border border-emerald-100">
+              <i class="fa-solid fa-award text-3xl mb-2"></i>
+              <p class="font-bold">太讚了！本次測驗沒有任何錯題！</p>
+            </div>
+          `;
+        } else {
+          wrongQuestions.forEach(item => {
+            const q = item.data;
+            const userChoice = item.userAns !== null ? `(${this.optionPrefixes[item.userAns]}) ${q.options[item.userAns]}` : '未作答';
+            const correctChoice = `(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-2';
+            itemDiv.innerHTML = `
+              <div class="flex justify-between items-start">
+                <span class="font-bold text-slate-800 text-base">第 ${item.questionNum} 題</span>
+                <span class="text-xs text-slate-400">編號: ${q.id}</span>
+              </div>
+              <p class="text-slate-700 font-medium">${q.question.replace(/\n/g, '<br>')}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200/80">
+                <div class="bg-rose-100/70 text-rose-800 p-2.5 rounded-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-xmark text-rose-500"></i>
+                  <span><strong>你的選擇：</strong> ${userChoice}</span>
+                </div>
+                <div class="bg-emerald-100/70 text-emerald-800 p-2.5 rounded-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600"></i>
+                  <span><strong>正確答案：</strong> ${correctChoice}</span>
+                </div>
+              </div>
+            `;
+            reviewList.appendChild(itemDiv);
+          });
+        }
+      }
+
+      restartQuiz() {
+        this.startQuiz();
+      }
+    }
+
+    const quizApp = new QuizApp(quizData);
+  </script>
+</body>
+</html>

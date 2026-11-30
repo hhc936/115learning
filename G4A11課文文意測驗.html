@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第十一課 美食島 互動測驗</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            eco: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans flex flex-col">
+
+  <!-- 頂部導覽與進度 Bar -->
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🏝️</span>
+        <h1 class="font-bold text-lg text-slate-900 hidden sm:block">第十一課 美食島</h1>
+      </div>
+      
+      <!-- 右上角數據與進度 -->
+      <div class="flex items-center gap-4 text-sm font-semibold">
+        <div class="bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full flex items-center gap-1 border border-emerald-200">
+          <i class="fa-solid fa-trophy text-emerald-600"></i>
+          得分: <span id="current-score" class="text-emerald-700 text-base font-bold">0</span>
+        </div>
+        <div class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="fa-solid fa-list-check text-slate-500"></i>
+          進度: <span id="progress-text" class="text-slate-800">0 / 18</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 進度條 -->
+    <div class="w-full bg-slate-100 h-1.5">
+      <div id="progress-bar" class="bg-emerald-500 h-1.5 transition-all duration-300 w-0"></div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-3xl mx-auto px-4 py-8 flex-1 w-full">
+    
+    <!-- 歡迎/開始畫面 -->
+    <div id="welcome-card" class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 text-center my-6">
+      <div class="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl border border-emerald-100">
+        🐢
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">第十一課 美食島</h2>
+      <p class="text-slate-600 mb-6">準備好檢驗你的學習成果了嗎？共計 18 題選擇題，請仔細作答！</p>
+      <button onclick="quizApp.startQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200">
+        開始線上測驗 <i class="fa-solid fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+
+    <!-- 測驗進行區 -->
+    <div id="quiz-card" class="hidden space-y-6">
+      
+      <!-- 題目卡片 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 relative">
+        <div class="flex items-center justify-between mb-4">
+          <span id="question-number" class="bg-emerald-50 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-200">
+            第 1 題
+          </span>
+          <span class="text-xs text-slate-400 font-medium">難易度：中</span>
+        </div>
+        
+        <h3 id="question-text" class="text-lg font-bold text-slate-800 leading-relaxed mb-6">
+          題目載入中...
+        </h3>
+
+        <!-- 選項列表 -->
+        <div id="options-container" class="space-y-3">
+          <!-- 動態載入選項 -->
+        </div>
+
+        <!-- 即時反饋訊息區 -->
+        <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border flex items-start gap-3">
+          <div id="feedback-icon" class="text-xl mt-0.5"></div>
+          <div>
+            <h4 id="feedback-title" class="font-bold text-sm"></h4>
+            <p id="feedback-desc" class="text-sm mt-0.5"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下一題按鈕 -->
+      <div class="flex justify-end">
+        <button id="next-btn" onclick="quizApp.nextQuestion()" class="hidden bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 px-6 rounded-xl transition-all shadow">
+          下一題 <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 結算畫面 -->
+    <div id="result-card" class="hidden space-y-8">
+      
+      <!-- 總分卡片 -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 text-center">
+        <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl border border-emerald-100">
+          🎯
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800">測驗完成！</h2>
+        
+        <div class="my-6">
+          <div class="text-5xl font-black text-emerald-600 mb-2">
+            <span id="final-score">0</span> <span class="text-2xl text-slate-400 font-normal">/ 100 分</span>
+          </div>
+          <p id="accuracy-text" class="text-sm text-slate-500">答對題數：0 / 18</p>
+        </div>
+
+        <!-- 客製評語 -->
+        <div id="comment-box" class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 max-w-md mx-auto mb-6">
+          <h4 id="comment-title" class="font-bold text-emerald-900 mb-1">評語載入中</h4>
+          <p id="comment-desc" class="text-sm text-emerald-800"></p>
+        </div>
+
+        <button onclick="quizApp.restartQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition-all">
+          <i class="fa-solid fa-rotate-right mr-2"></i>重新測驗
+        </button>
+      </div>
+
+      <!-- 錯題檢討區 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+        <div class="flex items-center gap-2 mb-4 border-b pb-3">
+          <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+          <h3 class="font-bold text-lg text-slate-800">本次測驗錯題檢討</h3>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- 動態載入錯題 -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    第十一課 美食島 互動線上測驗
+  </footer>
+
+  <script>
+    // 題目資料庫
+    const quizData = [
+      {
+        id: "05072950",
+        question: "根據美食島一課，翻車魚一口氣吞下紅白相間的水母，其實是什麼東西？",
+        options: ["有毒的水母", "塑膠湯匙", "塑膠袋", "燈籠"],
+        answer: 2
+      },
+      {
+        id: "05072951",
+        question: "甲、美食島什麼時候才會消失呢\n乙、動物們都到美食島享用食物，天天嘗鮮\n丙、小燈籠魚吃完食物回不了家，一群動物也被奇怪的海藻纏住\n丁、大海裡，忽然出現了一座島，動物們發現這座美食島\n根據美食島一課，將上面的敘述依照課文內容先後排列：",
+        options: ["甲丙乙丁", "乙丙甲丁", "丙丁乙甲", "丁乙丙甲"],
+        answer: 3
+      },
+      {
+        id: "05072952",
+        question: "根據美食島一課，大海裡突然出現一座什麼島？",
+        options: ["珊瑚礁島", "美食島", "荒島", "火山島"],
+        answer: 1
+      },
+      {
+        id: "05072953",
+        question: "根據美食島一課，動物們為什麼天天都來美食島嘗鮮呢？",
+        options: ["島上有很多人類", "這裡風景優美，像天堂一般", "來島上休閒度假", "認為這裡有許多美味的食物"],
+        answer: 3
+      },
+      {
+        id: "05072954",
+        question: "根據美食島一課，哪一隻動物沒有被特別的海藻纏住？",
+        options: ["海鳥", "翻車魚", "海豚", "海龜"],
+        answer: 1
+      },
+      {
+        id: "05072955",
+        question: "根據美食島一課，小燈籠魚在夜裡吃下浮游生物後發生什麼怪事？",
+        options: ["感覺力氣變大了", "身體很笨重", "輕飄飄的，沉不下去", "感到頭昏眼花"],
+        answer: 2
+      },
+      {
+        id: "05072956",
+        question: "根據美食島一課，下面敘述哪一項正確？",
+        options: ["美食島上什麼也沒有", "島裡都是螃蟹和彈塗魚", "動物們曾看過美食島", "有一些動物被特別的海藻纏住了"],
+        answer: 3
+      },
+      {
+        id: "05072957",
+        question: "根據美食島一課，海鳥叼走的白色蝦子，其實是什麼東西？",
+        options: ["塑膠湯匙", "新品種的蝦子", "塑膠袋", "塑膠碗"],
+        answer: 0
+      },
+      {
+        id: "05072958",
+        question: "根據美食島一課，「海龜拍拍手：『它就像美食大拼盤！』」由這句可以知道海龜的心情如何？",
+        options: ["生氣", "興奮", "害怕", "無奈"],
+        answer: 1
+      },
+      {
+        id: "05072959",
+        question: "根據美食島一課，「大家異口同聲：『對對對！是美食島！』」由此可推知「異口同聲」跟下面哪一個選項的意思相近？",
+        options: ["大家都有不同的說法", "大家的說法都一樣", "大家都抱著懷疑的態度", "大家都不贊成"],
+        answer: 1
+      },
+      {
+        id: "05072960",
+        question: "根據美食島一課，美食島上其實都是什麼？",
+        options: ["紅樹林", "螃蟹", "垃圾", "小動物"],
+        answer: 2
+      },
+      {
+        id: "05072961",
+        question: "根據美食島一課，下面哪一個選項是動物們看見美食島的反應？",
+        options: ["不以為意", "很惶恐", "不知所措", "驚訝又高興"],
+        answer: 3
+      },
+      {
+        id: "05072962",
+        question: "根據美食島一課，海豚好奇的鑽進一大片特別的海藻，結果發生什麼事？",
+        options: ["被海藻纏住", "發現有奇特的洞穴", "被人類抓走", "吃到奇怪的東西"],
+        answer: 0
+      },
+      {
+        id: "05072963",
+        question: "根據美食島一課，有哪些動物陸續被一大片特別的海藻纏住？",
+        options: ["海龜、海鳥、海星", "海豚、海馬、海鳥", "海豚、海龜、海鳥", "海鳥、海豚、海獅"],
+        answer: 2
+      },
+      {
+        id: "05072964",
+        question: "根據美食島一課，「浪潮輕輕拍打著海岸，彷彿等待著答案。」從這句話可以推論出什麼訊息？",
+        options: ["浪潮想知道星星什麼時候會出現", "浪潮想知道美食島什麼時候會消失", "浪潮想知道美食島上何時會出現人類", "浪潮想問什麼時候會出現美食島"],
+        answer: 1
+      },
+      {
+        id: "05072965",
+        question: "為什麼海洋動物一開始把「美食島」當成好地方？",
+        options: ["島上長滿營養的海草", "島上有乾淨的水源", "有很多美麗的珊瑚礁", "有很多看起來好吃的食物"],
+        answer: 3
+      },
+      {
+        id: "05072966",
+        question: "根據美食島一課的內容，如果人類持續製造垃圾，最後可能會出現什麼後果？",
+        options: ["海洋動物的天然食物變多", "海洋變得更加熱鬧", "海洋動物生命受到威脅", "垃圾自行分解後馬上消失"],
+        answer: 2
+      },
+      {
+        id: "05072967",
+        question: "你覺得本課取名為「美食島」有什麼含意？",
+        options: ["介紹一道特別的美食", "用反諷方式指出垃圾問題", "描寫知名的旅遊景點", "說明海洋氣候變化"],
+        answer: 1
+      },
+      {
+        id: "05072968",
+        question: "根據美食島一課的內容，作者想跟讀者傳達什麼想法？",
+        options: ["多到海邊觀察動物", "少吃水母和蝦子", "不製造垃圾，珍惜海洋", "多建設海上設施"],
+        answer: 2
+      }
+    ];
+
+    // 測驗應用程式邏輯
+    class QuizApp {
+      constructor(questions) {
+        this.questions = questions;
+        this.currentIndex = 0;
+        this.score = 0;
+        this.userAnswers = [];
+        this.optionPrefixes = ['A', 'B', 'C', 'D'];
+      }
+
+      startQuiz() {
+        this.currentIndex = 0;
+        this.score = 0;
+        this.userAnswers = new Array(this.questions.length).fill(null);
+
+        document.getElementById('welcome-card').classList.add('hidden');
+        document.getElementById('result-card').classList.add('hidden');
+        document.getElementById('quiz-card').classList.remove('hidden');
+
+        this.updateHeaderUI();
+        this.renderQuestion();
+      }
+
+      updateHeaderUI() {
+        document.getElementById('current-score').innerText = this.score;
+        document.getElementById('progress-text').innerText = `${this.currentIndex + 1} / ${this.questions.length}`;
+        
+        const progressPct = ((this.currentIndex + 1) / this.questions.length) * 100;
+        document.getElementById('progress-bar').style.width = `${progressPct}%`;
+      }
+
+      renderQuestion() {
+        const q = this.questions[this.currentIndex];
+        
+        document.getElementById('question-number').innerText = `第 ${this.currentIndex + 1} 題 / 共 ${this.questions.length} 題`;
+        
+        const formattedQuestion = q.question.replace(/\n/g, '<br>');
+        document.getElementById('question-text').innerHTML = formattedQuestion;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        document.getElementById('feedback-box').classList.add('hidden');
+        document.getElementById('next-btn').classList.add('hidden');
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `option-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-150 flex items-start gap-3 group`;
+          btn.onclick = () => this.selectOption(idx);
+          btn.id = `opt-btn-${idx}`;
+
+          btn.innerHTML = `
+            <span class="opt-prefix inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-600 group-hover:border-emerald-500 group-hover:text-emerald-600 shrink-0">
+              ${this.optionPrefixes[idx]}
+            </span>
+            <span class="text-slate-700 font-medium text-base pt-0.5 leading-snug">${opt}</span>
+          `;
+          container.appendChild(btn);
+        });
+      }
+
+      selectOption(selectedIndex) {
+        if (this.userAnswers[this.currentIndex] !== null) return;
+
+        const q = this.questions[this.currentIndex];
+        const isCorrect = selectedIndex === q.answer;
+        
+        this.userAnswers[this.currentIndex] = selectedIndex;
+
+        const pointsPerQuestion = 100 / this.questions.length;
+        if (isCorrect) {
+          this.score = Math.round(this.score + pointsPerQuestion);
+          document.getElementById('current-score').innerText = this.score;
+        }
+
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-emerald-50', 'hover:border-emerald-300');
+          
+          if (idx === q.answer) {
+            btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 flex items-start gap-3';
+            const prefix = btn.querySelector('.opt-prefix');
+            prefix.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500 text-white text-sm font-bold shrink-0';
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50/60 flex items-start gap-3';
+            const prefix = btn.querySelector('.opt-prefix');
+            prefix.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-500 text-white text-sm font-bold shrink-0';
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDesc = document.getElementById('feedback-desc');
+
+        feedbackBox.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackBox.className = 'mt-6 p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 flex items-start gap-3';
+          feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+          feedbackTitle.innerText = '答對了！非常棒！';
+          feedbackDesc.innerText = `正確解答為：(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+        } else {
+          feedbackBox.className = 'mt-6 p-4 rounded-xl border bg-rose-50 border-rose-200 text-rose-800 flex items-start gap-3';
+          feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+          feedbackTitle.innerText = '答錯了，再接再厲！';
+          feedbackDesc.innerText = `正確解答為：(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.classList.remove('hidden');
+        if (this.currentIndex === this.questions.length - 1) {
+          nextBtn.innerHTML = '查看測驗結果 <i class="fa-solid fa-square-poll-vertical ml-1"></i>';
+        } else {
+          nextBtn.innerHTML = '下一題 <i class="fa-solid fa-chevron-right ml-1"></i>';
+        }
+      }
+
+      nextQuestion() {
+        if (this.currentIndex < this.questions.length - 1) {
+          this.currentIndex++;
+          this.updateHeaderUI();
+          this.renderQuestion();
+        } else {
+          this.showResults();
+        }
+      }
+
+      showResults() {
+        document.getElementById('quiz-card').classList.add('hidden');
+        document.getElementById('result-card').classList.remove('hidden');
+
+        let correctCount = 0;
+        const wrongQuestions = [];
+
+        this.userAnswers.forEach((ans, idx) => {
+          if (ans === this.questions[idx].answer) {
+            correctCount++;
+          } else {
+            wrongQuestions.push({
+              questionNum: idx + 1,
+              data: this.questions[idx],
+              userAns: ans
+            });
+          }
+        });
+
+        const finalScore = correctCount === this.questions.length ? 100 : Math.round((correctCount / this.questions.length) * 100);
+
+        document.getElementById('final-score').innerText = finalScore;
+        document.getElementById('accuracy-text').innerText = `答對題數：${correctCount} / ${this.questions.length}`;
+
+        const commentTitle = document.getElementById('comment-title');
+        const commentDesc = document.getElementById('comment-desc');
+
+        if (finalScore === 100) {
+          commentTitle.innerText = '🌟 太厲害了！環保小尖兵！';
+          commentDesc.innerText = '你對《美食島》課文的反諷寓意與環保議題瞭若指掌，完全掌握了愛護海洋的核心觀念！';
+        } else if (finalScore >= 80) {
+          commentTitle.innerText = '🏝️ 優秀的海洋守護者！';
+          commentDesc.innerText = '觀念非常清晰，大部分題目都難不倒你！再複習一下錯題就更完美囉！';
+        } else if (finalScore >= 60) {
+          commentTitle.innerText = '🌊 潛力十足的探險家！';
+          commentDesc.innerText = '基本內容有掌握，不過有些細節容易混淆，快看看底下的錯題檢討進行補強吧！';
+        } else {
+          commentTitle.innerText = '💪 失敗為成功之母！';
+          commentDesc.innerText = '不要灰心！多讀幾次課文，並透過錯題檢討重新釐清，下一次一定能拿高分！';
+        }
+
+        const reviewList = document.getElementById('review-list');
+        reviewList.innerHTML = '';
+
+        if (wrongQuestions.length === 0) {
+          reviewList.innerHTML = `
+            <div class="text-center py-6 text-emerald-600 bg-emerald-50 rounded-xl border border-emerald-100">
+              <i class="fa-solid fa-award text-3xl mb-2"></i>
+              <p class="font-bold">太讚了！本次測驗沒有任何錯題！</p>
+            </div>
+          `;
+        } else {
+          wrongQuestions.forEach(item => {
+            const q = item.data;
+            const userChoice = item.userAns !== null ? `(${this.optionPrefixes[item.userAns]}) ${q.options[item.userAns]}` : '未作答';
+            const correctChoice = `(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-2';
+            itemDiv.innerHTML = `
+              <div class="flex justify-between items-start">
+                <span class="font-bold text-slate-800 text-base">第 ${item.questionNum} 題</span>
+                <span class="text-xs text-slate-400">編號: ${q.id}</span>
+              </div>
+              <p class="text-slate-700 font-medium">${q.question.replace(/\n/g, '<br>')}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200/80">
+                <div class="bg-rose-100/70 text-rose-800 p-2.5 rounded-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-xmark text-rose-500"></i>
+                  <span><strong>你的選擇：</strong> ${userChoice}</span>
+                </div>
+                <div class="bg-emerald-100/70 text-emerald-800 p-2.5 rounded-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600"></i>
+                  <span><strong>正確答案：</strong> ${correctChoice}</span>
+                </div>
+              </div>
+            `;
+            reviewList.appendChild(itemDiv);
+          });
+        }
+      }
+
+      restartQuiz() {
+        this.startQuiz();
+      }
+    }
+
+    const quizApp = new QuizApp(quizData);
+  </script>
+</body>
+</html>

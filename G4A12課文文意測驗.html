@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第十二課 寧靜的音樂會 互動測驗</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            concert: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans flex flex-col">
+
+  <!-- 頂部導覽與進度 Bar -->
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🎵</span>
+        <h1 class="font-bold text-lg text-slate-900 hidden sm:block">第十二課 寧靜的音樂會</h1>
+      </div>
+      
+      <!-- 右上角數據與進度 -->
+      <div class="flex items-center gap-4 text-sm font-semibold">
+        <div class="bg-purple-50 text-purple-800 px-3 py-1 rounded-full flex items-center gap-1 border border-purple-200">
+          <i class="fa-solid fa-trophy text-purple-600"></i>
+          得分: <span id="current-score" class="text-purple-700 text-base font-bold">0</span>
+        </div>
+        <div class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full flex items-center gap-1">
+          <i class="fa-solid fa-list-check text-slate-500"></i>
+          進度: <span id="progress-text" class="text-slate-800">0 / 20</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 進度條 -->
+    <div class="w-full bg-slate-100 h-1.5">
+      <div id="progress-bar" class="bg-purple-500 h-1.5 transition-all duration-300 w-0"></div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-3xl mx-auto px-4 py-8 flex-1 w-full">
+    
+    <!-- 歡迎/開始畫面 -->
+    <div id="welcome-card" class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 text-center my-6">
+      <div class="w-20 h-20 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl border border-purple-100">
+        🐋
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">第十二課 寧靜的音樂會</h2>
+      <p class="text-slate-600 mb-6">準備好檢驗你的學習成果了嗎？共計 20 題選擇題，請仔細作答！</p>
+      <button onclick="quizApp.startQuiz()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200">
+        開始線上測驗 <i class="fa-solid fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+
+    <!-- 測驗進行區 -->
+    <div id="quiz-card" class="hidden space-y-6">
+      
+      <!-- 題目卡片 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 relative">
+        <div class="flex items-center justify-between mb-4">
+          <span id="question-number" class="bg-purple-50 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-md border border-purple-200">
+            第 1 題
+          </span>
+          <span class="text-xs text-slate-400 font-medium">難易度：中</span>
+        </div>
+        
+        <h3 id="question-text" class="text-lg font-bold text-slate-800 leading-relaxed mb-6">
+          題目載入中...
+        </h3>
+
+        <!-- 選項列表 -->
+        <div id="options-container" class="space-y-3">
+          <!-- 動態載入選項 -->
+        </div>
+
+        <!-- 即時反饋訊息區 -->
+        <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border flex items-start gap-3">
+          <div id="feedback-icon" class="text-xl mt-0.5"></div>
+          <div>
+            <h4 id="feedback-title" class="font-bold text-sm"></h4>
+            <p id="feedback-desc" class="text-sm mt-0.5"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下一題按鈕 -->
+      <div class="flex justify-end">
+        <button id="next-btn" onclick="quizApp.nextQuestion()" class="hidden bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 px-6 rounded-xl transition-all shadow">
+          下一題 <i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 結算畫面 -->
+    <div id="result-card" class="hidden space-y-8">
+      
+      <!-- 總分卡片 -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 text-center">
+        <div class="w-16 h-16 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl border border-purple-100">
+          🎯
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800">測驗完成！</h2>
+        
+        <div class="my-6">
+          <div class="text-5xl font-black text-purple-600 mb-2">
+            <span id="final-score">0</span> <span class="text-2xl text-slate-400 font-normal">/ 100 分</span>
+          </div>
+          <p id="accuracy-text" class="text-sm text-slate-500">答對題數：0 / 20</p>
+        </div>
+
+        <!-- 客製評語 -->
+        <div id="comment-box" class="bg-purple-50/60 border border-purple-200 rounded-xl p-4 max-w-md mx-auto mb-6">
+          <h4 id="comment-title" class="font-bold text-purple-900 mb-1">評語載入中</h4>
+          <p id="comment-desc" class="text-sm text-purple-800"></p>
+        </div>
+
+        <button onclick="quizApp.restartQuiz()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition-all">
+          <i class="fa-solid fa-rotate-right mr-2"></i>重新測驗
+        </button>
+      </div>
+
+      <!-- 錯題檢討區 -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+        <div class="flex items-center gap-2 mb-4 border-b pb-3">
+          <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+          <h3 class="font-bold text-lg text-slate-800">本次測驗錯題檢討</h3>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- 動態載入錯題 -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    第十二課 寧靜的音樂會 互動線上測驗
+  </footer>
+
+  <script>
+    // 題目資料庫
+    const quizData = [
+      {
+        id: "05073219",
+        question: "根據寧靜的音樂會一課，誰是深海寧靜的音樂會裡的嘉賓？",
+        options: ["海星", "章魚", "作者", "小丑魚"],
+        answer: 2
+      },
+      {
+        id: "05073220",
+        question: "根據寧靜的音樂會一課，作者把魚的歌聲比喻為什麼？",
+        options: ["天籟之音", "甜美的語言", "美麗的風景", "繽紛的色彩"],
+        answer: 1
+      },
+      {
+        id: "05073221",
+        question: "根據寧靜的音樂會一課，作者認為魚兒微笑的嘴脣在傳達什麼樣的心聲？",
+        options: ["勇敢", "友愛", "尊重", "禮貌"],
+        answer: 1
+      },
+      {
+        id: "05073222",
+        question: "根據寧靜的音樂會一課，從「魚的歌聲，唱出我的心聲」這句話可以推論出作者的心聲是什麼？",
+        options: ["以友善的方式對待海底生物", "和魚兒一樣唱歌跳舞", "魚兒的歌聲不好聽", "他不喜歡在海底活動"],
+        answer: 0
+      },
+      {
+        id: "05073223",
+        question: "根據寧靜的音樂會一課，魚兒用什麼方式感動珊瑚，使牠一起唱歌跳舞？",
+        options: ["好聽的故事", "悅耳的鋼琴音樂", "美味的食物", "甜美的歌聲"],
+        answer: 3
+      },
+      {
+        id: "05073224",
+        question: "根據寧靜的音樂會一課，作者以什麼方式來回應魚兒的歌聲？",
+        options: ["唱歌跳舞", "拍手叫好", "自彈自唱", "作詞吟詩"],
+        answer: 0
+      },
+      {
+        id: "05073225",
+        question: "根據寧靜的音樂會一課，下面哪一項敘述正確？",
+        options: ["作者需要魚兒的歌聲才能知道魚兒的心聲", "魚兒用甜美的歌聲感動其他的海底動物", "作者不是魚兒的音樂會嘉賓", "音樂會是在船上舉行的"],
+        answer: 1
+      },
+      {
+        id: "05073226",
+        question: "根據寧靜的音樂會一課，作者認為優美而甜蜜的心聲在哪裡才有？",
+        options: ["繁忙的都市", "純樸的農村", "吵雜的市場", "寧靜的深海"],
+        answer: 3
+      },
+      {
+        id: "05073227",
+        question: "根據寧靜的音樂會一課，作者透過什麼方式知道魚兒的心聲？",
+        options: ["看魚兒進食", "看魚兒跳舞", "讀魚兒的嘴脣", "傾聽魚兒的訴說"],
+        answer: 2
+      },
+      {
+        id: "05073228",
+        question: "根據寧靜的音樂會一課，「那完美的曲線，傳達友愛／愉悅的心聲」其中「完美的曲線」代表什麼意思？",
+        options: ["人的身材很好", "魚兒微笑的嘴脣", "飲料瓶子的線條", "人們捲曲的頭髮"],
+        answer: 1
+      },
+      {
+        id: "05073229",
+        question: "甲、我用唱歌跳舞來回應，做一個有教養的人\n乙、有寧靜的深海，才能一直有美好的音樂會\n丙、魚的歌聲，傳達出友愛、快樂的心聲\n丁、海洋生物們一起唱歌、跳舞\n根據寧靜的音樂會一課，將上面的敘述依照課文內容先後排列：",
+        options: ["乙丁丙甲", "丙甲丁乙", "丙丁甲乙", "丁丙甲乙"],
+        answer: 2
+      },
+      {
+        id: "05073230",
+        question: "根據寧靜的音樂會一課，作者用唱歌跳舞回應魚兒，做個什麼樣的人？",
+        options: ["有耐心", "孝順", "有教養", "有正義感"],
+        answer: 2
+      },
+      {
+        id: "05073231",
+        question: "根據寧靜的音樂會一課，可以推論在海底活動時怎麼做才是個有教養的人？",
+        options: ["破壞海底生態", "友善對待海底生物", "傷害海中生物", "在海底傾倒廢棄物"],
+        answer: 1
+      },
+      {
+        id: "05073232",
+        question: "根據寧靜的音樂會一課，作者透過描述魚兒的歌聲和舞蹈，想要傳達什麼意思？",
+        options: ["面對海中生物時要抱持友善的態度", "人們不能在海底活動", "呼籲人們不要破壞環境", "希望人們愛物惜物"],
+        answer: 0
+      },
+      {
+        id: "05073233",
+        question: "根據寧靜的音樂會一課，作者說「我是牠們的嘉賓」，這句話有什麼含意？",
+        options: ["作者收到魚兒的邀請函來參加音樂會", "對海中生物來說，作者是不速之客", "作者想像自己是受邀的客人，友善的在深海裡活動", "海中生物的活動好像是熱鬧的音樂會"],
+        answer: 2
+      },
+      {
+        id: "05073234",
+        question: "根據寧靜的音樂會一課的內容，作者說自己是「牠們的嘉賓」，並「唱歌跳舞回應牠們」，推測作者對海洋生物的態度是什麼？",
+        options: ["平等親近、友善尊重", "把牠們當玩具逗弄", "覺得牠們很可怕", "只想拍照炫耀"],
+        answer: 0
+      },
+      {
+        id: "05073235",
+        question: "寧靜的音樂會一課的課文提到「魚的歌聲是甜美的語言，不用翻譯」，最可能想表達什麼？",
+        options: ["魚說的話和人一模一樣", "作者學會了魚的語言", "作者雖聽不懂，但能感覺到友善", "魚只會在白天唱歌"],
+        answer: 2
+      },
+      {
+        id: "05073236",
+        question: "下面哪個敘述最適合當作寧靜的音樂會一課的主旨？",
+        options: ["海底動物比人類更聰明", "只要會跳舞，就能交到朋友", "深海傳來的歌聲比較好聽", "用友善與尊重對待海洋生命"],
+        answer: 3
+      },
+      {
+        id: "05073237",
+        question: "作者在寧靜的音樂會一課中描述魚會「微笑」和「唱歌跳舞」，這帶給讀者什麼感受？",
+        options: ["冰冷、嚴肅", "親切、溫柔", "緊張、恐怖", "無聊、單調"],
+        answer: 1
+      },
+      {
+        id: "05073238",
+        question: "如果學校要舉辦「海洋週」活動，下面哪個主題最貼近寧靜的音樂會一課的想法？",
+        options: ["守護寧靜的深海", "海底寶藏大探索", "海洋音樂舞會比賽", "海鮮料理大賞"],
+        answer: 0
+      }
+    ];
+
+    // 測驗應用程式邏輯
+    class QuizApp {
+      constructor(questions) {
+        this.questions = questions;
+        this.currentIndex = 0;
+        this.score = 0;
+        this.userAnswers = [];
+        this.optionPrefixes = ['A', 'B', 'C', 'D'];
+      }
+
+      startQuiz() {
+        this.currentIndex = 0;
+        this.score = 0;
+        this.userAnswers = new Array(this.questions.length).fill(null);
+
+        document.getElementById('welcome-card').classList.add('hidden');
+        document.getElementById('result-card').classList.add('hidden');
+        document.getElementById('quiz-card').classList.remove('hidden');
+
+        this.updateHeaderUI();
+        this.renderQuestion();
+      }
+
+      updateHeaderUI() {
+        document.getElementById('current-score').innerText = this.score;
+        document.getElementById('progress-text').innerText = `${this.currentIndex + 1} / ${this.questions.length}`;
+        
+        const progressPct = ((this.currentIndex + 1) / this.questions.length) * 100;
+        document.getElementById('progress-bar').style.width = `${progressPct}%`;
+      }
+
+      renderQuestion() {
+        const q = this.questions[this.currentIndex];
+        
+        document.getElementById('question-number').innerText = `第 ${this.currentIndex + 1} 題 / 共 ${this.questions.length} 題`;
+        
+        const formattedQuestion = q.question.replace(/\n/g, '<br>');
+        document.getElementById('question-text').innerHTML = formattedQuestion;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        document.getElementById('feedback-box').classList.add('hidden');
+        document.getElementById('next-btn').classList.add('hidden');
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `option-btn w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-300 transition-all duration-150 flex items-start gap-3 group`;
+          btn.onclick = () => this.selectOption(idx);
+          btn.id = `opt-btn-${idx}`;
+
+          btn.innerHTML = `
+            <span class="opt-prefix inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-600 group-hover:border-purple-500 group-hover:text-purple-600 shrink-0">
+              ${this.optionPrefixes[idx]}
+            </span>
+            <span class="text-slate-700 font-medium text-base pt-0.5 leading-snug">${opt}</span>
+          `;
+          container.appendChild(btn);
+        });
+      }
+
+      selectOption(selectedIndex) {
+        if (this.userAnswers[this.currentIndex] !== null) return;
+
+        const q = this.questions[this.currentIndex];
+        const isCorrect = selectedIndex === q.answer;
+        
+        this.userAnswers[this.currentIndex] = selectedIndex;
+
+        const pointsPerQuestion = 100 / this.questions.length;
+        if (isCorrect) {
+          this.score = Math.round(this.score + pointsPerQuestion);
+          document.getElementById('current-score').innerText = this.score;
+        }
+
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-purple-50', 'hover:border-purple-300');
+          
+          if (idx === q.answer) {
+            btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 flex items-start gap-3';
+            const prefix = btn.querySelector('.opt-prefix');
+            prefix.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500 text-white text-sm font-bold shrink-0';
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50/60 flex items-start gap-3';
+            const prefix = btn.querySelector('.opt-prefix');
+            prefix.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-500 text-white text-sm font-bold shrink-0';
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDesc = document.getElementById('feedback-desc');
+
+        feedbackBox.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackBox.className = 'mt-6 p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 flex items-start gap-3';
+          feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+          feedbackTitle.innerText = '答對了！非常棒！';
+          feedbackDesc.innerText = `正確解答為：(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+        } else {
+          feedbackBox.className = 'mt-6 p-4 rounded-xl border bg-rose-50 border-rose-200 text-rose-800 flex items-start gap-3';
+          feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+          feedbackTitle.innerText = '答錯了，再接再厲！';
+          feedbackDesc.innerText = `正確解答為：(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.classList.remove('hidden');
+        if (this.currentIndex === this.questions.length - 1) {
+          nextBtn.innerHTML = '查看測驗結果 <i class="fa-solid fa-square-poll-vertical ml-1"></i>';
+        } else {
+          nextBtn.innerHTML = '下一題 <i class="fa-solid fa-chevron-right ml-1"></i>';
+        }
+      }
+
+      nextQuestion() {
+        if (this.currentIndex < this.questions.length - 1) {
+          this.currentIndex++;
+          this.updateHeaderUI();
+          this.renderQuestion();
+        } else {
+          this.showResults();
+        }
+      }
+
+      showResults() {
+        document.getElementById('quiz-card').classList.add('hidden');
+        document.getElementById('result-card').classList.remove('hidden');
+
+        let correctCount = 0;
+        const wrongQuestions = [];
+
+        this.userAnswers.forEach((ans, idx) => {
+          if (ans === this.questions[idx].answer) {
+            correctCount++;
+          } else {
+            wrongQuestions.push({
+              questionNum: idx + 1,
+              data: this.questions[idx],
+              userAns: ans
+            });
+          }
+        });
+
+        const finalScore = correctCount === this.questions.length ? 100 : Math.round((correctCount / this.questions.length) * 100);
+
+        document.getElementById('final-score').innerText = finalScore;
+        document.getElementById('accuracy-text').innerText = `答對題數：${correctCount} / ${this.questions.length}`;
+
+        const commentTitle = document.getElementById('comment-title');
+        const commentDesc = document.getElementById('comment-desc');
+
+        if (finalScore === 100) {
+          commentTitle.innerText = '🌟 太厲害了！深海音樂會的首席嘉賓！';
+          commentDesc.innerText = '你對《寧靜的音樂會》課文內容瞭若指掌，完全掌握了友善對待海洋生命的溫柔心意！';
+        } else if (finalScore >= 80) {
+          commentTitle.innerText = '🎻 優秀的海洋音樂家！';
+          commentDesc.innerText = '觀念非常清晰，大部分題目都難不倒你！再複習一下錯題就更完美囉！';
+        } else if (finalScore >= 60) {
+          commentTitle.innerText = '🎶 充滿潛力的聽眾！';
+          commentDesc.innerText = '基本內容有掌握，不過有些細節容易混淆，快看看底下的錯題檢討進行補強吧！';
+        } else {
+          commentTitle.innerText = '💪 失敗為成功之母！';
+          commentDesc.innerText = '不要灰心！多讀幾次課文，並透過錯題檢討重新釐清，下一次一定能拿高分！';
+        }
+
+        const reviewList = document.getElementById('review-list');
+        reviewList.innerHTML = '';
+
+        if (wrongQuestions.length === 0) {
+          reviewList.innerHTML = `
+            <div class="text-center py-6 text-emerald-600 bg-emerald-50 rounded-xl border border-emerald-100">
+              <i class="fa-solid fa-award text-3xl mb-2"></i>
+              <p class="font-bold">太讚了！本次測驗沒有任何錯題！</p>
+            </div>
+          `;
+        } else {
+          wrongQuestions.forEach(item => {
+            const q = item.data;
+            const userChoice = item.userAns !== null ? `(${this.optionPrefixes[item.userAns]}) ${q.options[item.userAns]}` : '未作答';
+            const correctChoice = `(${this.optionPrefixes[q.answer]}) ${q.options[q.answer]}`;
+
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-2';
+            itemDiv.innerHTML = `
+              <div class="flex justify-between items-start">
+                <span class="font-bold text-slate-800 text-base">第 ${item.questionNum} 題</span>
+                <span class="text-xs text-slate-400">編號: ${q.id}</span>
+              </div>
+              <p class="text-slate-700 font-medium">${q.question.replace(/\n/g, '<br>')}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200/80">
+                <div class="bg-rose-100/70 text-rose-800 p-2.5 rounded-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-xmark text-rose-500"></i>
+                  <span><strong>你的選擇：</strong> ${userChoice}</span>
+                </div>
+                <div class="bg-emerald-100/70 text-emerald-800 p-2.5 rounded-lg flex items-center gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600"></i>
+                  <span><strong>正確答案：</strong> ${correctChoice}</span>
+                </div>
+              </div>
+            `;
+            reviewList.appendChild(itemDiv);
+          });
+        }
+      }
+
+      restartQuiz() {
+        this.startQuiz();
+      }
+    }
+
+    const quizApp = new QuizApp(quizData);
+  </script>
+</body>
+</html>
