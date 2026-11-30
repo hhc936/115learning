@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G4A10 海中的熱帶雨林 - 改錯字大挑戰</title>
+    <style>
+        /* 引入芫荽字體與 Klee One 作為備用，給孩子溫暖易讀的字體 */
+        @import url('https://fonts.googleapis.com/css2?family=Iansui&family=Klee+One:wght@400;600&display=swap');
+
+        :root {
+            --primary: #0284c7; /* Ocean Blue */
+            --primary-hover: #0369a1;
+            --bg-color: #f0f9ff; /* Light Sky Blue */
+            --correct-bg: #e0f2fe;
+            --wrong-color: #ef4444;
+            --hint-bg: #f0fdf4;
+            --hint-border: #10b981; /* Emerald */
+            --text-color: #0c4a6e;
+        }
+
+        body {
+            font-family: 'Iansui', 'Klee One', '標楷體', BiauKai, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            background-image: radial-gradient(circle at 10% 20%, rgba(14, 174, 223, 0.1) 0%, rgba(255, 255, 255, 0) 90%);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.15);
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            border: 4px solid #bae6fd;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .progress {
+            font-size: 1.2rem;
+            color: #0369a1;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .instruction {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            background-color: #bae6fd;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+        }
+
+        .sentence-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .char {
+            display: inline-block;
+            font-size: 3.5rem; /* 給國小生看的大字體 */
+            margin: 4px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            user-select: none;
+        }
+
+        .char.interactive:hover {
+            background-color: var(--correct-bg);
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+            color: #0284c7;
+        }
+
+        .char.wrong-found {
+            color: var(--wrong-color);
+            font-weight: bold;
+            border-bottom: 6px solid var(--wrong-color);
+            cursor: default;
+        }
+
+        .hint-box {
+            background-color: var(--hint-bg);
+            border: 3px dashed var(--hint-border);
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 1.6rem;
+            margin: 0 auto 30px auto;
+            max-width: 85%;
+            text-align: left;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .options-box {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.5s;
+        }
+
+        .option-btn {
+            font-family: inherit;
+            font-size: 3rem;
+            padding: 10px 30px;
+            border: 3px solid var(--primary);
+            background-color: white;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .option-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(2, 132, 199, 0.3);
+        }
+
+        #toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--text-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        #toast.show {
+            bottom: 30px;
+        }
+
+        .finish-screen {
+            animation: popIn 0.5s ease;
+        }
+
+        .finish-icon {
+            font-size: 6rem;
+            margin-bottom: 20px;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+        <!-- 內容會由 JavaScript 動態產生 -->
+    </div>
+
+    <div id="toast">這是提示訊息</div>
+
+    <script>
+        const questions = [
+            {
+                sentence: "潛水時，我們看到了許多美麗的刪瑚。",
+                wrongChar: "刪",
+                correctChar: "珊",
+                hint: "「珊」瑚像是海裡的寶石，所以是王部（玉部）；「刪」除的刪，右邊有刀部。",
+                options: ["珊", "刪", "柵", "跚"]
+            },
+            {
+                sentence: "珊湖礁裡住著各式各樣的海洋生物。",
+                wrongChar: "湖",
+                correctChar: "瑚",
+                hint: "珊「瑚」跟珍貴的寶玉有關，所以是王部（玉部）；「湖」水的湖是水部。",
+                options: ["瑚", "湖", "糊", "蝴"]
+            },
+            {
+                sentence: "船長駕駛漁船時，要小心海面下的暗蕉。",
+                wrongChar: "蕉",
+                correctChar: "礁",
+                hint: "「礁」石是海中的石頭，所以是石部；香「蕉」是植物，所以是艸（艹）部。",
+                options: ["礁", "蕉", "焦", "瞧"]
+            },
+            {
+                sentence: "這座島嶼是由火山灰常年績累而成的。",
+                wrongChar: "績",
+                correctChar: "積",
+                hint: "累「積」、體積的積是禾部；成「績」、紡績的績是糸部。",
+                options: ["積", "績", "蹟", "債"]
+            },
+            {
+                sentence: "為了生寸下去，這些小魚發展出偽裝的本領。",
+                wrongChar: "寸",
+                correctChar: "存",
+                hint: "生「存」、保存的存，下面有「子」；尺「寸」的寸沒有子喔。",
+                options: ["存", "寸", "在", "才"]
+            },
+            {
+                sentence: "珊瑚礁被秤為「海中的熱帶雨林」。",
+                wrongChar: "秤",
+                correctChar: "稱",
+                hint: "「稱」呼、稱為的稱右邊是「爾」；「秤」重量的秤右邊是「平」。",
+                options: ["稱", "秤", "趁", "評"]
+            },
+            {
+                sentence: "這殊鮮紅色的珊瑚，長得像一棵小樹。",
+                wrongChar: "殊",
+                correctChar: "株",
+                hint: "一「株」珊瑚、一株植物，用來計算像植物的東西，所以是木部；特「殊」的殊是歹部。",
+                options: ["株", "殊", "珠", "蛛"]
+            },
+            {
+                sentence: "小螃蟹躲在岩石的逢隙中，躲避大魚的追捕。",
+                wrongChar: "逢",
+                correctChar: "縫",
+                hint: "裂「縫」、門縫的縫是糸部；相「逢」的逢是辵（辶）部。",
+                options: ["縫", "逢", "蓬, 峰"]
+            },
+            {
+                sentence: "陽光從樹葉的間係灑落，照在海面上。",
+                wrongChar: "係",
+                correctChar: "隙",
+                hint: "空「隙」、縫隙的隙是阜（阝/左耳旁）部；關「係」的係是人（亻）部。",
+                options: ["隙", "係", "繫", "際"]
+            },
+            {
+                sentence: "海裡有許多色彩賓紛的熱帶魚在游來游去。",
+                wrongChar: "賓",
+                correctChar: "繽",
+                hint: "「繽」紛代表色彩繁多交錯，就像許多絲線交織，所以是糸部；貴「賓」的賓下面是貝部。",
+                options: ["繽", "賓", "濱", "檳"]
+            },
+            {
+                sentence: "遊客們份紛拿起相機，拍下美麗的海底世界。",
+                wrongChar: "份",
+                correctChar: "紛",
+                hint: "繽「紛」、紛紛的紛，左邊是糸部；一「份」禮物的份是人（亻）部。",
+                options: ["紛", "份", "粉", "盼"]
+            },
+            {
+                sentence: "漁夫出海去補捉新鮮的魚蝦。",
+                wrongChar: "補",
+                correctChar: "捕",
+                hint: "「捕」捉需要用手去抓，所以是手（扌）部；修「補」、補習的補是衣（衤）部。",
+                options: ["捕", "補", "哺", "鋪"]
+            },
+            {
+                sentence: "我們用網子把水裡的落葉嘮起來。",
+                wrongChar: "嘮",
+                correctChar: "撈",
+                hint: "打「撈」、撈魚需要用手去操作，所以是手（扌）部；「嘮」叨是用嘴巴說，所以是口部。",
+                options: ["撈", "嘮", "勞", "澇"]
+            },
+            {
+                sentence: "工廠排放的廢水會汗染海洋環境。",
+                wrongChar: "汗",
+                correctChar: "汙",
+                hint: "「汙」染跟骯髒的水有關，右邊是「于」；流「汗」的汗右邊是「干」。",
+                options: ["汙", "汗", "污", "迂"]
+            },
+            {
+                sentence: "綠蠵龜最喜歡吃海裡的綠澡了。",
+                wrongChar: "澡",
+                correctChar: "藻",
+                hint: "海「藻」是一種水生植物，所以是艸（艹）部；洗「澡」跟水有關，所以是水（氵）部。",
+                options: ["藻", "澡", "躁", "燥"]
+            }
+        ];
+
+        let currentIndex = 0;
+        let step = 1; 
+        let toastTimer = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            app.innerHTML = ''; 
+
+            if (currentIndex >= questions.length) {
+                app.innerHTML = `
+                    <div class="finish-screen">
+                        <div class="finish-icon">🪸🐠</div>
+                        <h1>海洋守護者，挑戰成功！</h1>
+                        <p class="progress">恭喜你完成了「海中的熱帶雨林」改錯字考驗，海洋裡的珊瑚和熱帶魚都為你歡呼！</p>
+                        <button class="option-btn" onclick="location.reload()" style="margin-top:20px;">再潛水一次</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentQ = questions[currentIndex];
+
+            const title = document.createElement('h1');
+            title.textContent = "G4A10 海中的熱帶雨林";
+            app.appendChild(title);
+
+            const progress = document.createElement('div');
+            progress.className = 'progress';
+            progress.textContent = `第 ${currentIndex + 1} / ${questions.length} 題`;
+            app.appendChild(progress);
+
+            const instruction = document.createElement('div');
+            instruction.className = 'instruction';
+            instruction.innerHTML = step === 1 
+                ? '👉 <b>第一步：</b>讀一讀，點擊句子中奇怪的字。' 
+                : '👉 <b>第二步：</b>看看提示，選出正確的字！';
+            app.appendChild(instruction);
+
+            const sentenceBox = document.createElement('div');
+            sentenceBox.className = 'sentence-box';
+
+            for (let i = 0; i < currentQ.sentence.length; i++) {
+                const char = currentQ.sentence[i];
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.className = 'char';
+
+                if (step === 1) {
+                    span.classList.add('interactive');
+                    span.onclick = () => {
+                        if (char === currentQ.wrongChar) {
+                            step = 2; 
+                            render();
+                        } else if (/[，。、！；？「」]/.test(char)) {
+                            showToast('這是標點符號喔！找找看國字。');
+                        } else {
+                            showToast('這個字沒錯喔，請再仔細找一找！');
+                        }
+                    };
+                } else {
+                    if (char === currentQ.wrongChar) {
+                        span.classList.add('wrong-found');
+                    }
+                }
+                
+                sentenceBox.appendChild(span);
+            }
+            app.appendChild(sentenceBox);
+
+            if (step === 2) {
+                const hintBox = document.createElement('div');
+                hintBox.className = 'hint-box';
+                hintBox.innerHTML = `💡 <b>小提示：</b><br>${currentQ.hint}`;
+                app.appendChild(hintBox);
+
+                const optionsBox = document.createElement('div');
+                optionsBox.className = 'options-box';
+
+                const shuffledOptions = [...currentQ.options].sort(() => Math.random() - 0.5);
+
+                shuffledOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = opt;
+                    btn.onclick = () => {
+                        if (opt === currentQ.correctChar) {
+                            step = 1;
+                            currentIndex++;
+                            render();
+                        } else {
+                            showToast('哎呀，選錯囉！再看一次提示想想看。');
+                        }
+                    };
+                    optionsBox.appendChild(btn);
+                });
+                app.appendChild(optionsBox);
+            }
+        }
+
+        render();
+    </script>
+</body>
+</html>
