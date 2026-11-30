@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>115樂學班國語課</title>
+  <!-- 載入 Google Fonts 芫荽字體 (Iansui) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -12,7 +16,7 @@
     }
 
     body {
-      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Rounded Mplus 1c", sans-serif;
+      font-family: "Iansui", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
       background-color: #fffdf5;
       background-image: radial-gradient(#ffe8a3 2px, transparent 2px), radial-gradient(#ffd6e0 2px, #fffdf5 2px);
       background-size: 40px 40px;
@@ -35,7 +39,7 @@
       text-align: center;
       margin-bottom: 42px;
       background: #ffffff;
-      padding: 32px 24px;
+      padding: 36px 24px;
       border-radius: 30px;
       border: 4px solid #ffb703;
       box-shadow: 0 8px 0 #ffd166;
@@ -44,24 +48,25 @@
 
     .header-deco {
       font-size: 2.2rem;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       letter-spacing: 6px;
     }
 
     header h1 {
-      font-size: 2.2rem;
+      font-size: 3.2rem;
       color: #e76f51;
-      margin-bottom: 10px;
-      letter-spacing: 3px;
-      text-shadow: 2px 2px 0px #ffe8d6;
+      margin-bottom: 14px;
+      letter-spacing: 4px;
+      text-shadow: 3px 3px 0px #ffe8d6;
+      line-height: 1.2;
     }
 
     header p {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: #6d6875;
       background: #fff3b0;
       display: inline-block;
-      padding: 6px 20px;
+      padding: 8px 24px;
       border-radius: 50px;
       font-weight: bold;
     }
@@ -75,9 +80,9 @@
     }
 
     .section-title {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       margin-bottom: 22px;
-      padding: 10px 22px;
+      padding: 10px 24px;
       border-radius: 50px;
       display: inline-flex;
       align-items: center;
@@ -127,7 +132,7 @@
     }
 
     .badge {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: bold;
       padding: 4px 14px;
       border-radius: 50px;
@@ -136,21 +141,21 @@
     }
 
     .lesson-icon {
-      font-size: 1.8rem;
+      font-size: 1.9rem;
       margin-bottom: 6px;
     }
 
     .card-title {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: bold;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       line-height: 1.4;
     }
 
     .card-sub {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: bold;
-      padding: 3px 12px;
+      padding: 4px 14px;
       border-radius: 12px;
     }
 
@@ -203,14 +208,15 @@
     footer {
       margin-top: 10px;
       text-align: center;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: #8d99ae;
       font-weight: bold;
     }
 
     @media (max-width: 600px) {
       header h1 {
-        font-size: 1.7rem;
+        font-size: 2.2rem;
+        letter-spacing: 2px;
       }
       .section-block {
         padding: 20px 16px;
