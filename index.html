@@ -12,72 +12,98 @@
     }
 
     body {
-      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-      background-color: #f4f7f6;
-      color: #333;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Rounded Mplus 1c", sans-serif;
+      background-color: #fffdf5;
+      background-image: radial-gradient(#ffe8a3 2px, transparent 2px), radial-gradient(#ffd6e0 2px, #fffdf5 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      color: #4a4a4a;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px;
+      padding: 36px 20px;
     }
 
     .container {
-      max-width: 850px;
+      max-width: 900px;
       width: 100%;
     }
 
+    /* 可愛童趣看板標題 */
     header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 42px;
       background: #ffffff;
-      padding: 30px 20px;
-      border-radius: 20px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-      border-top: 6px solid #4a90e2;
+      padding: 32px 24px;
+      border-radius: 30px;
+      border: 4px solid #ffb703;
+      box-shadow: 0 8px 0 #ffd166;
+      position: relative;
+    }
+
+    .header-deco {
+      font-size: 2.2rem;
+      margin-bottom: 6px;
+      letter-spacing: 6px;
     }
 
     header h1 {
-      font-size: 2rem;
-      color: #2c3e50;
+      font-size: 2.2rem;
+      color: #e76f51;
       margin-bottom: 10px;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 0px #ffe8d6;
     }
 
     header p {
-      font-size: 1.05rem;
-      color: #666;
+      font-size: 1.1rem;
+      color: #6d6875;
+      background: #fff3b0;
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-weight: bold;
     }
 
     .section-block {
-      margin-bottom: 45px;
+      margin-bottom: 48px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 28px 24px;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
     }
 
     .section-title {
-      font-size: 1.45rem;
-      color: #2c3e50;
-      margin-bottom: 20px;
-      padding-left: 14px;
-      display: flex;
+      font-size: 1.5rem;
+      margin-bottom: 22px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      font-weight: bold;
     }
 
     .section-title.blue-bar {
-      border-left: 6px solid #4a90e2;
+      background-color: #e0f4ff;
+      color: #0077b6;
+      border: 3px solid #90e0ef;
     }
 
     .section-title.green-bar {
-      border-left: 6px solid #38a169;
+      background-color: #e3f9e5;
+      color: #2d6a4f;
+      border: 3px solid #95d5b2;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 20px;
     }
 
+    /* 立體圓角按鈕卡片 */
     .card {
       display: flex;
       flex-direction: column;
@@ -85,71 +111,110 @@
       justify-content: center;
       background: #ffffff;
       text-decoration: none;
-      color: #2c3e50;
-      padding: 26px 20px;
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      border: 2px solid transparent;
-      transition: all 0.25s ease;
+      color: #3d405b;
+      padding: 22px 18px;
+      border-radius: 24px;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .card:active {
+      transform: translateY(2px);
     }
 
     .badge {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: bold;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 12px;
-      transition: all 0.25s ease;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .lesson-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
     }
 
     .card-title {
       font-size: 1.25rem;
       font-weight: bold;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
 
     .card-sub {
       font-size: 0.9rem;
-      color: #888;
+      font-weight: bold;
+      padding: 3px 12px;
+      border-radius: 12px;
     }
 
-    /* 改錯字（藍色主題） */
+    /* 改錯字（天空藍童趣風） */
+    .card.typo {
+      border: 3px solid #8ecae6;
+      box-shadow: 0 6px 0 #8ecae6;
+    }
     .card.typo .badge {
-      background-color: #e8f2fc;
-      color: #2b6cb0;
+      background-color: #caf0f8;
+      color: #0077b6;
+    }
+    .card.typo .card-sub {
+      color: #0096c7;
+      background-color: #f0f9ff;
     }
     .card.typo:hover {
-      box-shadow: 0 12px 24px rgba(74, 144, 226, 0.18);
-      border-color: #4a90e2;
+      background-color: #f4fbff;
+      border-color: #219ebc;
+      box-shadow: 0 10px 0 #219ebc;
     }
     .card.typo:hover .badge {
-      background-color: #4a90e2;
+      background-color: #219ebc;
       color: #ffffff;
     }
 
-    /* 課文文意測驗（綠色主題） */
+    /* 課文文意測驗（青草綠童趣風） */
+    .card.reading {
+      border: 3px solid #95d5b2;
+      box-shadow: 0 6px 0 #95d5b2;
+    }
     .card.reading .badge {
-      background-color: #e6f6ec;
-      color: #276749;
+      background-color: #d8f3dc;
+      color: #2d6a4f;
+    }
+    .card.reading .card-sub {
+      color: #40916c;
+      background-color: #f1faee;
     }
     .card.reading:hover {
-      box-shadow: 0 12px 24px rgba(56, 161, 105, 0.18);
-      border-color: #38a169;
+      background-color: #f6fff8;
+      border-color: #52b788;
+      box-shadow: 0 10px 0 #52b788;
     }
     .card.reading:hover .badge {
-      background-color: #38a169;
+      background-color: #52b788;
       color: #ffffff;
     }
 
     footer {
-      margin-top: 20px;
+      margin-top: 10px;
       text-align: center;
-      font-size: 0.9rem;
-      color: #888;
+      font-size: 0.95rem;
+      color: #8d99ae;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.7rem;
+      }
+      .section-block {
+        padding: 20px 16px;
+      }
     }
   </style>
 </head>
@@ -157,96 +222,109 @@
 
   <div class="container">
     <header>
-      <h1>📚 四年級國語文線上練習</h1>
-      <p>請選擇下方練習項目與單元開始作答</p>
+      <div class="header-deco">🌈 📖 ✏️ 🌟</div>
+      <h1>115樂學班國語課</h1>
+      <p>點選下面的課文按鈕，一起來闖關挑戰吧！</p>
     </header>
 
     <!-- 區塊一：改錯字練習 -->
     <section class="section-block">
-      <h2 class="section-title blue-bar">✏️ 改錯字練習</h2>
+      <h2 class="section-title blue-bar">✏️ 改錯字小偵探</h2>
       <div class="grid">
         <a href="G4A07改錯字.html" class="card typo">
-          <span class="badge">第 07 課</span>
-          <div class="card-title">G4A07 改錯字</div>
-          <div class="card-sub">點擊開始練習 →</div>
+          <span class="badge">第 7 課</span>
+          <div class="lesson-icon">🐿️</div>
+          <div class="card-title">松鼠先生的麵包</div>
+          <div class="card-sub">改錯字練習 ▶</div>
         </a>
 
         <a href="G4A08改錯字.html" class="card typo">
-          <span class="badge">第 08 課</span>
-          <div class="card-title">G4A08 改錯字</div>
-          <div class="card-sub">點擊開始練習 →</div>
+          <span class="badge">第 8 課</span>
+          <div class="lesson-icon">🦸</div>
+          <div class="card-title">平凡的大俠</div>
+          <div class="card-sub">改錯字練習 ▶</div>
         </a>
 
         <a href="G4A09改錯字_2-v3.html" class="card typo">
-          <span class="badge">第 09 課</span>
-          <div class="card-title">G4A09 改錯字</div>
-          <div class="card-sub">點擊開始練習 →</div>
+          <span class="badge">第 9 課</span>
+          <div class="lesson-icon">🏹</div>
+          <div class="card-title">王子折箭</div>
+          <div class="card-sub">改錯字練習 ▶</div>
         </a>
 
         <a href="G4A10改錯字.html" class="card typo">
           <span class="badge">第 10 課</span>
-          <div class="card-title">G4A10 改錯字</div>
-          <div class="card-sub">點擊開始練習 →</div>
+          <div class="lesson-icon">🐠</div>
+          <div class="card-title">海中的熱帶雨林</div>
+          <div class="card-sub">改錯字練習 ▶</div>
         </a>
 
         <a href="G4A11改錯字.html" class="card typo">
           <span class="badge">第 11 課</span>
-          <div class="card-title">G4A11 改錯字</div>
-          <div class="card-sub">點擊開始練習 →</div>
+          <div class="lesson-icon">🏝️</div>
+          <div class="card-title">美食島</div>
+          <div class="card-sub">改錯字練習 ▶</div>
         </a>
 
         <a href="G4A12改錯字.html" class="card typo">
           <span class="badge">第 12 課</span>
-          <div class="card-title">G4A12 改錯字</div>
-          <div class="card-sub">點擊開始練習 →</div>
+          <div class="lesson-icon">🎶</div>
+          <div class="card-title">寧靜的音樂會</div>
+          <div class="card-sub">改錯字練習 ▶</div>
         </a>
       </div>
     </section>
 
     <!-- 區塊二：課文文意測驗 -->
     <section class="section-block">
-      <h2 class="section-title green-bar">📖 課文文意測驗</h2>
+      <h2 class="section-title green-bar">📖 課文文意大挑戰</h2>
       <div class="grid">
         <a href="G4A07課文文意測驗.html" class="card reading">
-          <span class="badge">第 07 課</span>
-          <div class="card-title">G4A07 課文文意測驗</div>
-          <div class="card-sub">點擊開始測驗 →</div>
+          <span class="badge">第 7 課</span>
+          <div class="lesson-icon">🍞</div>
+          <div class="card-title">松鼠先生的麵包</div>
+          <div class="card-sub">課文文意測驗 ▶</div>
         </a>
 
         <a href="G4A08課文文意測驗.html" class="card reading">
-          <span class="badge">第 08 課</span>
-          <div class="card-title">G4A08 課文文意測驗</div>
-          <div class="card-sub">點擊開始測驗 →</div>
+          <span class="badge">第 8 課</span>
+          <div class="lesson-icon">🌟</div>
+          <div class="card-title">平凡的大俠</div>
+          <div class="card-sub">課文文意測驗 ▶</div>
         </a>
 
         <a href="G4A09課文文意測驗.html" class="card reading">
-          <span class="badge">第 09 課</span>
-          <div class="card-title">G4A09 課文文意測驗</div>
-          <div class="card-sub">點擊開始測驗 →</div>
+          <span class="badge">第 9 課</span>
+          <div class="lesson-icon">👑</div>
+          <div class="card-title">王子折箭</div>
+          <div class="card-sub">課文文意測驗 ▶</div>
         </a>
 
         <a href="G4A10課文文意測驗.html" class="card reading">
           <span class="badge">第 10 課</span>
-          <div class="card-title">G4A10 課文文意測驗</div>
-          <div class="card-sub">點擊開始測驗 →</div>
+          <div class="lesson-icon">🪸</div>
+          <div class="card-title">海中的熱帶雨林</div>
+          <div class="card-sub">課文文意測驗 ▶</div>
         </a>
 
         <a href="G4A11課文文意測驗.html" class="card reading">
           <span class="badge">第 11 課</span>
-          <div class="card-title">G4A11 課文文意測驗</div>
-          <div class="card-sub">點擊開始測驗 →</div>
+          <div class="lesson-icon">🍜</div>
+          <div class="card-title">美食島</div>
+          <div class="card-sub">課文文意測驗 ▶</div>
         </a>
 
         <a href="G4A12課文文意測驗.html" class="card reading">
           <span class="badge">第 12 課</span>
-          <div class="card-title">G4A12 課文文意測驗</div>
-          <div class="card-sub">點擊開始測驗 →</div>
+          <div class="lesson-icon">🎻</div>
+          <div class="card-title">寧靜的音樂會</div>
+          <div class="card-sub">課文文意測驗 ▶</div>
         </a>
       </div>
     </section>
 
     <footer>
-      115 學年度國語文數位練習資源
+      🌻 115樂學班國語文數位學習園地 🌻
     </footer>
   </div>
 
