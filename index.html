@@ -67,10 +67,18 @@
       box-shadow: 0 4px 18px rgba(139, 115, 85, 0.04);
     }
 
+    /* 區塊標題列（左側標題 + 右側狐狸貼紙按鈕） */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
     .section-title {
       font-size: 1.85rem;
       color: #3f3c3a;
-      margin-bottom: 24px;
       padding-left: 16px;
       font-weight: bold;
       letter-spacing: 2px;
@@ -89,6 +97,65 @@
     .section-title.green-bar {
       border-left: 6px solid #639a78;
       color: #365e45;
+    }
+
+    /* ================= 區塊專屬狐狸貼紙按鈕 ================= */
+    .fox-random-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: inherit;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      flex-shrink: 0;
+    }
+
+    .fox-random-btn img {
+      width: 78px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 4px 6px rgba(74, 59, 50, 0.16));
+      transition: filter 0.2s ease;
+    }
+
+    .fox-random-label {
+      margin-top: -6px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    /* 三個區塊的按鈕標籤對應色 */
+    .fox-random-btn.typo-btn .fox-random-label {
+      background-color: #5c8db8;
+    }
+    .fox-random-btn.vocab-btn .fox-random-label {
+      background-color: #d47a6a;
+    }
+    .fox-random-btn.reading-btn .fox-random-label {
+      background-color: #639a78;
+    }
+
+    .fox-random-btn:hover {
+      transform: scale(1.08) translateY(-4px) rotate(-2deg);
+    }
+
+    .fox-random-btn:hover img {
+      filter: drop-shadow(0 8px 12px rgba(74, 59, 50, 0.22));
+    }
+
+    .fox-random-btn:active {
+      transform: scale(0.95) translateY(2px);
     }
 
     .grid {
@@ -194,65 +261,9 @@
 
     footer {
       margin-top: 12px;
-      margin-bottom: 40px;
       text-align: center;
       font-size: 1.1rem;
       color: #8c8279;
-    }
-
-    /* ================= 狐狸貼紙懸浮按鈕樣式 ================= */
-    .fox-sticker-btn {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 100;
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-family: inherit;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .fox-sticker-btn img {
-      width: 115px;
-      height: auto;
-      display: block;
-      /* 沿著貼紙白邊產生自然立體陰影 */
-      filter: drop-shadow(0 6px 10px rgba(74, 59, 50, 0.18));
-      transition: filter 0.2s ease;
-    }
-
-    .fox-sticker-label {
-      margin-top: -6px;
-      background-color: #d98a5f; /* 搭配標題頂部的暖橘色 */
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-      padding: 5px 14px;
-      border-radius: 50px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 4px 10px rgba(139, 115, 85, 0.2);
-    }
-
-    /* 滑鼠移過去：放大、微晃、陰影變深 */
-    .fox-sticker-btn:hover {
-      transform: scale(1.08) translateY(-5px) rotate(-2deg);
-    }
-
-    .fox-sticker-btn:hover img {
-      filter: drop-shadow(0 10px 16px rgba(74, 59, 50, 0.25));
-    }
-
-    /* 點擊瞬間：下壓手感 */
-    .fox-sticker-btn:active {
-      transform: scale(0.94) translateY(2px);
     }
 
     @media (max-width: 600px) {
@@ -266,20 +277,18 @@
       .section-block {
         padding: 24px 18px;
       }
+      .section-title {
+        font-size: 1.55rem;
+      }
+      .fox-random-btn img {
+        width: 64px;
+      }
+      .fox-random-label {
+        font-size: 0.8rem;
+        padding: 3px 10px;
+      }
       .card-title {
         font-size: 1.45rem;
-      }
-      /* 手機版貼紙稍微縮小，避免遮住課文卡片文字 */
-      .fox-sticker-btn {
-        right: 14px;
-        bottom: 14px;
-      }
-      .fox-sticker-btn img {
-        width: 85px;
-      }
-      .fox-sticker-label {
-        font-size: 0.85rem;
-        padding: 4px 10px;
       }
     }
   </style>
@@ -294,7 +303,13 @@
 
     <!-- 區塊一：改錯字練習 -->
     <section class="section-block">
-      <h2 class="section-title blue-bar">改錯字練習</h2>
+      <div class="section-header">
+        <h2 class="section-title blue-bar">改錯字練習</h2>
+        <button class="fox-random-btn typo-btn" onclick="randomByCategory('typo')" title="隨機抽一課改錯字練習">
+          <img src="fox-sticker.png" alt="改錯字隨機抽一課狐狸按鈕">
+          <span class="fox-random-label">隨機抽一課</span>
+        </button>
+      </div>
       <div class="grid">
         <a href="G4A07改錯字.html" target="_blank" class="card typo">
           <span class="badge">第 7 課</span>
@@ -336,7 +351,13 @@
 
     <!-- 區塊二：語詞解釋配對 -->
     <section class="section-block">
-      <h2 class="section-title warm-bar">語詞解釋配對</h2>
+      <div class="section-header">
+        <h2 class="section-title warm-bar">語詞解釋配對</h2>
+        <button class="fox-random-btn vocab-btn" onclick="randomByCategory('vocab')" title="隨機抽一課語詞解釋配對">
+          <img src="fox-sticker.png" alt="語詞配對隨機抽一課狐狸按鈕">
+          <span class="fox-random-label">隨機抽一課</span>
+        </button>
+      </div>
       <div class="grid">
         <a href="G4A07語詞解釋配對.html" target="_blank" class="card vocab">
           <span class="badge">第 7 課</span>
@@ -378,7 +399,13 @@
 
     <!-- 區塊三：課文文意測驗 -->
     <section class="section-block">
-      <h2 class="section-title green-bar">課文文意測驗</h2>
+      <div class="section-header">
+        <h2 class="section-title green-bar">課文文意測驗</h2>
+        <button class="fox-random-btn reading-btn" onclick="randomByCategory('reading')" title="隨機抽一課課文文意測驗">
+          <img src="fox-sticker.png" alt="文意測驗隨機抽一課狐狸按鈕">
+          <span class="fox-random-label">隨機抽一課</span>
+        </button>
+      </div>
       <div class="grid">
         <a href="G4A07課文文意測驗.html" target="_blank" class="card reading">
           <span class="badge">第 7 課</span>
@@ -423,18 +450,13 @@
     </footer>
   </div>
 
-  <!-- 狐狸貼紙按鈕 -->
-  <button class="fox-sticker-btn" onclick="randomPractice()" title="點我隨機抽一關練習！">
-    <img src="fox-sticker.png" alt="看書小狐狸貼紙按鈕">
-    <span class="fox-sticker-label">隨機抽一題</span>
-  </button>
-
   <script>
-    // 點擊狐狸貼紙：自動從畫面上 18 個練習中隨機挑一個開啟
-    function randomPractice() {
-      const allCards = document.querySelectorAll('.card');
-      const randomIndex = Math.floor(Math.random() * allCards.length);
-      const chosenCard = allCards[randomIndex];
+    // 依照點擊的類別（typo / vocab / reading），只從該類別的卡片中隨機抽一課開啟
+    function randomByCategory(categoryClass) {
+      const categoryCards = document.querySelectorAll('.card.' + categoryClass);
+      if (categoryCards.length === 0) return;
+      const randomIndex = Math.floor(Math.random() * categoryCards.length);
+      const chosenCard = categoryCards[randomIndex];
       window.open(chosenCard.href, '_blank');
     }
   </script>
