@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>第十二課 不一樣的團圓 - 改錯字大挑戰</title>
     <style>
-        /* 引入芫荽字體與 Klee One 作為備用 */
+        /* 引入芫荽字體與 Klee One 作為備用，提供適合國小生閱讀的手寫楷體風格 */
         @import url('https://fonts.googleapis.com/css2?family=Iansui&family=Klee+One:wght@400;600&display=swap');
 
+        /* 主題色彩變數設定 */
         :root {
-            --primary: #ea580c; /* Warm Terracotta / Reunion Orange */
+            --primary: #ea580c; /* 溫暖陶土橘 */
             --primary-hover: #c2410c;
             --bg-color: #fff7ed;
             --correct-bg: #ffedd5;
@@ -18,8 +19,8 @@
             --hint-border: #eab308;
         }
 
+        /* 頁面基礎版面配置 */
         body {
-            /* 全面套用芫荽字體 */
             font-family: 'Iansui', 'Klee One', '標楷體', BiauKai, sans-serif;
             background-color: var(--bg-color);
             color: #333;
@@ -32,6 +33,7 @@
             box-sizing: border-box;
         }
 
+        /* 主遊戲卡片容器 */
         .container {
             background: white;
             padding: 40px;
@@ -43,6 +45,7 @@
             position: relative;
         }
 
+        /* 標題樣式 */
         h1 {
             color: var(--primary);
             font-size: 2.5rem;
@@ -50,6 +53,7 @@
             margin-bottom: 10px;
         }
 
+        /* 進度文字樣式 */
         .progress {
             font-size: 1.2rem;
             color: #64748b;
@@ -57,6 +61,7 @@
             font-weight: bold;
         }
 
+        /* 步驟引導標籤 */
         .instruction {
             font-size: 1.5rem;
             color: #475569;
@@ -67,6 +72,7 @@
             margin-bottom: 30px;
         }
 
+        /* 句子展示區塊 */
         .sentence-box {
             display: flex;
             flex-wrap: wrap;
@@ -75,6 +81,7 @@
             margin-bottom: 30px;
         }
 
+        /* 單一字元樣式 */
         .char {
             display: inline-block;
             font-size: 3.5rem; /* 給國小生看的大字體 */
@@ -87,12 +94,14 @@
             user-select: none;
         }
 
+        /* 第一步可點擊互動效果 */
         .char.interactive:hover {
             background-color: var(--correct-bg);
             transform: scale(1.15) translateY(-5px);
             box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
         }
 
+        /* 找到錯字後的標記樣式 */
         .char.wrong-found {
             color: var(--wrong-color);
             font-weight: bold;
@@ -100,6 +109,7 @@
             cursor: default;
         }
 
+        /* 提示框樣式 */
         .hint-box {
             background-color: var(--hint-bg);
             border: 3px dashed var(--hint-border);
@@ -112,6 +122,7 @@
             animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
+        /* 選項按鈕容器 */
         .options-box {
             display: flex;
             justify-content: center;
@@ -120,6 +131,7 @@
             animation: fadeIn 0.5s;
         }
 
+        /* 選項按鈕樣式 */
         .option-btn {
             font-family: inherit;
             font-size: 3rem;
@@ -140,6 +152,7 @@
             box-shadow: 0 8px 15px rgba(234, 88, 12, 0.3);
         }
 
+        /* 底部浮動提示訊息 (Toast) */
         #toast {
             position: fixed;
             bottom: -100px;
@@ -159,6 +172,7 @@
             bottom: 30px;
         }
 
+        /* 過關畫面樣式 */
         .finish-screen {
             animation: popIn 0.5s ease;
         }
@@ -168,6 +182,7 @@
             margin-bottom: 20px;
         }
 
+        /* 動畫關鍵影格 */
         @keyframes popIn {
             0% { opacity: 0; transform: scale(0.9); }
             100% { opacity: 1; transform: scale(1); }
@@ -180,13 +195,19 @@
 </head>
 <body>
 
+    <!-- 應用程式主容器 -->
     <div class="container" id="app">
         <!-- 內容會由 JavaScript 動態產生 -->
     </div>
 
+    <!-- 錯誤回饋提示條 -->
     <div id="toast">這是提示訊息</div>
 
     <script>
+        /**
+         * 第十二課《不一樣的團圓》改錯字題庫
+         * 每題包含：sentence(句子)、wrongChar(錯字)、correctChar(正字)、hint(部首或字義提示)、options(選項陣列)
+         */
         const questions = [
             {
                 sentence: "中秋節是全家人專聚吃月餅的日子。",
@@ -196,17 +217,17 @@
                 options: ["團", "專", "圖", "圓"]
             },
             {
-                sentence: "晚餐吃得太飽了，桌上乘下很多菜。",
-                wrongChar: "乘",
+                sentence: "晚餐吃得太飽了，桌上勝下很多菜。",
+                wrongChar: "勝",
                 correctChar: "剩",
-                hint: "「剩」下的剩右邊有「刀」部（刂）；「乘」坐火車的乘沒有刀部喔。",
-                options: ["剩", "乘", "乖", "盛"]
+                hint: "「剩」下的剩右邊是「刀」部（刂），表示多餘留下來的；「勝」利的勝右邊是「力」部，指贏得比賽。",
+                options: ["剩", "勝", "乘", "盛"]
             },
             {
-                sentence: "哥哥生氣了，一聲不響地墨墨坐在角落。",
+                sentence: "他微笑著點頭，算是墨認了這個決定。",
                 wrongChar: "墨",
                 correctChar: "默",
-                hint: "沉「默」不出聲，跟狗有關（犬部）；寫字用的「墨」水，下面是「土」。",
+                hint: "「默」認、沉默不出聲，右邊是「犬」部；寫字用的「墨」水，下面是「土」部。",
                 options: ["默", "墨", "黑", "點"]
             },
             {
@@ -224,7 +245,7 @@
                 options: ["視", "現", "規", "觀"]
             },
             {
-                sentence: "爸爸正在用手機回覆公司的重耍迅息。",
+                sentence: "爸爸正在用手機回覆公司的重要迅息。",
                 wrongChar: "迅",
                 correctChar: "訊",
                 hint: "傳送音「訊」、訊息要用言語溝通（言部）；「迅」速是指速度很快（辶部）。",
@@ -288,116 +309,143 @@
             }
         ];
 
-        let currentIndex = 0;
-        let step = 1; 
+        // 遊戲狀態管理變數
+        let currentIndex = 0; // 目前題號索引
+        let step = 1;         // 1: 找出錯字階段, 2: 選出正字階段
         let toastTimer = null;
 
+        /**
+         * 顯示底部提示訊息 (Toast)
+         * @param {string} msg - 要顯示的提示文字
+         */
         function showToast(msg) {
             const toast = document.getElementById('toast');
+            if (!toast) return;
+
             toast.textContent = msg;
             toast.classList.add('show');
-            
+
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
             }, 2000);
         }
 
+        /**
+         * 根據目前遊戲狀態重新渲染畫面
+         */
         function render() {
-            const app = document.getElementById('app');
-            app.innerHTML = ''; 
+            try {
+                const app = document.getElementById('app');
+                if (!app) throw new Error('找不到主容器元素 #app');
 
-            if (currentIndex >= questions.length) {
-                app.innerHTML = `
-                    <div class="finish-screen">
-                        <div class="finish-icon">🏮</div>
-                        <h1>太棒了！挑戰成功！</h1>
-                        <p class="progress">你已經完成了「第十二課 不一樣的團圓」所有的改錯字練習！</p>
-                        <button class="option-btn" onclick="location.reload()" style="margin-top:20px;">再玩一次</button>
-                    </div>
-                `;
-                return;
-            }
+                app.innerHTML = '';
 
-            const currentQ = questions[currentIndex];
-
-            const title = document.createElement('h1');
-            title.textContent = "第十二課 不一樣的團圓";
-            app.appendChild(title);
-
-            const progress = document.createElement('div');
-            progress.className = 'progress';
-            progress.textContent = `第 ${currentIndex + 1} / ${questions.length} 題`;
-            app.appendChild(progress);
-
-            const instruction = document.createElement('div');
-            instruction.className = 'instruction';
-            instruction.innerHTML = step === 1 
-                ? '👉 <b>第一步：</b>讀一讀，點擊句子中奇怪的字。' 
-                : '👉 <b>第二步：</b>看看提示，選出正確的字！';
-            app.appendChild(instruction);
-
-            const sentenceBox = document.createElement('div');
-            sentenceBox.className = 'sentence-box';
-
-            for (let i = 0; i < currentQ.sentence.length; i++) {
-                const char = currentQ.sentence[i];
-                const span = document.createElement('span');
-                span.textContent = char;
-                span.className = 'char';
-
-                if (step === 1) {
-                    span.classList.add('interactive');
-                    span.onclick = () => {
-                        if (char === currentQ.wrongChar) {
-                            step = 2; 
-                            render();
-                        } else if (/[，。、！；？「」]/.test(char)) {
-                            showToast('這是標點符號喔！找找看國字。');
-                        } else {
-                            showToast('這個字沒錯喔，再仔細看一看！');
-                        }
-                    };
-                } else {
-                    if (char === currentQ.wrongChar) {
-                        span.classList.add('wrong-found');
-                    }
+                // 若所有題目皆已完成，顯示過關畫面
+                if (currentIndex >= questions.length) {
+                    app.innerHTML = `
+                        <div class="finish-screen">
+                            <div class="finish-icon">🏮</div>
+                            <h1>太棒了！挑戰成功！</h1>
+                            <p class="progress">你已經完成了「第十二課 不一樣的團圓」所有的改錯字練習！</p>
+                            <button class="option-btn" onclick="location.reload()" style="margin-top:20px;">再玩一次</button>
+                        </div>
+                    `;
+                    return;
                 }
-                
-                sentenceBox.appendChild(span);
-            }
-            app.appendChild(sentenceBox);
 
-            if (step === 2) {
-                const hintBox = document.createElement('div');
-                hintBox.className = 'hint-box';
-                hintBox.innerHTML = `💡 <b>提示思考：</b><br>${currentQ.hint}`;
-                app.appendChild(hintBox);
+                const currentQ = questions[currentIndex];
 
-                const optionsBox = document.createElement('div');
-                optionsBox.className = 'options-box';
+                // 渲染課次標題
+                const title = document.createElement('h1');
+                title.textContent = "第十二課 不一樣的團圓";
+                app.appendChild(title);
 
-                const shuffledOptions = [...currentQ.options].sort(() => Math.random() - 0.5);
+                // 渲染題數進度
+                const progress = document.createElement('div');
+                progress.className = 'progress';
+                progress.textContent = `第 ${currentIndex + 1} / ${questions.length} 題`;
+                app.appendChild(progress);
 
-                shuffledOptions.forEach(opt => {
-                    const btn = document.createElement('button');
-                    btn.className = 'option-btn';
-                    btn.textContent = opt;
-                    btn.onclick = () => {
-                        if (opt === currentQ.correctChar) {
-                            step = 1;
-                            currentIndex++;
-                            render();
-                        } else {
-                            showToast('哎呀，選錯囉！再看一次提示想想看部首。');
+                // 渲染步驟說明
+                const instruction = document.createElement('div');
+                instruction.className = 'instruction';
+                instruction.innerHTML = step === 1
+                    ? '👉 <b>第一步：</b>讀一讀，點擊句子中奇怪的字。'
+                    : '👉 <b>第二步：</b>看看提示，選出正確的字！';
+                app.appendChild(instruction);
+
+                // 渲染句子字元
+                const sentenceBox = document.createElement('div');
+                sentenceBox.className = 'sentence-box';
+
+                for (let i = 0; i < currentQ.sentence.length; i++) {
+                    const char = currentQ.sentence[i];
+                    const span = document.createElement('span');
+                    span.textContent = char;
+                    span.className = 'char';
+
+                    if (step === 1) {
+                        // 第一步：為每個字元加上點擊偵測
+                        span.classList.add('interactive');
+                        span.onclick = () => {
+                            if (char === currentQ.wrongChar) {
+                                step = 2;
+                                render();
+                            } else if (/[，。、！；？「」]/.test(char)) {
+                                showToast('這是標點符號喔！找找看國字。');
+                            } else {
+                                showToast('這個字沒錯喔，再仔細看一看！');
+                            }
+                        };
+                    } else {
+                        // 第二步：將找到的錯字標紅並加上底線
+                        if (char === currentQ.wrongChar) {
+                            span.classList.add('wrong-found');
                         }
-                    };
-                    optionsBox.appendChild(btn);
-                });
-                app.appendChild(optionsBox);
+                    }
+
+                    sentenceBox.appendChild(span);
+                }
+                app.appendChild(sentenceBox);
+
+                // 第二步：顯示提示與隨機排序的選項按鈕
+                if (step === 2) {
+                    const hintBox = document.createElement('div');
+                    hintBox.className = 'hint-box';
+                    hintBox.innerHTML = `💡 <b>提示思考：</b><br>${currentQ.hint}`;
+                    app.appendChild(hintBox);
+
+                    const optionsBox = document.createElement('div');
+                    optionsBox.className = 'options-box';
+
+                    // 每次隨機打亂選項順序，避免背誦按鈕位置
+                    const shuffledOptions = [...currentQ.options].sort(() => Math.random() - 0.5);
+
+                    shuffledOptions.forEach(opt => {
+                        const btn = document.createElement('button');
+                        btn.className = 'option-btn';
+                        btn.textContent = opt;
+                        btn.onclick = () => {
+                            if (opt === currentQ.correctChar) {
+                                step = 1;
+                                currentIndex++;
+                                render();
+                            } else {
+                                showToast('哎呀，選錯囉！再看一次提示想想看部首。');
+                            }
+                        };
+                        optionsBox.appendChild(btn);
+                    });
+                    app.appendChild(optionsBox);
+                }
+            } catch (error) {
+                console.error('畫面渲染發生錯誤：', error);
+                showToast('畫面載入發生錯誤，請重新整理頁面。');
             }
         }
 
+        // 初始化遊戲畫面
         render();
     </script>
 </body>
