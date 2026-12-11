@@ -34,9 +34,9 @@
     /* 簡約溫馨標題區 */
     header {
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: 32px;
       background: #ffffff;
-      padding: 42px 28px;
+      padding: 36px 28px 32px;
       border-radius: 24px;
       border: 1px solid #ece5db;
       border-top: 8px solid #d98a5f;
@@ -44,18 +44,68 @@
     }
 
     header h1 {
-      font-size: 3.6rem;
+      font-size: 3.4rem;
       color: #4a3b32;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: 4px;
       line-height: 1.25;
       font-weight: bold;
     }
 
     header p {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: #7a6e65;
       letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    /* ================= 年級分頁切換按鈕 ================= */
+    .grade-tabs {
+      display: inline-flex;
+      background-color: #f4efe8;
+      padding: 6px;
+      border-radius: 50px;
+      border: 1px solid #e6ddd0;
+      gap: 8px;
+    }
+
+    .grade-tab {
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      padding: 10px 36px;
+      border-radius: 50px;
+      border: none;
+      background: transparent;
+      color: #7a6e65;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .grade-tab:hover {
+      color: #4a3b32;
+    }
+
+    .grade-tab.active {
+      background-color: #d98a5f;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 138, 95, 0.35);
+    }
+
+    /* 年級內容容器（未選中時隱藏） */
+    .grade-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .grade-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .section-block {
@@ -274,6 +324,10 @@
       header p {
         font-size: 1.15rem;
       }
+      .grade-tab {
+        font-size: 1.15rem;
+        padding: 8px 24px;
+      }
       .section-block {
         padding: 24px 18px;
       }
@@ -298,152 +352,260 @@
   <div class="container">
     <header>
       <h1>115樂學班國語課</h1>
-      <p>請點選下方課文單元開始練習</p>
+      <p>請先選擇年級，再點選下方課文單元開始練習</p>
+      
+      <!-- 年級切換按鈕 -->
+      <div class="grade-tabs" role="tablist">
+        <button class="grade-tab" data-target="grade-3" onclick="switchGrade('grade-3', this)">三年級</button>
+        <button class="grade-tab active" data-target="grade-4" onclick="switchGrade('grade-4', this)">四年級</button>
+      </div>
     </header>
 
-    <!-- 區塊一：改錯字練習 -->
-    <section class="section-block">
-      <div class="section-header">
-        <h2 class="section-title blue-bar">改錯字練習</h2>
-        <button class="fox-random-btn typo-btn" onclick="randomByCategory('typo')" title="隨機抽一課改錯字練習">
-          <img src="fox-sticker.png" alt="改錯字隨機抽一課狐狸按鈕">
-          <span class="fox-random-label">隨機抽一課</span>
-        </button>
-      </div>
-      <div class="grid">
-        <a href="G4A07改錯字.html" target="_blank" class="card typo">
-          <span class="badge">第 7 課</span>
-          <div class="card-title">松鼠先生的麵包</div>
-          <div class="card-sub">開始練習</div>
-        </a>
+    <!-- ==================== 三年級課程區塊 ==================== -->
+    <div id="grade-3" class="grade-panel">
+      <!-- 三年級：改錯字練習 -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2 class="section-title blue-bar">三年級｜改錯字練習</h2>
+          <button class="fox-random-btn typo-btn" onclick="randomByCategory('grade-3', 'typo')" title="隨機抽一課三年級改錯字">
+            <img src="fox-sticker.png" alt="改錯字隨機抽一課狐狸按鈕">
+            <span class="fox-random-label">隨機抽一課</span>
+          </button>
+        </div>
+        <div class="grid">
+          <a href="G3A07改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 7 課</span>
+            <div class="card-title">風的味道</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A08改錯字.html" target="_blank" class="card typo">
-          <span class="badge">第 8 課</span>
-          <div class="card-title">平凡的大俠</div>
-          <div class="card-sub">開始練習</div>
-        </a>
+          <a href="G3A08改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 8 課</span>
+            <div class="card-title">寄居蟹找新家</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A09改錯字_2-v3.html" target="_blank" class="card typo">
-          <span class="badge">第 9 課</span>
-          <div class="card-title">王子折箭</div>
-          <div class="card-sub">開始練習</div>
-        </a>
+          <a href="G3A09改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 9 課</span>
+            <div class="card-title">阿塱壹古道</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A10改錯字.html" target="_blank" class="card typo">
-          <span class="badge">第 10 課</span>
-          <div class="card-title">海中的熱帶雨林</div>
-          <div class="card-sub">開始練習</div>
-        </a>
+          <a href="G3A10改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 10 課</span>
+            <div class="card-title">秋千上的婚禮</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A11改錯字.html" target="_blank" class="card typo">
-          <span class="badge">第 11 課</span>
-          <div class="card-title">美食島</div>
-          <div class="card-sub">開始練習</div>
-        </a>
+          <a href="G3A11改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 11 課</span>
+            <div class="card-title">一路平安</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A12改錯字.html" target="_blank" class="card typo">
-          <span class="badge">第 12 課</span>
-          <div class="card-title">寧靜的音樂會</div>
-          <div class="card-sub">開始練習</div>
-        </a>
-      </div>
-    </section>
+          <a href="G3A12改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 12 課</span>
+            <div class="card-title">不一樣的團圓</div>
+            <div class="card-sub">開始練習</div>
+          </a>
+        </div>
+      </section>
 
-    <!-- 區塊二：語詞解釋配對 -->
-    <section class="section-block">
-      <div class="section-header">
-        <h2 class="section-title warm-bar">語詞解釋配對</h2>
-        <button class="fox-random-btn vocab-btn" onclick="randomByCategory('vocab')" title="隨機抽一課語詞解釋配對">
-          <img src="fox-sticker.png" alt="語詞配對隨機抽一課狐狸按鈕">
-          <span class="fox-random-label">隨機抽一課</span>
-        </button>
-      </div>
-      <div class="grid">
-        <a href="G4A07語詞解釋配對.html" target="_blank" class="card vocab">
-          <span class="badge">第 7 課</span>
-          <div class="card-title">松鼠先生的麵包</div>
-          <div class="card-sub">開始配對</div>
-        </a>
+      <!-- 三年級：語詞配對 -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2 class="section-title warm-bar">三年級｜語詞配對</h2>
+          <button class="fox-random-btn vocab-btn" onclick="randomByCategory('grade-3', 'vocab')" title="隨機抽一課三年級語詞配對">
+            <img src="fox-sticker.png" alt="語詞配對隨機抽一課狐狸按鈕">
+            <span class="fox-random-label">隨機抽一課</span>
+          </button>
+        </div>
+        <div class="grid">
+          <a href="G3A07語詞配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 7 課</span>
+            <div class="card-title">風的味道</div>
+            <div class="card-sub">開始配對</div>
+          </a>
 
-        <a href="G4A08語詞解釋配對.html" target="_blank" class="card vocab">
-          <span class="badge">第 8 課</span>
-          <div class="card-title">平凡的大俠</div>
-          <div class="card-sub">開始配對</div>
-        </a>
+          <a href="G3A08語詞配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 8 課</span>
+            <div class="card-title">寄居蟹找新家</div>
+            <div class="card-sub">開始配對</div>
+          </a>
 
-        <a href="G4A09語詞解釋配對.html" target="_blank" class="card vocab">
-          <span class="badge">第 9 課</span>
-          <div class="card-title">王子折箭</div>
-          <div class="card-sub">開始配對</div>
-        </a>
+          <a href="G3A09語詞配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 9 課</span>
+            <div class="card-title">阿塱壹古道</div>
+            <div class="card-sub">開始配對</div>
+          </a>
 
-        <a href="G4A10語詞解釋配對.html" target="_blank" class="card vocab">
-          <span class="badge">第 10 課</span>
-          <div class="card-title">海中的熱帶雨林</div>
-          <div class="card-sub">開始配對</div>
-        </a>
+          <a href="G3A10語詞配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 10 課</span>
+            <div class="card-title">秋千上的婚禮</div>
+            <div class="card-sub">開始配對</div>
+          </a>
 
-        <a href="G4A11語詞解釋配對.html" target="_blank" class="card vocab">
-          <span class="badge">第 11 課</span>
-          <div class="card-title">美食島</div>
-          <div class="card-sub">開始配對</div>
-        </a>
+          <a href="G3A11語詞配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 11 課</span>
+            <div class="card-title">一路平安</div>
+            <div class="card-sub">開始配對</div>
+          </a>
 
-        <a href="G4A12語詞解釋配對.html" target="_blank" class="card vocab">
-          <span class="badge">第 12 課</span>
-          <div class="card-title">寧靜的音樂會</div>
-          <div class="card-sub">開始配對</div>
-        </a>
-      </div>
-    </section>
+          <a href="G3A12語詞配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 12 課</span>
+            <div class="card-title">不一樣的團圓</div>
+            <div class="card-sub">開始配對</div>
+          </a>
+        </div>
+      </section>
+    </div>
 
-    <!-- 區塊三：課文文意測驗 -->
-    <section class="section-block">
-      <div class="section-header">
-        <h2 class="section-title green-bar">課文文意測驗</h2>
-        <button class="fox-random-btn reading-btn" onclick="randomByCategory('reading')" title="隨機抽一課課文文意測驗">
-          <img src="fox-sticker.png" alt="文意測驗隨機抽一課狐狸按鈕">
-          <span class="fox-random-label">隨機抽一課</span>
-        </button>
-      </div>
-      <div class="grid">
-        <a href="G4A07課文文意測驗.html" target="_blank" class="card reading">
-          <span class="badge">第 7 課</span>
-          <div class="card-title">松鼠先生的麵包</div>
-          <div class="card-sub">開始測驗</div>
-        </a>
+    <!-- ==================== 四年級課程區塊 ==================== -->
+    <div id="grade-4" class="grade-panel active">
+      <!-- 四年級：改錯字練習 -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2 class="section-title blue-bar">四年級｜改錯字練習</h2>
+          <button class="fox-random-btn typo-btn" onclick="randomByCategory('grade-4', 'typo')" title="隨機抽一課四年級改錯字">
+            <img src="fox-sticker.png" alt="改錯字隨機抽一課狐狸按鈕">
+            <span class="fox-random-label">隨機抽一課</span>
+          </button>
+        </div>
+        <div class="grid">
+          <a href="G4A07改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 7 課</span>
+            <div class="card-title">松鼠先生的麵包</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A08課文文意測驗.html" target="_blank" class="card reading">
-          <span class="badge">第 8 課</span>
-          <div class="card-title">平凡的大俠</div>
-          <div class="card-sub">開始測驗</div>
-        </a>
+          <a href="G4A08改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 8 課</span>
+            <div class="card-title">平凡的大俠</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A09課文文意測驗.html" target="_blank" class="card reading">
-          <span class="badge">第 9 課</span>
-          <div class="card-title">王子折箭</div>
-          <div class="card-sub">開始測驗</div>
-        </a>
+          <a href="G4A09改錯字_2-v3.html" target="_blank" class="card typo">
+            <span class="badge">第 9 課</span>
+            <div class="card-title">王子折箭</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A10課文文意測驗.html" target="_blank" class="card reading">
-          <span class="badge">第 10 課</span>
-          <div class="card-title">海中的熱帶雨林</div>
-          <div class="card-sub">開始測驗</div>
-        </a>
+          <a href="G4A10改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 10 課</span>
+            <div class="card-title">海中的熱帶雨林</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A11課文文意測驗.html" target="_blank" class="card reading">
-          <span class="badge">第 11 課</span>
-          <div class="card-title">美食島</div>
-          <div class="card-sub">開始測驗</div>
-        </a>
+          <a href="G4A11改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 11 課</span>
+            <div class="card-title">美食島</div>
+            <div class="card-sub">開始練習</div>
+          </a>
 
-        <a href="G4A12課文文意測驗.html" target="_blank" class="card reading">
-          <span class="badge">第 12 課</span>
-          <div class="card-title">寧靜的音樂會</div>
-          <div class="card-sub">開始測驗</div>
-        </a>
-      </div>
-    </section>
+          <a href="G4A12改錯字.html" target="_blank" class="card typo">
+            <span class="badge">第 12 課</span>
+            <div class="card-title">寧靜的音樂會</div>
+            <div class="card-sub">開始練習</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 四年級：語詞解釋配對 -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2 class="section-title warm-bar">四年級｜語詞解釋配對</h2>
+          <button class="fox-random-btn vocab-btn" onclick="randomByCategory('grade-4', 'vocab')" title="隨機抽一課四年級語詞配對">
+            <img src="fox-sticker.png" alt="語詞配對隨機抽一課狐狸按鈕">
+            <span class="fox-random-label">隨機抽一課</span>
+          </button>
+        </div>
+        <div class="grid">
+          <a href="G4A07語詞解釋配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 7 課</span>
+            <div class="card-title">松鼠先生的麵包</div>
+            <div class="card-sub">開始配對</div>
+          </a>
+
+          <a href="G4A08語詞解釋配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 8 課</span>
+            <div class="card-title">平凡的大俠</div>
+            <div class="card-sub">開始配對</div>
+          </a>
+
+          <a href="G4A09語詞解釋配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 9 課</span>
+            <div class="card-title">王子折箭</div>
+            <div class="card-sub">開始配對</div>
+          </a>
+
+          <a href="G4A10語詞解釋配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 10 課</span>
+            <div class="card-title">海中的熱帶雨林</div>
+            <div class="card-sub">開始配對</div>
+          </a>
+
+          <a href="G4A11語詞解釋配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 11 課</span>
+            <div class="card-title">美食島</div>
+            <div class="card-sub">開始配對</div>
+          </a>
+
+          <a href="G4A12語詞解釋配對.html" target="_blank" class="card vocab">
+            <span class="badge">第 12 課</span>
+            <div class="card-title">寧靜的音樂會</div>
+            <div class="card-sub">開始配對</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 四年級：課文文意測驗 -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2 class="section-title green-bar">四年級｜課文文意測驗</h2>
+          <button class="fox-random-btn reading-btn" onclick="randomByCategory('grade-4', 'reading')" title="隨機抽一課四年級文意測驗">
+            <img src="fox-sticker.png" alt="文意測驗隨機抽一課狐狸按鈕">
+            <span class="fox-random-label">隨機抽一課</span>
+          </button>
+        </div>
+        <div class="grid">
+          <a href="G4A07課文文意測驗.html" target="_blank" class="card reading">
+            <span class="badge">第 7 課</span>
+            <div class="card-title">松鼠先生的麵包</div>
+            <div class="card-sub">開始測驗</div>
+          </a>
+
+          <a href="G4A08課文文意測驗.html" target="_blank" class="card reading">
+            <span class="badge">第 8 課</span>
+            <div class="card-title">平凡的大俠</div>
+            <div class="card-sub">開始測驗</div>
+          </a>
+
+          <a href="G4A09課文文意測驗.html" target="_blank" class="card reading">
+            <span class="badge">第 9 課</span>
+            <div class="card-title">王子折箭</div>
+            <div class="card-sub">開始測驗</div>
+          </a>
+
+          <a href="G4A10課文文意測驗.html" target="_blank" class="card reading">
+            <span class="badge">第 10 課</span>
+            <div class="card-title">海中的熱帶雨林</div>
+            <div class="card-sub">開始測驗</div>
+          </a>
+
+          <a href="G4A11課文文意測驗.html" target="_blank" class="card reading">
+            <span class="badge">第 11 課</span>
+            <div class="card-title">美食島</div>
+            <div class="card-sub">開始測驗</div>
+          </a>
+
+          <a href="G4A12課文文意測驗.html" target="_blank" class="card reading">
+            <span class="badge">第 12 課</span>
+            <div class="card-title">寧靜的音樂會</div>
+            <div class="card-sub">開始測驗</div>
+          </a>
+        </div>
+      </section>
+    </div>
 
     <footer>
       115樂學班國語文數位學習園地
@@ -451,9 +613,18 @@
   </div>
 
   <script>
-    // 依照點擊的類別（typo / vocab / reading），只從該類別的卡片中隨機抽一課開啟
-    function randomByCategory(categoryClass) {
-      const categoryCards = document.querySelectorAll('.card.' + categoryClass);
+    // 切換三年級 / 四年級分頁
+    function switchGrade(gradeId, btnElement) {
+      document.querySelectorAll('.grade-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.grade-panel').forEach(panel => panel.classList.remove('active'));
+      
+      btnElement.classList.add('active');
+      document.getElementById(gradeId).classList.add('active');
+    }
+
+    // 依照「指定年級」與「題型類別」，只從該範圍的卡片中隨機抽一課開啟
+    function randomByCategory(gradeId, categoryClass) {
+      const categoryCards = document.querySelectorAll('#' + gradeId + ' .card.' + categoryClass);
       if (categoryCards.length === 0) return;
       const randomIndex = Math.floor(Math.random() * categoryCards.length);
       const chosenCard = categoryCards[randomIndex];
