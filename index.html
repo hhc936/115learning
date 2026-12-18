@@ -208,6 +208,74 @@
       transform: scale(0.95) translateY(2px);
     }
 
+    /* 總題庫橫幅卡片樣式 */
+    .featured-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, #eaf2f8 0%, #f5f9fc 100%);
+      border: 2px solid #b8d1e5;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      text-decoration: none;
+      color: #2f4f6b;
+      transition: all 0.2s ease;
+    }
+
+    .featured-banner:hover {
+      transform: translateY(-3px);
+      border-color: #5c8db8;
+      box-shadow: 0 10px 20px rgba(92, 141, 184, 0.18);
+      background: linear-gradient(135deg, #e1edf6 0%, #ffffff 100%);
+    }
+
+    .featured-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: #5c8db8;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: bold;
+      padding: 3px 12px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+    }
+
+    .featured-title {
+      font-size: 1.55rem;
+      font-weight: bold;
+      color: #27435c;
+    }
+
+    .featured-desc {
+      font-size: 1.05rem;
+      color: #54728c;
+    }
+
+    .featured-cta {
+      background-color: #5c8db8;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 10px 22px;
+      border-radius: 50px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .featured-banner:hover .featured-cta {
+      background-color: #46739c;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
@@ -341,6 +409,15 @@
         font-size: 0.8rem;
         padding: 3px 10px;
       }
+      .featured-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+      }
+      .featured-cta {
+        align-self: stretch;
+        text-align: center;
+      }
       .card-title {
         font-size: 1.45rem;
       }
@@ -471,6 +548,17 @@
             <span class="fox-random-label">隨機抽一課</span>
           </button>
         </div>
+
+        <!-- 新增：四年級改錯字總題庫入口 -->
+        <a href="g4a07_g4a12改錯字大挑戰總題庫.html" target="_blank" class="featured-banner">
+          <div class="featured-content">
+            <span class="featured-badge">第 7～12 課合輯</span>
+            <div class="featured-title">改錯字大挑戰總題庫（含綜合隨機挑戰）</div>
+            <div class="featured-desc">收錄全部 6 課題目與學習進度紀錄，可分課練習或隨機抽 15 題複習</div>
+          </div>
+          <div class="featured-cta">前往總題庫</div>
+        </a>
+
         <div class="grid">
           <a href="G4A07改錯字.html" target="_blank" class="card typo">
             <span class="badge">第 7 課</span>
