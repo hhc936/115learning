@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四年級國語改錯字總題庫（G4A07～G4A12）</title>
+    <style>
+        /* 引入芫荽字體與 Klee One 作為備用，提供適合國小生閱讀的楷體風格 */
+        @import url('https://fonts.googleapis.com/css2?family=Iansui&family=Klee+One:wght@400;600&display=swap');
+
+        /* 預設主題色彩變數（首頁選課大廳採用溫暖書紙與靛藍配色，進入各課後由 JS 動態套用該課專屬配色） */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --accent: #f59e0b;
+            --bg-color: #f7f4ef;
+            --hover-bg: #eef2ff;
+            --progress-gradient: linear-gradient(90deg, #6366f1, #4f46e5, #0ea5e9);
+            --multi-bg: #fef3c7;
+            --multi-text: #92400e;
+            --multi-border: #fcd34d;
+            --instruction-bg: #f1f5f9;
+            --instruction-text: #475569;
+            --paragraph-bg: #f8fafc;
+            --paragraph-border: #e2e8f0;
+            --shadow-color: rgba(79, 70, 229, 0.14);
+            --text-main: #292524;
+            --text-muted: #64748b;
+            --wrong-color: #ef4444;
+            --fixed-color: #16a34a;
+            --fixed-bg: #dcfce7;
+            --hint-bg: #fef9c3;
+            --hint-border: #eab308;
+        }
+
+        /* 全域盒模型設定 */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* 頁面基礎版面配置 */
+        body {
+            font-family: 'Iansui', 'Klee One', '標楷體', BiauKai, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(rgba(120, 113, 108, 0.08) 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 14px 40px 14px;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 主遊戲卡片容器 */
+        .container {
+            background: #ffffff;
+            padding: 32px 28px;
+            border-radius: 26px;
+            box-shadow: 0 12px 32px var(--shadow-color);
+            max-width: 960px;
+            width: 100%;
+            margin: auto 0;
+            text-align: center;
+            position: relative;
+            border-top: 7px solid var(--primary);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        /* =========================================
+           首頁：課次選擇大廳樣式
+           ========================================= */
+        .hub-header {
+            margin-bottom: 24px;
+        }
+
+        .hub-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #eef2ff;
+            color: #4338ca;
+            border: 1.5px solid #c7d2fe;
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .hub-title {
+            color: #1e293b;
+            font-size: clamp(1.85rem, 4.4vw, 2.65rem);
+            margin: 0 0 8px 0;
+            line-height: 1.25;
+        }
+
+        .hub-subtitle {
+            color: var(--text-muted);
+            font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+            margin: 0;
+        }
+
+        /* 總進度摘要與清除按鈕列 */
+        .summary-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            margin: 18px auto 26px auto;
+            padding: 10px 18px;
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            max-width: 680px;
+        }
+
+        .summary-stat {
+            font-size: 1.05rem;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        .summary-stat span {
+            color: #4f46e5;
+        }
+
+        .summary-divider {
+            width: 1px;
+            height: 16px;
+            background-color: #cbd5e1;
+        }
+
+        .reset-inline-btn {
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: #64748b;
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 4px 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 32px;
+        }
+
+        .reset-inline-btn:hover {
+            color: #dc2626;
+            border-color: #fca5a5;
+            background-color: #fef2f2;
+        }
+
+        .reset-confirm-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 0.92rem;
+            color: #b91c1c;
+        }
+
+        .reset-confirm-yes {
+            font-family: inherit;
+            font-size: 0.9rem;
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 4px 12px;
+            cursor: pointer;
+        }
+
+        .reset-confirm-no {
+            font-family: inherit;
+            font-size: 0.9rem;
+            background-color: #e2e8f0;
+            color: #334155;
+            border: none;
+            border-radius: 999px;
+            padding: 4px 12px;
+            cursor: pointer;
+        }
+
+        /* 六課卡片響應式網格 */
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        /* 單一課次卡片 */
+        .lesson-card {
+            font-family: inherit;
+            background-color: #ffffff;
+            border: 2.5px solid #e7e5e4;
+            border-top: 6px solid var(--card-primary, #4f46e5);
+            border-radius: 20px;
+            padding: 18px 16px 16px 16px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.22s ease,
+                        border-color 0.22s ease,
+                        background-color 0.22s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            position: relative;
+            width: 100%;
+            min-height: 228px;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--card-bg, #f8fafc);
+            border-color: var(--card-primary, #4f46e5);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+        }
+
+        .lesson-card:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        .lesson-card.completed {
+            border-color: #86efac;
+            border-top-color: var(--card-primary);
+        }
+
+        .card-top-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lesson-code-badge {
+            font-size: 0.88rem;
+            font-weight: bold;
+            color: var(--card-primary);
+            background-color: var(--card-bg);
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1.5px solid var(--card-border, #e2e8f0);
+        }
+
+        .done-badge {
+            font-size: 0.82rem;
+            font-weight: bold;
+            color: #15803d;
+            background-color: #dcfce7;
+            border: 1.5px solid #86efac;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .card-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2px 0;
+            transition: transform 0.25s ease;
+        }
+
+        .lesson-card:hover .card-icon {
+            transform: scale(1.08);
+        }
+
+        .lesson-card-title {
+            font-size: 1.32rem;
+            font-weight: bold;
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .lesson-card-meta {
+            font-size: 0.94rem;
+            color: #64748b;
+            line-height: 1.35;
+        }
+
+        .lesson-stars {
+            display: flex;
+            gap: 3px;
+            justify-content: center;
+            min-height: 20px;
+        }
+
+        .card-cta {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background-color: var(--card-primary);
+            color: white;
+            font-size: 1.02rem;
+            font-weight: bold;
+            transition: filter 0.2s;
+        }
+
+        .lesson-card:hover .card-cta {
+            filter: brightness(0.92);
+        }
+
+        /* 六課綜合隨機挑戰橫幅卡片 */
+        .mixed-banner {
+            font-family: inherit;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 20px 26px;
+            border-radius: 20px;
+            border: 2.5px solid #c7d2fe;
+            background: linear-gradient(135deg, #eef2ff 0%, #fefce8 100%);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+        }
+
+        .mixed-banner:hover {
+            transform: translateY(-3px);
+            border-color: #6366f1;
+            box-shadow: 0 10px 22px rgba(79, 70, 229, 0.16);
+        }
+
+        .mixed-banner:active {
+            transform: scale(0.99);
+        }
+
+        .mixed-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .mixed-text h2 {
+            margin: 0 0 4px 0;
+            font-size: 1.38rem;
+            color: #312e81;
+        }
+
+        .mixed-text p {
+            margin: 0;
+            font-size: 1rem;
+            color: #475569;
+        }
+
+        .mixed-btn-pill {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: white;
+            font-weight: bold;
+            font-size: 1.05rem;
+            padding: 12px 22px;
+            border-radius: 14px;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+        }
+
+        /* =========================================
+           測驗畫面樣式
+           ========================================= */
+        .quiz-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .nav-btn {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary);
+            background-color: var(--hover-bg);
+            border: 2px solid transparent;
+            border-radius: 999px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            min-height: 44px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--primary);
+            background-color: white;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.subtle {
+            color: #64748b;
+            background-color: #f1f5f9;
+        }
+
+        .nav-btn.subtle:hover {
+            color: var(--primary);
+            border-color: #cbd5e1;
+            background-color: white;
+        }
+
+        /* 測驗標題樣式 */
+        h1.quiz-title {
+            color: var(--primary);
+            font-size: clamp(1.55rem, 3.8vw, 2.25rem);
+            margin-top: 0;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        /* 頂部進度條外框 */
+        .progress-track {
+            width: 100%;
+            max-width: 500px;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            margin: 0 auto 14px auto;
+            overflow: hidden;
+        }
+
+        /* 頂部進度條填充 */
+        .progress-fill {
+            height: 100%;
+            background: var(--progress-gradient);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* 題數與進度列 */
+        .progress-bar-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .progress {
+            font-size: 1.18rem;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        /* 綜合測驗題目來源標籤 */
+        .source-badge {
+            background-color: var(--hover-bg);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.96rem;
+            font-weight: bold;
+        }
+
+        /* 多錯字短文挑戰標籤 */
+        .multi-badge {
+            background-color: var(--multi-bg);
+            color: var(--multi-text);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 1.02rem;
+            font-weight: bold;
+            border: 2px solid var(--multi-border);
+        }
+
+        /* 步驟引導標籤 */
+        .instruction {
+            font-size: clamp(1.06rem, 2.5vw, 1.38rem);
+            color: var(--instruction-text);
+            background-color: var(--instruction-bg);
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+        }
+
+        /* 句子展示區塊 */
+        .sentence-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            line-height: 1.9;
+            margin-bottom: 26px;
+            padding: 8px;
+        }
+
+        /* 長篇短文模式：靠左對齊且字體略小以利閱讀 */
+        .sentence-box.paragraph-mode {
+            justify-content: flex-start;
+            text-align: left;
+            background-color: var(--paragraph-bg);
+            border: 2px solid var(--paragraph-border);
+            border-radius: 18px;
+            padding: 20px 24px;
+            line-height: 1.78;
+        }
+
+        /* 單一字元樣式 */
+        .char {
+            display: inline-block;
+            font-size: clamp(2.05rem, 5vw, 3.25rem);
+            margin: 3px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            user-select: none;
+        }
+
+        /* 短文模式字元尺寸調整 */
+        .sentence-box.paragraph-mode .char {
+            font-size: clamp(1.52rem, 3.2vw, 2.2rem);
+            margin: 2px;
+            padding: 3px 6px;
+        }
+
+        /* 第一步可點擊互動效果 */
+        .char.interactive:hover {
+            background-color: var(--hover-bg);
+            transform: scale(1.12) translateY(-3px);
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+
+        .char.interactive:active {
+            transform: scale(0.98);
+        }
+
+        /* 找到錯字後的標記樣式 */
+        .char.wrong-found {
+            color: var(--wrong-color);
+            font-weight: bold;
+            background-color: #fef2f2;
+            border-bottom: 5px solid var(--wrong-color);
+            cursor: default;
+            transform: scale(1.08);
+        }
+
+        /* 已成功修正的正字樣式 */
+        .char.fixed-char {
+            color: var(--fixed-color);
+            background-color: var(--fixed-bg);
+            font-weight: bold;
+            border-bottom: 4px solid var(--fixed-color);
+            cursor: default;
+            animation: popIn 0.35s ease;
+        }
+
+        /* 提示框樣式 */
+        .hint-box {
+            background-color: var(--hint-bg);
+            border: 3px dashed var(--hint-border);
+            padding: 18px 22px;
+            border-radius: 16px;
+            font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+            margin: 0 auto 24px auto;
+            max-width: 88%;
+            text-align: left;
+            line-height: 1.65;
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* 選項按鈕容器 */
+        .options-box {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.35s;
+        }
+
+        /* 選項按鈕樣式（保留充足觸控範圍） */
+        .option-btn {
+            font-family: inherit;
+            font-size: clamp(1.95rem, 4.5vw, 2.75rem);
+            padding: 12px 28px;
+            border: 3px solid var(--primary);
+            background-color: white;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06);
+            min-width: 88px;
+            min-height: 64px;
+        }
+
+        .option-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 15px var(--shadow-color);
+        }
+
+        .option-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .option-btn.shake-wrong {
+            border-color: var(--wrong-color);
+            color: var(--wrong-color);
+            background-color: #fef2f2;
+            animation: shake 0.36s ease;
+        }
+
+        /* =========================================
+           過關畫面樣式
+           ========================================= */
+        .finish-screen {
+            animation: popIn 0.5s ease;
+            padding: 16px 0 10px 0;
+        }
+
+        .finish-icon {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .finish-stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0 16px 0;
+        }
+
+        .finish-stats {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 18px auto 26px auto;
+            max-width: 560px;
+        }
+
+        .stat-card {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px 20px;
+            min-width: 124px;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.92rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .finish-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            font-family: inherit;
+            font-size: 1.22rem;
+            font-weight: bold;
+            padding: 12px 26px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 52px;
+            border: 2.5px solid var(--primary);
+        }
+
+        .action-btn.primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 6px 14px var(--shadow-color);
+        }
+
+        .action-btn.primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .action-btn.secondary:hover {
+            background-color: var(--hover-bg);
+            transform: translateY(-2px);
+        }
+
+        /* 底部浮動提示訊息 (Toast) */
+        #toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #334155;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1.12rem;
+            transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            pointer-events: none;
+        }
+
+        #toast.show {
+            bottom: 26px;
+        }
+
+        #toast.success {
+            background-color: #15803d;
+        }
+
+        /* 動畫關鍵影格 */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        /* 平板與行動裝置響應式微調 */
+        @media (max-width: 820px) {
+            .lesson-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .mixed-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 18px;
+            }
+            .mixed-left {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 12px 10px 30px 10px;
+            }
+            .container {
+                padding: 22px 14px;
+                border-radius: 20px;
+            }
+            .lesson-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .lesson-card {
+                min-height: auto;
+                padding: 16px 14px;
+            }
+            .sentence-box.paragraph-mode {
+                padding: 14px 12px;
+            }
+            .hint-box {
+                max-width: 100%;
+                padding: 14px 16px;
+            }
+            .summary-divider {
+                display: none;
+            }
+            .option-btn {
+                min-width: 74px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 應用程式主容器 -->
+    <div class="container" id="app">
+        <!-- 內容由 JavaScript 動態產生 -->
+    </div>
+
+    <!-- 浮動回饋提示條 -->
+    <div id="toast" role="status" aria-live="polite">這是提示訊息</div>
+
+    <script>
+        /**
+         * 首頁選課大廳預設主題色彩
+         */
+        const HUB_THEME = {
+            primary: '#4f46e5',
+            primaryHover: '#4338ca',
+            accent: '#f59e0b',
+            bgColor: '#f7f4ef',
+            hoverBg: '#eef2ff',
+            progressGradient: 'linear-gradient(90deg, #6366f1, #4f46e5, #0ea5e9)',
+            multiBg: '#fef3c7',
+            multiText: '#92400e',
+            multiBorder: '#fcd34d',
+            instructionBg: '#f1f5f9',
+            instructionText: '#475569',
+            paragraphBg: '#f8fafc',
+            paragraphBorder: '#e2e8f0',
+            shadowColor: 'rgba(79, 70, 229, 0.14)'
+        };
+
+        /**
+         * 六課完整改錯字題庫原始資料（合計 99 題）
+         * 使用 [錯字] 標記確切錯字位置，確保能精準對應到唯一字元索引，
+         * 並同時支援單錯字句型題與多錯字短文挑戰題。
+         */
+        const lessonsRaw = [
+            {
+                id: 'G4A07',
+                lessonNo: '第 7 課',
+                title: '松鼠先生的麵包',
+                fullTitle: 'G4A07 松鼠先生的麵包',
+                theme: {
+                    primary: '#7c4a2d',
+                    primaryHover: '#5c341d',
+                    accent: '#c88a55',
+                    bgColor: '#fcf6ee',
+                    hoverBg: '#f5e6d3',
+                    cardBorder: '#e6ccb2',
+                    progressGradient: 'linear-gradient(90deg, #e6b17e, #b4693a, #7c4a2d)',
+                    multiBg: '#fef3c7',
+                    multiText: '#92400e',
+                    multiBorder: '#fcd34d',
+                    instructionBg: '#f8f1e8',
+                    instructionText: '#5c4d41',
+                    paragraphBg: '#fdf9f4',
+                    paragraphBorder: '#ebdecb',
+                    shadowColor: 'rgba(124, 74, 45, 0.14)'
+                },
+                questions: [
+                    {
+                        text: "用力搓[柔]可能會造成衣物損傷。",
+                        typos: [
+                            {
+                                wrongChar: "柔",
+                                correctChar: "揉",
+                                hint: "「搓『揉』」是要用雙手去揉搓，所以左邊有「手」部（扌）；溫「柔」、「柔」軟沒有手部喔！",
+                                options: ["揉", "柔", "蹂", "矛"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "櫻桃酸酸甜甜的[鎡]味，讓我難以忘懷。",
+                        typos: [
+                            {
+                                wrongChar: "鎡",
+                                correctChar: "滋",
+                                hint: "「『滋』味」、「滋」潤跟水分、汁液有關，所以左邊是「水」部（氵）；「鎡」是少見的「金」部字，指農具。",
+                                options: ["滋", "鎡", "慈", "磁"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "一場火災，將這棟房子燒得[蕉]黑。",
+                        typos: [
+                            {
+                                wrongChar: "蕉",
+                                correctChar: "焦",
+                                hint: "「『焦』黑」、烤焦是被火燒灼的結果，下面是「火」部（灬）；香「蕉」是一種植物水果，上面多了「艸」部（艹）。",
+                                options: ["焦", "蕉", "礁", "瞧"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這位男子風[席]翩翩，吸引眾人的目光。",
+                        typos: [
+                            {
+                                wrongChar: "席",
+                                correctChar: "度",
+                                hint: "「風『度』」是「广」部，裡面是「廿」加「又」；座「席」、出「席」的下面是「巾」，兩個字長得很像，要看仔細喔！",
+                                options: ["度", "席", "渡", "座"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "老師正在教室裡[砒]改作業。",
+                        typos: [
+                            {
+                                wrongChar: "砒",
+                                correctChar: "批",
+                                hint: "「『批』改」作業要拿著筆用手批閱，所以左邊是「手」部（扌）；「砒」是「石」部，指有毒的礦物（如：砒霜）。",
+                                options: ["批", "砒", "庇", "比"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "小夫最喜歡吃炸醬[勔]。",
+                        typos: [
+                            {
+                                wrongChar: "勔",
+                                correctChar: "麵",
+                                hint: "「炸醬『麵』」是用小麥磨成粉做的，左邊是「麥」部、右邊是「面」；「勔」是左「面」右「力」，意思是勸勉。",
+                                options: ["麵", "勔", "面", "勉"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "向朋友借錢一事，真的讓我難以[棨]齒。",
+                        typos: [
+                            {
+                                wrongChar: "棨",
+                                correctChar: "啟",
+                                hint: "「難以『啟』齒」指很難開口說出來，所以左邊是「戶」加「口」、右邊是「攵」（口部）；「棨」下面是「木」部。",
+                                options: ["啟", "棨", "起", "警"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "為了維護安全，這項措施勢在[心]行。",
+                        typos: [
+                            {
+                                wrongChar: "心",
+                                correctChar: "必",
+                                hint: "「勢在『必』行」是指一定要去實行，「必」是在「心」上面加上長長的一撇；不要漏掉那一撇喔！",
+                                options: ["必", "心", "泌", "沁"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這裡[噤]止停車。",
+                        typos: [
+                            {
+                                wrongChar: "噤",
+                                correctChar: "禁",
+                                hint: "「『禁』止」上面是「林」、下面是「示」；「噤」左邊多了「口」部，指閉口不出聲（如：噤聲）。",
+                                options: ["禁", "噤", "襟", "林"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "出門前，要檢查[顱]火是否全部關好。",
+                        typos: [
+                            {
+                                wrongChar: "顱",
+                                correctChar: "爐",
+                                hint: "「『爐』火」、火爐跟火有關，所以左邊是「火」部；頭「顱」跟頭臉有關，右邊是「頁」部。",
+                                options: ["爐", "顱", "盧", "蘆"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "王老闆為人熱情、有風[渡]，當政府要[癥]用他工廠製作的大[紕]暖[盧]，送到災區給災民使用時，他不但沒有露出抱怨的表情，還開心的協助運送事宜。",
+                        typos: [
+                            {
+                                wrongChar: "渡",
+                                correctChar: "度",
+                                hint: "「風『度』」是「广」部，裡面是「廿」加「又」；「渡」過、渡船跟水有關，左邊多了「氵」部。",
+                                options: ["度", "渡", "席", "座"]
+                            },
+                            {
+                                wrongChar: "癥",
+                                correctChar: "徵",
+                                hint: "「『徵』用」是「彳」部，中間是「山」加「王」；「癥」結是「疒」部，與疾病有關，別看混囉！",
+                                options: ["徵", "癥", "微", "懲"]
+                            },
+                            {
+                                wrongChar: "紕",
+                                correctChar: "批",
+                                hint: "「大『批』」是指數量很多，左邊是「扌」部；「紕」漏是指錯誤疏漏，左邊是「糸」部。",
+                                options: ["批", "紕", "砒", "比"]
+                            },
+                            {
+                                wrongChar: "盧",
+                                correctChar: "爐",
+                                hint: "「暖『爐』」是用來生火或發熱取暖的器具，左邊一定要有「火」部；單獨的「盧」多用來當姓氏。",
+                                options: ["爐", "盧", "顱", "蘆"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這部音樂劇用蓮花象[微]朋友間純摯的感情。",
+                        typos: [
+                            {
+                                wrongChar: "微",
+                                correctChar: "徵",
+                                hint: "「象『徵』」的中間有「山」和「王」（讀音為爭）；「微」笑、「微」風的中間是「山」和「几」（讀音為為）。兩個字長得超像！",
+                                options: ["徵", "微", "徽", "懲"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "奶奶每天都虔心禮佛，身上時常[佔]染淡淡的檀香。",
+                        typos: [
+                            {
+                                wrongChar: "佔",
+                                correctChar: "沾",
+                                hint: "「『沾』染」是指氣味、水分或汙漬附著在身上，左邊是「氵」部；「佔」左邊是「亻」部，用來表示占據位置。",
+                                options: ["沾", "佔", "站", "粘"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "從那張老照片中，[衣]稀能看見媽媽年輕時俏麗的樣貌。",
+                        typos: [
+                            {
+                                wrongChar: "衣",
+                                correctChar: "依",
+                                hint: "「『依』稀」、「依」舊的左邊有「人」部（亻）；「衣」服是「衣」部，沒有人字邊喔！",
+                                options: ["依", "衣", "椅", "哀"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "小瑠已經多次警告對方，那道厚重的匣門有防止科學物質外洩的功用，平常[僸]止隨意開[棨]，沒想到對方[衣]然故我，甚至不斷挑釁[茲]事，讓小瑠不堪其擾，向主管投訴。",
+                        typos: [
+                            {
+                                wrongChar: "僸",
+                                correctChar: "禁",
+                                hint: "「『禁』止」上面是「林」、下面是「示」；「僸」左邊多了「亻」部，是少見字喔！",
+                                options: ["禁", "僸", "噤", "襟"]
+                            },
+                            {
+                                wrongChar: "棨",
+                                correctChar: "啟",
+                                hint: "「開『啟』」左邊是「戶」加「口」、右邊是「攵」，有打開的意思；「棨」下面是「木」部。",
+                                options: ["啟", "棨", "起", "警"]
+                            },
+                            {
+                                wrongChar: "衣",
+                                correctChar: "依",
+                                hint: "「『依』然故我」指像原來一樣不改變，左邊有「人」部（亻）；「衣」服沒有人部喔！",
+                                options: ["依", "衣", "椅", "哀"]
+                            },
+                            {
+                                wrongChar: "茲",
+                                correctChar: "滋",
+                                hint: "「挑釁『滋』事」指引發紛爭、生事端，左邊是「氵」部；「茲」是「艸」部，沒有三點水喔！",
+                                options: ["滋", "茲", "鎡", "慈"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'G4A08',
+                lessonNo: '第 8 課',
+                title: '平凡的大俠',
+                fullTitle: 'G4A08 平凡的大俠',
+                theme: {
+                    primary: '#334155',
+                    primaryHover: '#1e293b',
+                    accent: '#d97706',
+                    bgColor: '#f5f5f4',
+                    hoverBg: '#e2e8f0',
+                    cardBorder: '#cbd5e1',
+                    progressGradient: 'linear-gradient(90deg, #475569, #334155, #d97706)',
+                    multiBg: '#fef3c7',
+                    multiText: '#92400e',
+                    multiBorder: '#fcd34d',
+                    instructionBg: '#f1f5f9',
+                    instructionText: '#475569',
+                    paragraphBg: '#fafaf9',
+                    paragraphBorder: '#e7e5e4',
+                    shadowColor: 'rgba(30, 41, 59, 0.12)'
+                },
+                questions: [
+                    {
+                        text: "市長推行的這個[棤]施很便民，贏得好評。",
+                        typos: [
+                            {
+                                wrongChar: "棤",
+                                correctChar: "措",
+                                hint: "「『措』施」指處理事情的方法或舉動，要用手執行，所以左邊是「手」部（扌）；「棤」是少見的「木」部字，別被長相騙囉！",
+                                options: ["措", "棤", "錯", "借"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這個手術成功的[溉]率大約二分之一。",
+                        typos: [
+                            {
+                                wrongChar: "溉",
+                                correctChar: "概",
+                                hint: "「『概』率」、「大概」左邊是「木」部；灌「溉」農田需要水，左邊是「氵」部。",
+                                options: ["概", "溉", "慨", "既"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "請用[涇]抹布擦桌子。",
+                        typos: [
+                            {
+                                wrongChar: "涇",
+                                correctChar: "溼",
+                                hint: "「『溼』抹布」的右邊中間是兩個「幺」、下面是「土」；「涇」的右邊是「巠」（如：涇渭分明），兩個字長得很像，要看清楚喔！",
+                                options: ["溼", "涇", "溫", "徑"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "她是合唱團的臺[住]，聲音很甜美。",
+                        typos: [
+                            {
+                                wrongChar: "住",
+                                correctChar: "柱",
+                                hint: "「臺『柱』」是指像柱子一樣支撐起團體的重要人物，左邊是「木」部；居「住」是指人住在裡面，左邊是「人」部（亻）。",
+                                options: ["柱", "住", "駐", "炷"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這個活動報名截[正]日是明天。",
+                        typos: [
+                            {
+                                wrongChar: "正",
+                                correctChar: "止",
+                                hint: "「截『止』」代表停止、結束，最上面沒有一橫；「正」確的「正」最上面多了一橫，只差一筆喔！",
+                                options: ["止", "正", "址", "趾"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "警方取締少年飆車的[侻]序行為。",
+                        typos: [
+                            {
+                                wrongChar: "侻",
+                                correctChar: "脫",
+                                hint: "「『脫』序」指脫離常軌、不守規矩，左邊是「肉」部（月）；「侻」左邊是「人」部（亻），意思不同喔！",
+                                options: ["脫", "侻", "蛻", "說"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他突然大吼一聲，全班都[塄]住了。",
+                        typos: [
+                            {
+                                wrongChar: "塄",
+                                correctChar: "愣",
+                                hint: "「『愣』住」形容突然驚呆、反應不過來的狀態，左邊是「心」部（忄）；「塄」左邊是「土」部，指土坡邊緣。",
+                                options: ["愣", "塄", "楞", "稜"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他[跟]本穿不下這件衣服。",
+                        typos: [
+                            {
+                                wrongChar: "跟",
+                                correctChar: "根",
+                                hint: "「『根』本」像樹木的根一樣指最基礎的部分，左邊是「木」部；「跟」隨、腳「跟」跟雙腳有關，左邊是「足」部。",
+                                options: ["根", "跟", "很", "狠"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這些會員點數可以[拆]抵現金。",
+                        typos: [
+                            {
+                                wrongChar: "拆",
+                                correctChar: "折",
+                                hint: "「『折』抵」、「打折」的右邊是「斤」，沒有點；「拆」開的右邊是「斥」，多了一點，要睜大眼睛看仔細喔！",
+                                options: ["折", "拆", "析", "哲"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "你既然生病，就不要硬[橕]，還是快去看病。",
+                        typos: [
+                            {
+                                wrongChar: "橕",
+                                correctChar: "撐",
+                                hint: "「硬『撐』」、「撐住」是要用力氣與雙手支撐下去，左邊是「手」部（扌），不是「木」部喔！",
+                                options: ["撐", "橕", "掌", "堂"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "我看到電視臺的氣象主播提醒大家：從明天到星期三為[址]，全臺灣大[慨]都是[涇]冷、多雨的天氣，所以出門一定要帶傘，一直要等到星期四鋒面[蛻]離本島，天氣才有可能轉晴。",
+                        typos: [
+                            {
+                                wrongChar: "址",
+                                correctChar: "止",
+                                hint: "「為『止』」表示時間或事物到這裡停住，只有「止」部；地「址」跟土地位置有關，左邊多了「土」部。",
+                                options: ["止", "址", "正", "趾"]
+                            },
+                            {
+                                wrongChar: "慨",
+                                correctChar: "概",
+                                hint: "「大『概』」是指約略估計，左邊是「木」部；慷「慨」激昂跟心情情緒有關，左邊是「心」部（忄）。",
+                                options: ["概", "慨", "溉", "既"]
+                            },
+                            {
+                                wrongChar: "涇",
+                                correctChar: "溼",
+                                hint: "「『溼』冷」表示潮溼又寒冷，右邊中間是兩個「幺」、下面是「土」；「涇」的右邊是「巠」，別寫錯囉！",
+                                options: ["溼", "涇", "溫", "徑"]
+                            },
+                            {
+                                wrongChar: "蛻",
+                                correctChar: "脫",
+                                hint: "「『脫』離」指離開原來的地方，左邊是「肉」部（月）；「蛻」變、蟬蛻跟昆蟲脫殼有關，左邊是「虫」部。",
+                                options: ["脫", "蛻", "侻", "說"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "那位少年英雄[挾]義凜然，重情重義。",
+                        typos: [
+                            {
+                                wrongChar: "挾",
+                                correctChar: "俠",
+                                hint: "「『俠』義」是指見義勇為的人，所以左邊是「人」部（亻）；「挾」帶是用手或手臂夾住，左邊是「扌」部。",
+                                options: ["俠", "挾", "峽", "狹"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "阿姨到美國安[頃]好之後，寫了很多信給家人。",
+                        typos: [
+                            {
+                                wrongChar: "頃",
+                                correctChar: "頓",
+                                hint: "「安『頓』」指把事情或生活安排妥當，左邊是「屯」；公「頃」的左邊是「匕」，兩個字右邊都是「頁」，要看仔細左半邊！",
+                                options: ["頓", "頃", "傾", "項"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他說起運動，就會像滔滔[汪]水一樣，停都停不下來。",
+                        typos: [
+                            {
+                                wrongChar: "汪",
+                                correctChar: "江",
+                                hint: "「滔滔『江』水」形容說話像大江流水般不停歇，右邊是「工」；「汪」洋、水汪汪的右邊是「王」，差一點點喔！",
+                                options: ["江", "汪", "河", "紅"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "弟弟喜歡買白色的[鮭]子，再設計出自己喜歡的模樣。",
+                        typos: [
+                            {
+                                wrongChar: "鮭",
+                                correctChar: "鞋",
+                                hint: "「『鞋』子」早期多用皮革製成，所以左邊是「革」部；「鮭」魚是一種魚類，左邊是「魚」部。",
+                                options: ["鞋", "鮭", "蛙", "掛"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "黑羽在舞臺上[師]氣的模樣，擄獲了粉絲們的芳心。",
+                        typos: [
+                            {
+                                wrongChar: "師",
+                                correctChar: "帥",
+                                hint: "「『帥』氣」的右邊是「巾」，上面沒有一橫；老「師」的右邊是「帀」，「巾」的上面多了一橫！",
+                                options: ["帥", "師", "追", "歸"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "那[跟][炷]子突然倒塌壓傷行人，民眾驚慌失[惜]，幸好一旁的學生們見義勇為，為傷患[橕]起壓在身上的石塊，並協助聯絡救護車，過程被人轉傳到網路上，大家紛紛稱讚他們是[師]氣的無名英雄。",
+                        typos: [
+                            {
+                                wrongChar: "跟",
+                                correctChar: "根",
+                                hint: "「那『根』」是計算長條狀物體的量詞，左邊是「木」部；「跟」隨、腳「跟」左邊是「足」部。",
+                                options: ["根", "跟", "很", "狠"]
+                            },
+                            {
+                                wrongChar: "炷",
+                                correctChar: "柱",
+                                hint: "「『柱』子」是用木頭或建材支撐房屋的支柱，左邊是「木」部；一「炷」香需要點燃，左邊是「火」部。",
+                                options: ["柱", "炷", "住", "註"]
+                            },
+                            {
+                                wrongChar: "惜",
+                                correctChar: "措",
+                                hint: "「驚慌失『措』」形容嚇得不知道怎麼處置，左邊是「扌」部；可「惜」、愛「惜」跟心情有關，左邊是「忄」部。",
+                                options: ["措", "惜", "錯", "借"]
+                            },
+                            {
+                                wrongChar: "橕",
+                                correctChar: "撐",
+                                hint: "「『撐』起」是用雙手用力頂起支撐，左邊是「手」部（扌），不是「木」部喔！",
+                                options: ["撐", "橕", "掌", "堂"]
+                            },
+                            {
+                                wrongChar: "師",
+                                correctChar: "帥",
+                                hint: "「『帥』氣」右邊是「巾」，上方沒有一橫；老「師」右邊的「巾」上方多了一橫喔！",
+                                options: ["帥", "師", "追", "歸"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'G4A09',
+                lessonNo: '第 9 課',
+                title: '王子折箭',
+                fullTitle: 'G4A09 王子折箭',
+                theme: {
+                    primary: '#7e22ce',
+                    primaryHover: '#6b21a8',
+                    accent: '#d97706',
+                    bgColor: '#faf5ff',
+                    hoverBg: '#f3e8ff',
+                    cardBorder: '#d8b4fe',
+                    progressGradient: 'linear-gradient(90deg, #a855f7, #7e22ce, #d97706)',
+                    multiBg: '#fef3c7',
+                    multiText: '#92400e',
+                    multiBorder: '#fcd34d',
+                    instructionBg: '#f1f5f9',
+                    instructionText: '#475569',
+                    paragraphBg: '#f8fafc',
+                    paragraphBorder: '#e2e8f0',
+                    shadowColor: 'rgba(126, 34, 206, 0.14)'
+                },
+                questions: [
+                    {
+                        text: "他們雖然常[鬧]嘴，但感情還是很好。",
+                        typos: [
+                            {
+                                wrongChar: "鬧",
+                                correctChar: "鬥",
+                                hint: "「『鬥』嘴」是指互相爭吵，裡面沒有「市」；熱「鬧」的裡面多了個「市」字，想像市場裡非常熱鬧，要看仔細喔！",
+                                options: ["鬥", "鬧", "豆", "斗"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "３、２、１，發射！火[建]升空順利進入太空。",
+                        typos: [
+                            {
+                                wrongChar: "建",
+                                correctChar: "箭",
+                                hint: "火「箭」、射「箭」早期是用竹子削成的箭身，所以上面是「竹」部；「建」設的左下方是「廴」部。",
+                                options: ["箭", "建", "健", "剪"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "適量的運動也許能改[膳]你的失眠情況。",
+                        typos: [
+                            {
+                                wrongChar: "膳",
+                                correctChar: "善",
+                                hint: "「改『善』」、善良的下面是「口」（口部）；「膳」食跟食物肉類有關，左邊多了「肉」部（月）。",
+                                options: ["善", "膳", "繕", "喜"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他為了[搏]取同情便說謊自己生病了。",
+                        typos: [
+                            {
+                                wrongChar: "搏",
+                                correctChar: "博",
+                                hint: "「『博』取」是指廣泛獲得或贏得，左邊是「十」部；「搏」鬥、脈「搏」跟手部動作有關，左邊是「扌」部。",
+                                options: ["博", "搏", "簿", "薄"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他[賴]洋洋的伸展雙手後站了起來。",
+                        typos: [
+                            {
+                                wrongChar: "賴",
+                                correctChar: "懶",
+                                hint: "「『懶』洋洋」是一種提不起勁的狀態，左邊是「心」部（忄）；依「賴」、賴皮則是「貝」部，沒有豎心旁。",
+                                options: ["懶", "賴", "籟", "嫩"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "受疫情影響，[期]福法會採線上舉行。",
+                        typos: [
+                            {
+                                wrongChar: "期",
+                                correctChar: "祈",
+                                hint: "「『祈』福」是指向神明禱告求平安，左邊是「示」部（礻）；日「期」、「期」待的右邊是「月」部。",
+                                options: ["祈", "期", "棋", "旗"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他[腦]羞成怒的開始破口大罵。",
+                        typos: [
+                            {
+                                wrongChar: "腦",
+                                correctChar: "惱",
+                                hint: "「『惱』羞成怒」是指生氣憤怒的心情，左邊是「心」部（忄）；大「腦」是身體器官，左邊是「肉」部（月）。",
+                                options: ["惱", "腦", "瑙", "怒"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "你處處刁難我，簡直是[其]人太甚。",
+                        typos: [
+                            {
+                                wrongChar: "其",
+                                correctChar: "欺",
+                                hint: "「『欺』人太甚」、「欺」負的右邊有「欠」部；「其」他、「其」實沒有欠部喔！",
+                                options: ["欺", "其", "期", "旗"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "走廊[晉]頭的房間就是董事長辦公室。",
+                        typos: [
+                            {
+                                wrongChar: "晉",
+                                correctChar: "盡",
+                                hint: "「『盡』頭」、「盡」力指到達最後，下面是「皿」部；「晉」見是上前拜見尊長，下面是「日」部。",
+                                options: ["盡", "晉", "進", "儘"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他們為了一點小事發生[箏]執。",
+                        typos: [
+                            {
+                                wrongChar: "箏",
+                                correctChar: "爭",
+                                hint: "「『爭』執」是指互相爭論，是「爪」部；風「箏」、古「箏」早期用竹子製成，所以上面多了「竹」部。",
+                                options: ["爭", "箏", "睜", "靜"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "臺灣地不大但物[傅]，還有美麗的山光水色，讓人流連忘返。可教人更加感動的是這塊土地上的人[眠]，總是懷抱[膳]良且凡事[儘]力而為的生活著。",
+                        typos: [
+                            {
+                                wrongChar: "傅",
+                                correctChar: "博",
+                                hint: "「物『博』」指資源豐富（如：地大物博），左邊是「十」部；師「傅」是指人，左邊是「人」部（亻）。",
+                                options: ["博", "傅", "搏", "轉"]
+                            },
+                            {
+                                wrongChar: "眠",
+                                correctChar: "民",
+                                hint: "「人『民』」是「氏」部；睡「眠」跟眼睛有關，左邊多了「目」部。",
+                                options: ["民", "眠", "名", "氏"]
+                            },
+                            {
+                                wrongChar: "膳",
+                                correctChar: "善",
+                                hint: "「『善』良」是指美好的品德，沒有肉部（月）；「膳」食是指飯菜食物，左邊有「肉」部（月）。",
+                                options: ["善", "膳", "繕", "喜"]
+                            },
+                            {
+                                wrongChar: "儘",
+                                correctChar: "盡",
+                                hint: "「凡事『盡』力」是指拿出全部力量，下面是「皿」部且沒有人部；「儘」左邊有「亻」，多用在「儘管」、「儘量」。",
+                                options: ["盡", "儘", "津", "進"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這座草原上生活著神祕的游牧[名]族，很少人和他們接觸過。",
+                        typos: [
+                            {
+                                wrongChar: "名",
+                                correctChar: "民",
+                                hint: "「游牧『民』族」是指一群共同生活的人（氏部）；姓「名」、「名」字是用嘴巴呼叫出來的，是「口」部。",
+                                options: ["民", "名", "明", "眠"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "經過研究人員的努力，這座基地終於在森林中成功[富]育出一窩小貓熊。",
+                        typos: [
+                            {
+                                wrongChar: "富",
+                                correctChar: "復",
+                                hint: "「『復』育」是指讓生物恢復繁衍，左邊是「彳」部；「富」有、財富是「宀」部，代表屋裡財物滿滿。",
+                                options: ["復", "富", "腹", "覆"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "那把有貓耳造型的彈[丐]加上粉色彈珠，成為遊戲中最受歡迎的裝備。",
+                        typos: [
+                            {
+                                wrongChar: "丐",
+                                correctChar: "弓",
+                                hint: "「彈『弓』」彎彎的，本身就是象形的「弓」部；乞「丐」是「一」部，沒有弧度喔！",
+                                options: ["弓", "丐", "引", "弔"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "電影結尾停在邪[患]的巫師突然睜開眼睛的畫面，讓觀眾們紛紛好奇續集會由什麼意外的劇情展開。",
+                        typos: [
+                            {
+                                wrongChar: "患",
+                                correctChar: "惡",
+                                hint: "「邪『惡』」上面是「亞」；災「患」、憂「患」上面是「串」。兩個字下面都是「心」，要看清楚上半部！",
+                                options: ["惡", "患", "亞", "串"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "騎士披上披風，威風凜凜的[曹]見國王。",
+                        typos: [
+                            {
+                                wrongChar: "曹",
+                                correctChar: "晉",
+                                hint: "「『晉』見」是指上前拜見尊長，音「進」，下面是「日」部；「曹」音「操」二聲，多作姓氏（如：曹操），下面是「曰」部。",
+                                options: ["晉", "曹", "普", "進"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他們在場上[征]奪射[擶]比賽的冠軍寶座，場下卻是交情非常好的朋友，不僅會一起保養[丐]弦，還會傳訊息為對方加油、[祇]禱。",
+                        typos: [
+                            {
+                                wrongChar: "征",
+                                correctChar: "爭",
+                                hint: "「『爭』奪」是指互相搶取，是「爪」部；「征」服、出「征」是走路前往討伐，左邊多了「彳」部。",
+                                options: ["爭", "征", "政", "箏"]
+                            },
+                            {
+                                wrongChar: "擶",
+                                correctChar: "箭",
+                                hint: "「射『箭』」早期用竹子削成，上面是「竹」部；「擶」是「扌」部（少見字），別被長相騙囉！",
+                                options: ["箭", "擶", "前", "剪"]
+                            },
+                            {
+                                wrongChar: "丐",
+                                correctChar: "弓",
+                                hint: "「『弓』弦」是指拉緊在弓箭上的線，形狀像彎彎的「弓」；乞「丐」是「一」部喔！",
+                                options: ["弓", "丐", "引", "弔"]
+                            },
+                            {
+                                wrongChar: "祇",
+                                correctChar: "祈",
+                                hint: "「『祈』禱」是向神明祝告求福，左邊是「礻」，右邊是「斤」；「祇」右邊是「氏」，要看仔細右半邊喔！",
+                                options: ["祈", "祇", "神", "折"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'G4A10',
+                lessonNo: '第 10 課',
+                title: '海中的熱帶雨林',
+                fullTitle: 'G4A10 海中的熱帶雨林',
+                theme: {
+                    primary: '#0284c7',
+                    primaryHover: '#0369a1',
+                    accent: '#f43f5e',
+                    bgColor: '#f0f9ff',
+                    hoverBg: '#e0f2fe',
+                    cardBorder: '#bae6fd',
+                    progressGradient: 'linear-gradient(90deg, #06b6d4, #0284c7, #3b82f6)',
+                    multiBg: '#ffe4e6',
+                    multiText: '#be123c',
+                    multiBorder: '#fda4af',
+                    instructionBg: '#f1f5f9',
+                    instructionText: '#475569',
+                    paragraphBg: '#f8fafc',
+                    paragraphBorder: '#e2e8f0',
+                    shadowColor: 'rgba(2, 132, 199, 0.14)'
+                },
+                questions: [
+                    {
+                        text: "珊[湖]是動物，不是植物。",
+                        typos: [
+                            {
+                                wrongChar: "湖",
+                                correctChar: "瑚",
+                                hint: "「珊『瑚』」以前常被當作珍貴的寶石，所以左邊是「玉」部（王）；「湖」泊跟水有關，左邊是「氵」部。",
+                                options: ["瑚", "湖", "糊", "胡"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他在棒球隊裡擔任[補]手。",
+                        typos: [
+                            {
+                                wrongChar: "補",
+                                correctChar: "捕",
+                                hint: "「『捕』手」是用手套去接球、捉球的動作，所以左邊是「手」部（扌）；縫「補」衣服跟布料有關，左邊是「衣」部（衤）。",
+                                options: ["捕", "補", "鋪", "哺"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "海潮拍打在[焦]石上，激起片片雪白浪花。",
+                        typos: [
+                            {
+                                wrongChar: "焦",
+                                correctChar: "礁",
+                                hint: "「『礁』石」是海底或海邊的岩石，所以左邊是「石」部；「焦」急或烤焦的下面是四點火（灬），沒有石部喔！",
+                                options: ["礁", "焦", "蕉", "瞧"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這瓶牛奶的保[村]期限還有兩天。",
+                        typos: [
+                            {
+                                wrongChar: "村",
+                                correctChar: "存",
+                                hint: "「保『存』」是「子」部，表示保留、存在；「村」莊是「木」部，指鄉村。",
+                                options: ["存", "村", "在", "材"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "弟弟很喜歡玩樂高[績]木。",
+                        typos: [
+                            {
+                                wrongChar: "績",
+                                correctChar: "積",
+                                hint: "「『積』木」、累積是指堆疊聚集起來，左邊是「禾」部；成「績」左邊是「糸」部，兩個字長得很像，要看清楚喔！",
+                                options: ["積", "績", "蹟", "責"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "風從窗戶空[細]吹進來，所以你才會覺得冷。",
+                        typos: [
+                            {
+                                wrongChar: "細",
+                                correctChar: "隙",
+                                hint: "「空『隙』」指裂開的小縫，左邊是「阜」部（阝）；「細」是「糸」部，指微小的、纖細的。",
+                                options: ["隙", "細", "系", "繫"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "車子排放廢氣，造成空氣[烏]染。",
+                        typos: [
+                            {
+                                wrongChar: "烏",
+                                correctChar: "汙",
+                                hint: "「『汙』染」跟水質或環境弄髒有關，所以左邊是「氵」部；「烏」鴉、烏黑沒有三點水喔！",
+                                options: ["汙", "烏", "汗", "于"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "媽媽將一[朱]草莓苗種在花盆裡。",
+                        typos: [
+                            {
+                                wrongChar: "朱",
+                                correctChar: "株",
+                                hint: "「一『株』」是計算植物的量詞，左邊有「木」部；「朱」紅色沒有木部喔！",
+                                options: ["株", "朱", "珠", "殊"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "畫家正在思考要替這次的作品取什麼名[柟]。",
+                        typos: [
+                            {
+                                wrongChar: "柟",
+                                correctChar: "稱",
+                                hint: "「名『稱』」左邊是「禾」部，右邊是「爯」（上面有「爫」），不要漏掉囉！「柟」是「木」部，指一種樹木。",
+                                options: ["稱", "柟", "秤", "楠"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "我們常吃的海帶是一種[澡]類。",
+                        typos: [
+                            {
+                                wrongChar: "澡",
+                                correctChar: "藻",
+                                hint: "「『藻』類」是水生植物，所以上面是「艸」部（艹）；洗「澡」跟水有關，左邊是「氵」部。",
+                                options: ["藻", "澡", "噪", "操"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "叔叔說五彩[賓][芬]的海底世界令他著迷。有像樹枝的[刪]瑚、如花朵的海葵，還有美麗的小丑魚和可愛的海龜，以及色彩各異的柔軟海[澡]。",
+                        typos: [
+                            {
+                                wrongChar: "賓",
+                                correctChar: "繽",
+                                hint: "「五彩『繽』紛」形容色彩繁多絢麗，左邊是「糸」部（像彩色絲線一樣）；來「賓」是「貝」部，指客人。",
+                                options: ["繽", "賓", "濱", "彬"]
+                            },
+                            {
+                                wrongChar: "芬",
+                                correctChar: "紛",
+                                hint: "「五彩繽『紛』」的「紛」左邊是「糸」部，形容交錯繁雜；「芬」芳是「艸」部（艹），指花草香氣。",
+                                options: ["紛", "芬", "粉", "份"]
+                            },
+                            {
+                                wrongChar: "刪",
+                                correctChar: "珊",
+                                hint: "「『珊』瑚」古代常被當作珍貴寶石，左邊是「玉」部（王）；「刪」除要用刀去掉，右邊是「刂」部。",
+                                options: ["珊", "刪", "姍", "柵"]
+                            },
+                            {
+                                wrongChar: "澡",
+                                correctChar: "藻",
+                                hint: "「海『藻』」是水生植物，上面是「艸」部（艹）；洗「澡」左邊是「氵」部喔！",
+                                options: ["藻", "澡", "噪", "操"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "為了避免[姍]瑚白化，我們要保持環境潔淨。",
+                        typos: [
+                            {
+                                wrongChar: "姍",
+                                correctChar: "珊",
+                                hint: "「『珊』瑚」左邊是「玉」部（王）；「姍」姍來遲形容走路緩慢優雅的樣子，左邊是「女」部。",
+                                options: ["珊", "姍", "刪", "柵"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他從門[摓]偷看剛才的惡犬離開了沒。",
+                        typos: [
+                            {
+                                wrongChar: "摓",
+                                correctChar: "縫",
+                                hint: "「門『縫』」是指窄小的裂口，原義和縫補衣服有關，所以左邊是「糸」部，不是「扌」部喔！",
+                                options: ["縫", "摓", "逢", "蜂"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "妹妹想在派對上穿這件五彩[濱]紛的洋裝。",
+                        typos: [
+                            {
+                                wrongChar: "濱",
+                                correctChar: "繽",
+                                hint: "「五彩『繽』紛」形容色彩鮮豔豐富，左邊是「糸」部；海「濱」靠近水邊，左邊是「氵」部。",
+                                options: ["繽", "濱", "賓", "彬"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他們倆因為意見不合而起了糾[粉]。",
+                        typos: [
+                            {
+                                wrongChar: "粉",
+                                correctChar: "紛",
+                                hint: "「糾『紛』」像絲線纏繞在一起難以分開，左邊是「糸」部；麵「粉」、「粉」紅左邊是「米」部。",
+                                options: ["紛", "粉", "芬", "份"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "媽媽幫我從池塘[澇]取掉落的布偶。",
+                        typos: [
+                            {
+                                wrongChar: "澇",
+                                correctChar: "撈",
+                                hint: "「『撈』取」是要伸手進水裡把東西打撈起來，左邊是「扌」部；「澇」是「氵」部，指雨水過多造成水災。",
+                                options: ["撈", "澇", "勞", "牢"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這[珠]生[在]於縫[細]的植物，沒有因為環境惡劣而放棄生命，反而努力累[績]能量，終於順利成長。",
+                        typos: [
+                            {
+                                wrongChar: "珠",
+                                correctChar: "株",
+                                hint: "「一『株』」植物是指一棵植物，左邊是「木」部；「珠」寶、水「珠」左邊是「玉」部（王）。",
+                                options: ["株", "珠", "朱", "殊"]
+                            },
+                            {
+                                wrongChar: "在",
+                                correctChar: "存",
+                                hint: "「生『存』」是指活著、保留下來，裡面是「子」；現「在」裡面是「土」，要看清楚喔！",
+                                options: ["存", "在", "村", "左"]
+                            },
+                            {
+                                wrongChar: "細",
+                                correctChar: "隙",
+                                hint: "「縫『隙』」指裂開的小空隙，左邊是「阜」部（阝）；「細」是「糸」部，指微小的。",
+                                options: ["隙", "細", "系", "繫"]
+                            },
+                            {
+                                wrongChar: "績",
+                                correctChar: "積",
+                                hint: "「累『積』」是指慢慢堆積起來，左邊是「禾」部；成「績」左邊是「糸」部喔！",
+                                options: ["積", "績", "蹟", "責"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'G4A11',
+                lessonNo: '第 11 課',
+                title: '美食島',
+                fullTitle: 'G4A11 美食島',
+                theme: {
+                    primary: '#0d9488',
+                    primaryHover: '#0f766e',
+                    accent: '#f59e0b',
+                    bgColor: '#f0fdfa',
+                    hoverBg: '#ccfbf1',
+                    cardBorder: '#99f6e4',
+                    progressGradient: 'linear-gradient(90deg, #14b8a6, #0d9488, #0891b2)',
+                    multiBg: '#fee2e2',
+                    multiText: '#b91c1c',
+                    multiBorder: '#fca5a5',
+                    instructionBg: '#f1f5f9',
+                    instructionText: '#475569',
+                    paragraphBg: '#f8fafc',
+                    paragraphBorder: '#e2e8f0',
+                    shadowColor: 'rgba(13, 148, 136, 0.14)'
+                },
+                questions: [
+                    {
+                        text: "今天的午餐媽媽準備了一個烤肉[拚]盤。",
+                        typos: [
+                            {
+                                wrongChar: "拚",
+                                correctChar: "拼",
+                                hint: "「拼」盤、拼圖是把東西組合在一起，右邊是「并」；「拚」右邊是「弁」，指不顧一切去做（如：拚命）。",
+                                options: ["拼", "拚", "餅", "屏"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "翠鳥快速的俯衝入水，出水面時口中已經[刁]了一條魚。",
+                        typos: [
+                            {
+                                wrongChar: "刁",
+                                correctChar: "叼",
+                                hint: "用嘴巴咬住東西要用「口」部的「叼」；沒有口部的「刁」是指狡猾、苛刻（如：刁難）。",
+                                options: ["叼", "刁", "吊", "刀"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "巷口賣的小[龍]包非常美味可口，咬一口便令人口齒留香。",
+                        typos: [
+                            {
+                                wrongChar: "龍",
+                                correctChar: "籠",
+                                hint: "小「籠」包是用竹蒸籠蒸出來的美食，所以上面有「竹」部；「龍」是傳說中的神獸。",
+                                options: ["籠", "龍", "攏", "龐"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "我跟姐姐靜靜的坐在一旁，等待金桔樹上的無尾鳳蝶從蛹中[讚]出來。",
+                        typos: [
+                            {
+                                wrongChar: "讚",
+                                correctChar: "鑽",
+                                hint: "「鑽」出來、鑽洞以前多用金屬工具，所以是「金」部；稱「讚」是用言語誇獎，是「言」部。",
+                                options: ["鑽", "讚", "贊", "轉"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "梅雨季的到來讓我家浴室太過[朝]溼，都發霉了！",
+                        typos: [
+                            {
+                                wrongChar: "朝",
+                                correctChar: "潮",
+                                hint: "「潮」溼跟水氣、海水有關，所以左邊有「氵」部；「朝」陽、朝向是「月」部，沒有三點水喔！",
+                                options: ["潮", "朝", "嘲", "廟"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "我家魚缸裡的兩隻鬥魚經常[塵]鬥不休，遍體鱗傷，大家都建議爸爸不要養在同一個魚缸。",
+                        typos: [
+                            {
+                                wrongChar: "塵",
+                                correctChar: "纏",
+                                hint: "「纏」鬥是指像絲線一樣糾結在一起打鬥不休，所以是「糸」部；灰「塵」是「土」部。",
+                                options: ["纏", "塵", "層", "禪"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "第一次住在農村的外公家，牆壁上有小動物爬來爬去，還不時的發出聲音。後來，我才知道原來那是壁[處]。",
+                        typos: [
+                            {
+                                wrongChar: "處",
+                                correctChar: "虎",
+                                hint: "壁「虎」的下面像「几」；到「處」、相「處」的下面多了「夂」，兩個字長得很像，要看仔細喔！",
+                                options: ["虎", "處", "虛", "膚"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "妹妹年紀小，媽媽說要常常[偎]她吃副食品，才能健康長大。",
+                        typos: [
+                            {
+                                wrongChar: "偎",
+                                correctChar: "餵",
+                                hint: "「餵」食跟食物有關，所以左邊是「食」部；依「偎」指人靠在一起，左邊是「人」部（亻）。",
+                                options: ["餵", "偎", "喂", "畏"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "今天媽媽生日，爸爸帶全家去餐廳品[常]美食。",
+                        typos: [
+                            {
+                                wrongChar: "常",
+                                correctChar: "嘗",
+                                hint: "品「嘗」美味的食物，下面是「旨」（代表甘美）；經「常」、平「常」下面是「巾」。",
+                                options: ["嘗", "常", "賞", "堂"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "你不能[枕]迷電玩而不讀書。",
+                        typos: [
+                            {
+                                wrongChar: "枕",
+                                correctChar: "沉",
+                                hint: "「沉」迷像掉進水裡一樣陷入其中，所以左邊是「氵」部；「枕」頭早期多為木製，左邊是「木」部。",
+                                options: ["沉", "枕", "忱", "冗"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "海生館裡的節目很有趣，有海[豕]跳呼拉圈、[莎]魚[偎]食秀……。但是我最愛看的是企鵝，當他們搖搖擺擺的走到飼育員身旁，張開嘴巴[刁]住小魚，那可愛的模樣讓大家不停的按下相機快門，記錄這令人難忘的一刻。",
+                        typos: [
+                            {
+                                wrongChar: "豕",
+                                correctChar: "豚",
+                                hint: "海「豚」左邊多了一個「月」（肉），代表動物身體；單獨的「豕」是指豬，左邊沒有「月」。",
+                                options: ["豚", "豕", "逐", "啄"]
+                            },
+                            {
+                                wrongChar: "莎",
+                                correctChar: "鯊",
+                                hint: "「鯊」魚是魚類，所以下面是「魚」部；「莎」是草部，常用在人名或植物名。",
+                                options: ["鯊", "莎", "沙", "紗"]
+                            },
+                            {
+                                wrongChar: "偎",
+                                correctChar: "餵",
+                                hint: "「餵」食秀跟食物有關，左邊是「食」部；依「偎」是「人」部（亻），指緊靠在一起。",
+                                options: ["餵", "偎", "喂", "畏"]
+                            },
+                            {
+                                wrongChar: "刁",
+                                correctChar: "叼",
+                                hint: "企鵝用嘴巴咬住小魚，所以要用有「口」部的「叼」；「刁」沒有口部喔！",
+                                options: ["叼", "刁", "吊", "刀"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "寬[聞]的草原上有許多動物正在悠閒的休息。",
+                        typos: [
+                            {
+                                wrongChar: "聞",
+                                correctChar: "闊",
+                                hint: "寬「闊」是指地方廣大開闊，門裡面是「活」；聽「聞」、新「聞」的門裡面是「耳」。",
+                                options: ["闊", "聞", "閣", "鬧"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "哥哥喜歡收集[裟]魚圖案的物品，房間有各種收藏品。",
+                        typos: [
+                            {
+                                wrongChar: "裟",
+                                correctChar: "鯊",
+                                hint: "「鯊」魚是一種魚類，下面是「魚」部；袈「裟」是出家人穿的衣服，下面是「衣」部。",
+                                options: ["鯊", "裟", "莎", "沙"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "我很喜歡這個在海生館買的[涼]魚造型吊飾。",
+                        typos: [
+                            {
+                                wrongChar: "涼",
+                                correctChar: "鯨",
+                                hint: "「鯨」魚是海洋中的大型生物，左邊是「魚」部；冰「涼」跟溫度、水氣有關，左邊是「氵」部。",
+                                options: ["鯨", "涼", "驚", "京"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "爸爸帶我和姐姐到市場買一些水果和海[穌]。",
+                        typos: [
+                            {
+                                wrongChar: "穌",
+                                correctChar: "鮮",
+                                hint: "海「鮮」、新鮮的左邊是「魚」部；耶「穌」的左邊是「禾」部，兩個字長得很像，要看清楚喔！",
+                                options: ["鮮", "穌", "蘇", "仙"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "影片中的河[逐]鼓起身體的模樣真可愛。",
+                        typos: [
+                            {
+                                wrongChar: "逐",
+                                correctChar: "豚",
+                                hint: "河「豚」的左邊是「月」（肉）；追「逐」的左邊是「辵（辶）」部，有追趕的意思。",
+                                options: ["豚", "逐", "豕", "啄"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "新聞報導這家新開幕的甜點店吸引許多民眾[常][先]，最受歡迎的是這份下午茶[姘]盤，老闆說不只餐點，室內裝潢也要引領[嘲]流。",
+                        typos: [
+                            {
+                                wrongChar: "常",
+                                correctChar: "嘗",
+                                hint: "「嘗」鮮是品嘗新口味，下面是「旨」；經「常」、平「常」下面是「巾」。",
+                                options: ["嘗", "常", "賞", "堂"]
+                            },
+                            {
+                                wrongChar: "先",
+                                correctChar: "鮮",
+                                hint: "嘗「鮮」、新鮮由「魚」和「羊」組成；「先」則是首先、先前的意思。",
+                                options: ["鮮", "先", "仙", "掀"]
+                            },
+                            {
+                                wrongChar: "姘",
+                                correctChar: "拼",
+                                hint: "「拼」盤是指用手把餐點擺放組合在一起，左邊是「扌」部，不是「女」部喔！",
+                                options: ["拼", "姘", "拚", "屏"]
+                            },
+                            {
+                                wrongChar: "嘲",
+                                correctChar: "潮",
+                                hint: "「潮」流像海潮漲落一樣帶動流行，左邊是「氵」部；「嘲」笑是用嘴巴取笑別人，左邊是「口」部。",
+                                options: ["潮", "嘲", "朝", "廟"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'G4A12',
+                lessonNo: '第 12 課',
+                title: '寧靜的音樂會',
+                fullTitle: 'G4A12 寧靜的音樂會',
+                theme: {
+                    primary: '#4f46e5',
+                    primaryHover: '#4338ca',
+                    accent: '#818cf8',
+                    bgColor: '#eef2ff',
+                    hoverBg: '#e0e7ff',
+                    cardBorder: '#c7d2fe',
+                    progressGradient: 'linear-gradient(90deg, #818cf8, #4f46e5, #6366f1)',
+                    multiBg: '#fee2e2',
+                    multiText: '#b91c1c',
+                    multiBorder: '#fca5a5',
+                    instructionBg: '#f1f5f9',
+                    instructionText: '#475569',
+                    paragraphBg: '#f8fafc',
+                    paragraphBorder: '#e2e8f0',
+                    shadowColor: 'rgba(79, 70, 229, 0.15)'
+                },
+                questions: [
+                    {
+                        text: "這次國際交流活動，他負責翻[澤]的工作。",
+                        typos: [
+                            {
+                                wrongChar: "澤",
+                                correctChar: "譯",
+                                hint: "翻「譯」跟語言文字有關，所以是「言」部；「澤」是氵部，指水聚集的地方或光澤。",
+                                options: ["譯", "澤", "擇", "釋"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "擦上紅色的[晨]膏，姐姐顯得非常明豔動人。",
+                        typos: [
+                            {
+                                wrongChar: "晨",
+                                correctChar: "脣",
+                                hint: "嘴「脣」是身體的一部分，下面是肉部（月）；早「晨」上面是日部，跟太陽有關。",
+                                options: ["脣", "晨", "辰", "振"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "經過一天的飛行，我們終於抵[答]國門。",
+                        typos: [
+                            {
+                                wrongChar: "答",
+                                correctChar: "達",
+                                hint: "抵「達」是辵（辶）部，表示走到目的地；回「答」是竹部。",
+                                options: ["達", "答", "搭", "塔"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這篇文[音]分析了颱風形成的原因。",
+                        typos: [
+                            {
+                                wrongChar: "音",
+                                correctChar: "章",
+                                hint: "文「章」是「立」加上「早」；聲「音」是「立」加上「日」，下面少了一豎喔！",
+                                options: ["章", "音", "彰", "童"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "歡[渝]的氣氛讓他漸漸放下拘謹，一同舞動肢體。",
+                        typos: [
+                            {
+                                wrongChar: "渝",
+                                correctChar: "愉",
+                                hint: "歡「愉」、愉快跟心情有關，所以是「心」部（忄）；「渝」是氵部，指改變。",
+                                options: ["愉", "渝", "偷", "喻"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "他熱心助人的消息被報導出來，學校記一個[佳]獎表揚他。",
+                        typos: [
+                            {
+                                wrongChar: "佳",
+                                correctChar: "嘉",
+                                hint: "「嘉」獎有讚美、表揚的意思（口部）；「佳」是人部，指美好（如：佳節、極佳）。",
+                                options: ["嘉", "佳", "加", "家"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "從他們整[齋]的步伐可以看出，一定反覆練習了很久。",
+                        typos: [
+                            {
+                                wrongChar: "齋",
+                                correctChar: "齊",
+                                hint: "整「齊」的中間下面沒有「示」；「齋」的中間下面有一個「示」，指書房或素食。",
+                                options: ["齊", "齋", "濟", "擠"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "主辦單位邀請校長擔任特別來[彬]。",
+                        typos: [
+                            {
+                                wrongChar: "彬",
+                                correctChar: "賓",
+                                hint: "來「賓」是指客人，下面是「貝」部；「彬」是彡部，形容文雅有禮（如：文質彬彬）。",
+                                options: ["賓", "彬", "濱", "繽"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "走在[嚀]靜的森林裡，微風吹來，所有的煩惱都沒有了。",
+                        typos: [
+                            {
+                                wrongChar: "嚀",
+                                correctChar: "寧",
+                                hint: "「寧」靜指安靜、平安（宀部）；叮「嚀」是用嘴巴反覆交代，所以有「口」部。",
+                                options: ["寧", "嚀", "擰", "檸"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "今天是哥哥第一天上班，他既興奮又緊張的走進[辨]公室。",
+                        typos: [
+                            {
+                                wrongChar: "辨",
+                                correctChar: "辦",
+                                hint: "「辦」公室、辦事情要出力處理，中間是「力」；分「辨」中間是「刂」形，指看清楚區別。",
+                                options: ["辦", "辨", "辯", "辮"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "今天學校舉[辮]一百週年校慶，校長穿著運動服，神采奕奕的分享一篇文[彰][家]勉大家。擔任來[濱]的家長會會長夫人塗了紅色[晨]膏，開心的向大家問好。校慶就此熱鬧的拉開序幕。",
+                        typos: [
+                            {
+                                wrongChar: "辮",
+                                correctChar: "辦",
+                                hint: "舉「辦」活動需要出力處理，中間是「力」；綁「辮」子中間是「糸」部，跟頭髮絲線有關。",
+                                options: ["辦", "辮", "辨", "辯"]
+                            },
+                            {
+                                wrongChar: "彰",
+                                correctChar: "章",
+                                hint: "文「章」是立部，指寫出來的文字作品；表「彰」右邊多了三撇（彡）。",
+                                options: ["章", "彰", "障", "音"]
+                            },
+                            {
+                                wrongChar: "家",
+                                correctChar: "嘉",
+                                hint: "「嘉」勉是讚許、鼓勵的意思；「家」是宀部，指家庭或專家。",
+                                options: ["嘉", "家", "佳", "加"]
+                            },
+                            {
+                                wrongChar: "濱",
+                                correctChar: "賓",
+                                hint: "來「賓」是指貴客（貝部）；海「濱」靠近水邊，所以有「氵」部。",
+                                options: ["賓", "濱", "彬", "繽"]
+                            },
+                            {
+                                wrongChar: "晨",
+                                correctChar: "脣",
+                                hint: "嘴「脣」是身體部位，下面是肉部（月）；早「晨」上面是日部。",
+                                options: ["脣", "晨", "辰", "振"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "一看見家裡的小狗穿上可愛的服裝，大家馬上露出喜[說]的笑容。",
+                        typos: [
+                            {
+                                wrongChar: "說",
+                                correctChar: "悅",
+                                hint: "喜「悅」代表開心的心情，所以是「心」部（忄）；「說」話是用言語表達，是「言」部。",
+                                options: ["悅", "說", "稅", "脫"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這輛卡車是爸爸公司專門用來[戴]貨的。",
+                        typos: [
+                            {
+                                wrongChar: "戴",
+                                correctChar: "載",
+                                hint: "「載」貨是用車子運送，裡面是「車」部；穿「戴」帽子、眼鏡則是戈部。",
+                                options: ["載", "戴", "裁", "栽"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這家超市在星期四會舉辦[憂]惠活動。",
+                        typos: [
+                            {
+                                wrongChar: "憂",
+                                correctChar: "優",
+                                hint: "「優」惠、優秀有「人」部（亻）；擔「憂」、憂愁沒有人部，裡面藏著「心」字喔！",
+                                options: ["優", "憂", "悠", "擾"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "這名男高音的歌聲被許多專業人士譽為天[瀨]。",
+                        typos: [
+                            {
+                                wrongChar: "瀨",
+                                correctChar: "籟",
+                                hint: "天「籟」指美妙的聲音，古代樂器多用竹子製成，所以是「竹」部；「瀨」是氵部，指急流。",
+                                options: ["籟", "瀨", "賴", "懶"]
+                            }
+                        ]
+                    },
+                    {
+                        text: "星期天晚上，我們全家一[齋]到文化中心欣賞音樂劇，演員一邊[偷]快的隨音樂舞動，跳躍的動作給人一種[憂]雅的感覺，一邊唱出[說]耳的旋律，讓我看得不亦樂乎。",
+                        typos: [
+                            {
+                                wrongChar: "齋",
+                                correctChar: "齊",
+                                hint: "一「齊」是指大家一起、整齊，下面沒有「示」；「齋」下面有「示」。",
+                                options: ["齊", "齋", "濟", "擠"]
+                            },
+                            {
+                                wrongChar: "偷",
+                                correctChar: "愉",
+                                hint: "「愉」快跟心情有關，是「心」部（忄）；「偷」東西的人是「人」部（亻）。",
+                                options: ["愉", "偷", "渝", "喻"]
+                            },
+                            {
+                                wrongChar: "憂",
+                                correctChar: "優",
+                                hint: "「優」雅形容美好大方，有「人」部（亻）；「憂」愁是煩惱擔心，沒有人部。",
+                                options: ["優", "憂", "悠", "擾"]
+                            },
+                            {
+                                wrongChar: "說",
+                                correctChar: "悅",
+                                hint: "「悅」耳指聲音好聽、讓人心情愉快（忄部）；「說」是言部，指說話。",
+                                options: ["悅", "說", "稅", "脫"]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        /**
+         * 解析題庫中的 [錯字] 標記，轉換為純文字字元陣列與精確索引對應表
+         * @param {Array} rawList - 原始題目陣列
+         * @param {string} lessonId - 所屬課次代碼
+         * @param {string} lessonTitle - 所屬課次名稱（用於綜合測驗標示來源）
+         * @returns {Array} 結構化題目陣列
+         */
+        function parseQuestions(rawList, lessonId, lessonTitle) {
+            return rawList.map((item, qIdx) => {
+                const plainChars = [];
+                const typoMap = {}; // key: 字元索引, value: typo 物件
+                let typoOrder = 0;
+
+                for (let i = 0; i < item.text.length; i++) {
+                    if (item.text[i] === '[' && i + 2 < item.text.length && item.text[i + 2] === ']') {
+                        const charIndex = plainChars.length;
+                        const wrongChar = item.text[i + 1];
+                        const typoData = item.typos[typoOrder];
+
+                        if (!typoData || typoData.wrongChar !== wrongChar) {
+                            console.warn(`${lessonId} 第 ${qIdx + 1} 題標記字元與題庫不符：${wrongChar}`);
+                        }
+
+                        plainChars.push(wrongChar);
+                        typoMap[charIndex] = {
+                            ...typoData,
+                            index: charIndex
+                        };
+                        typoOrder++;
+                        i += 2; // 跳過錯字與右括號
+                    } else {
+                        plainChars.push(item.text[i]);
+                    }
+                }
+
+                return {
+                    lessonId,
+                    lessonTitle,
+                    chars: plainChars,
+                    typoMap,
+                    totalTypos: typoOrder
+                };
+            });
+        }
+
+        // 建立解析後的完整六課資料表
+        const lessons = lessonsRaw.map(lesson => {
+            const parsedQuestions = parseQuestions(lesson.questions, lesson.id, lesson.fullTitle);
+            const multiCount = parsedQuestions.filter(q => q.totalTypos > 1).length;
+            const totalTyposCount = parsedQuestions.reduce((sum, q) => sum + q.totalTypos, 0);
+            return {
+                id: lesson.id,
+                lessonNo: lesson.lessonNo,
+                title: lesson.title,
+                fullTitle: lesson.fullTitle,
+                theme: lesson.theme,
+                questions: parsedQuestions,
+                multiCount,
+                totalTyposCount
+            };
+        });
+
+        // 全部六課所有題目總數
+        const TOTAL_ALL_QUESTIONS = lessons.reduce((sum, l) => sum + l.questions.length, 0);
+        const STORAGE_KEY = 'g4a_typo_challenge_progress_v1';
+
+        /**
+         * 安全讀取本機儲存的過關紀錄（避免受沙箱限制導致錯誤）
+         * @returns {Object} 各課完成紀錄，格式 { [lessonId]: { stars: number, bestAccuracy: number } }
+         */
+        function loadProgress() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        /**
+         * 安全儲存過關紀錄至 localStorage
+         * @param {Object} data - 進度物件
+         */
+        function saveProgress(data) {
+            try {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {
+                // 若瀏覽器停用 localStorage，略過不影響遊玩
+            }
+        }
+
+        // 應用程式全域狀態
+        let progressData = loadProgress(); // 各課完成紀錄
+        let viewMode = 'menu';             // 'menu' | 'quiz' | 'finish'
+        let activeLessonId = null;         // 'G4A07'..'G4A12' 或 'MIXED'
+        let activeQuestions = [];          // 目前正在挑戰的題目清單
+        let currentIndex = 0;              // 目前題號索引
+        let activeTypoIndex = null;        // 目前選中準備修正的錯字索引
+        let fixedIndices = new Set();      // 本題已完成修正的錯字索引集合
+        let isTransitioning = false;       // 防止切題動畫期間重複點擊
+        let transitionTimer = null;        // 自動換題計時器參照
+        let toastTimer = null;             // Toast 計時器參照
+        let confirmingReset = false;       // 首頁清除紀錄的內嵌確認狀態
+
+        // 統計本次作答表現（鼓勵性質）
+        let sessionTotalTypos = 0;
+        let sessionFirstTryCorrect = 0;
+        let currentTypoHadMistake = false;
+
+        /**
+         * 清除自動換題計時器，避免切換頁面時發生非預期跳題
+         */
+        function clearTransitionTimer() {
+            if (transitionTimer) {
+                clearTimeout(transitionTimer);
+                transitionTimer = null;
+            }
+            isTransitioning = false;
+        }
+
+        /**
+         * 動態套用指定主題色彩變數至頁面根元素
+         * @param {Object} theme - 主題色彩物件
+         */
+        function applyTheme(theme) {
+            const root = document.documentElement.style;
+            root.setProperty('--primary', theme.primary);
+            root.setProperty('--primary-hover', theme.primaryHover);
+            root.setProperty('--accent', theme.accent);
+            root.setProperty('--bg-color', theme.bgColor);
+            root.setProperty('--hover-bg', theme.hoverBg);
+            root.setProperty('--progress-gradient', theme.progressGradient);
+            root.setProperty('--multi-bg', theme.multiBg);
+            root.setProperty('--multi-text', theme.multiText);
+            root.setProperty('--multi-border', theme.multiBorder);
+            root.setProperty('--instruction-bg', theme.instructionBg);
+            root.setProperty('--instruction-text', theme.instructionText);
+            root.setProperty('--paragraph-bg', theme.paragraphBg);
+            root.setProperty('--paragraph-border', theme.paragraphBorder);
+            root.setProperty('--shadow-color', theme.shadowColor);
+        }
+
+        /**
+         * 顯示底部浮動提示訊息 (Toast)
+         * @param {string} msg - 提示文字
+         * @param {boolean} isSuccess - 是否為正向成功樣式
+         */
+        function showToast(msg, isSuccess = false) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+
+            toast.textContent = msg;
+            toast.className = isSuccess ? 'show success' : 'show';
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        /**
+         * 產生單顆星星 inline SVG（供過關畫面與課次卡片使用）
+         * @param {boolean} filled - 是否填滿金黃色
+         * @param {number} size - 圖示寬高像素
+         * @returns {string} SVG 字串
+         */
+        function getStarSvg(filled, size = 20) {
+            const fill = filled ? '#f59e0b' : '#e2e8f0';
+            const stroke = filled ? '#b45309' : '#cbd5e1';
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2.5L14.95 8.48L21.55 9.44L16.77 14.09L17.9 20.66L12 17.56L6.1 20.66L7.23 14.09L2.45 9.44L9.05 8.48L12 2.5Z"/>
+                </svg>
+            `;
+        }
+
+        /**
+         * 依課次代碼產生統一風格的 120x120 圓形主題徽章 inline SVG
+         * @param {string} id - 課次代碼或 'MIXED'
+         * @param {number} size - 顯示寬高像素
+         * @returns {string} SVG 字串
+         */
+        function getLessonBadgeSvg(id, size = 68) {
+            const svgs = {
+                G4A07: `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="松鼠先生的麵包徽章">
+                        <circle cx="60" cy="60" r="55" fill="#faf0e1" stroke="#7c4a2d" stroke-width="4"/>
+                        <circle cx="60" cy="60" r="47" stroke="#c88a55" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
+                        <path d="M44 38C41 33 46 28 43 23" stroke="#b4693a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M60 35C57 30 62 25 59 20" stroke="#c88a55" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M76 38C73 33 78 28 75 23" stroke="#b4693a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M24 72C24 52 40 42 60 42C80 42 96 52 96 72C96 81 89 86 80 86H40C31 86 24 81 24 72Z" fill="#e0a467" stroke="#7c4a2d" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M36 56C43 50 51 48 60 48C66 48 72 49 77 52" stroke="#f7d9b5" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                        <path d="M40 58L48 69" stroke="#7c4a2d" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M56 56L64 68" stroke="#7c4a2d" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M72 58L80 69" stroke="#7c4a2d" stroke-width="3.2" stroke-linecap="round"/>
+                        <g transform="translate(76, 68) rotate(12)">
+                            <path d="M12 4C12 1 13 0 14 0" stroke="#5c341d" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M4 12C4 19 8 24 12 25C16 24 20 19 20 12H4Z" fill="#c2783e" stroke="#5c341d" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M2 11C2 6.5 6.5 4 12 4C17.5 4 22 6.5 22 11C22 12.5 21 13 19.5 13H4.5C3 13 2 12.5 2 11Z" fill="#7c4a2d" stroke="#5c341d" stroke-width="2.5"/>
+                        </g>
+                        <circle cx="28" cy="40" r="3.5" fill="#d97706"/>
+                        <circle cx="94" cy="42" r="3" fill="#c88a55"/>
+                    </svg>
+                `,
+                G4A08: `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="平凡的大俠徽章">
+                        <circle cx="60" cy="60" r="55" fill="#f5f5f4" stroke="#334155" stroke-width="4"/>
+                        <circle cx="60" cy="60" r="47" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5" opacity="0.65"/>
+                        <path d="M40 66C34 78 28 86 24 92C38 90 48 86 60 86C72 86 82 90 96 92C92 86 86 78 80 66H40Z" fill="#d97706" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M43 66C43 58 50 53 60 53C70 53 77 58 77 66L80 91C73 94 67 96 60 96C53 96 47 94 40 91L43 66Z" fill="#334155" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M51 64L60 76L69 64" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M52 74H68" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M18 54L60 28L102 54C88 60 32 60 18 54Z" fill="#fde68a" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M60 28L42 56M60 28L60 58M60 28L78 56" stroke="#d97706" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                        <circle cx="32" cy="30" r="3.5" fill="#f59e0b"/>
+                        <circle cx="90" cy="32" r="3" fill="#64748b"/>
+                        <path d="M84 22L85.5 26L89.5 27.5L85.5 29L84 33L82.5 29L78.5 27.5L82.5 26Z" fill="#d97706" opacity="0.85"/>
+                    </svg>
+                `,
+                G4A09: `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="王子折箭徽章">
+                        <circle cx="60" cy="60" r="55" fill="#f3e8ff" stroke="#a855f7" stroke-width="4"/>
+                        <g stroke="#6b21a8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="42" y1="90" x2="60" y2="28"/>
+                            <path d="M52 38L60 28L66 40" fill="#d97706" stroke="#b45309" stroke-width="3"/>
+                            <line x1="78" y1="90" x2="60" y2="28"/>
+                            <line x1="60" y1="94" x2="60" y2="22"/>
+                            <path d="M53 33L60 20L67 33Z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+                        </g>
+                        <path d="M36 86L42 90L45 96" stroke="#9333ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M84 86L78 90L75 96" stroke="#9333ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M54 90L60 95L66 90" stroke="#9333ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="44" y="59" width="32" height="10" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+                        <circle cx="60" cy="64" r="3" fill="#fef3c7"/>
+                        <circle cx="30" cy="36" r="3.5" fill="#f59e0b"/>
+                        <circle cx="90" cy="38" r="3" fill="#c084fc"/>
+                    </svg>
+                `,
+                G4A10: `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="海中的熱帶雨林徽章">
+                        <circle cx="60" cy="60" r="55" fill="#e0f2fe" stroke="#38bdf8" stroke-width="4"/>
+                        <path d="M18 84C32 76 46 90 60 82C74 74 88 88 102 82V94C90 105 76 112 60 112C44 112 30 105 18 94V84Z" fill="#0284c7" opacity="0.22"/>
+                        <path d="M60 92V58M60 66L44 48M44 48V34M44 48L32 46M60 64L78 46M78 46V32M78 46L90 48M60 58L58 38" stroke="#f43f5e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M36 90V70M36 78L28 70M84 90V68M84 76L92 68" stroke="#fb7185" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M24 90Q60 84 96 90" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="28" cy="34" r="4" fill="#38bdf8"/>
+                        <circle cx="94" cy="28" r="3" fill="#0ea5e9"/>
+                        <circle cx="68" cy="24" r="3.5" fill="#7dd3fc"/>
+                    </svg>
+                `,
+                G4A11: `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="美食島徽章">
+                        <circle cx="60" cy="60" r="55" fill="#f0fdfa" stroke="#0d9488" stroke-width="4"/>
+                        <circle cx="60" cy="60" r="47" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 5" opacity="0.65"/>
+                        <!-- 暖陽 -->
+                        <circle cx="84" cy="36" r="10" fill="#fde047" stroke="#d97706" stroke-width="2.5"/>
+                        <!-- 海洋底波 -->
+                        <path d="M18 82C30 74 44 88 60 80C76 72 90 86 102 80V94C90 105 76 112 60 112C44 112 30 105 18 94V82Z" fill="#14b8a6" opacity="0.35"/>
+                        <!-- 小島沙丘 -->
+                        <path d="M26 82C34 66 84 66 94 82Z" fill="#fcd34d" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- 可愛椰子樹 -->
+                        <path d="M44 74C46 58 50 48 56 40" stroke="#92400e" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M56 40C44 36 36 42 32 48" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M56 40C46 28 38 30 34 34" stroke="#14b8a6" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M56 40C66 30 74 36 78 44" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+                        <!-- 蒸籠小籠包（呼應美食島） -->
+                        <path d="M62 66C62 56 76 54 80 66Z" fill="#ffffff" stroke="#0f766e" stroke-width="2.8" stroke-linejoin="round"/>
+                        <rect x="58" y="66" width="26" height="10" rx="3" fill="#e0a467" stroke="#7c4a2d" stroke-width="2.5"/>
+                        <path d="M68 50C67 47 69 45 68 42" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M75 50C74 47 76 45 75 42" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                `,
+                G4A12: `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="寧靜的音樂會徽章">
+                        <circle cx="60" cy="60" r="55" fill="#eef2ff" stroke="#4f46e5" stroke-width="4"/>
+                        <circle cx="60" cy="60" r="47" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
+                        <!-- 五線譜波紋 -->
+                        <path d="M22 68C40 58 80 78 98 62" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M22 78C40 68 80 88 98 72" stroke="#c7d2fe" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- 雙八分音符 -->
+                        <path d="M48 76V36L82 28V68" stroke="#4f46e5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M48 47L82 39" stroke="#6366f1" stroke-width="4.5" stroke-linecap="round"/>
+                        <ellipse cx="40" cy="78" rx="11" ry="8.5" transform="rotate(-18 40 78)" fill="#4f46e5" stroke="#312e81" stroke-width="2.5"/>
+                        <ellipse cx="74" cy="70" rx="11" ry="8.5" transform="rotate(-18 74 70)" fill="#6366f1" stroke="#312e81" stroke-width="2.5"/>
+                        <!-- 閃耀小星光 -->
+                        <path d="M30 34L32 39L37 41L32 43L30 48L28 43L23 41L28 39Z" fill="#f59e0b"/>
+                        <circle cx="92" cy="48" r="3.5" fill="#f59e0b"/>
+                        <circle cx="88" cy="88" r="3" fill="#818cf8"/>
+                    </svg>
+                `,
+                MIXED: `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="六課綜合挑戰徽章">
+                        <circle cx="60" cy="60" r="55" fill="#fefce8" stroke="#4f46e5" stroke-width="4"/>
+                        <circle cx="60" cy="60" r="47" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+                        <!-- 榮譽獎盃 -->
+                        <path d="M40 34H80V54C80 67 71 75 60 75C49 75 40 67 40 54V34Z" fill="#fbbf24" stroke="#b45309" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M40 40H30C30 52 34 57 42 57" stroke="#b45309" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M80 40H90C90 52 86 57 78 57" stroke="#b45309" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="55" y="75" width="10" height="12" fill="#d97706" stroke="#b45309" stroke-width="2.5"/>
+                        <rect x="44" y="86" width="32" height="9" rx="4" fill="#4f46e5" stroke="#312e81" stroke-width="2.5"/>
+                        <!-- 盃身閃星 -->
+                        <path d="M60 42L63 49L70 50L65 55L66 62L60 58.5L54 62L55 55L50 50L57 49Z" fill="#fef9c3" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+                        <circle cx="28" cy="28" r="3.5" fill="#6366f1"/>
+                        <circle cx="94" cy="30" r="3.5" fill="#0d9488"/>
+                    </svg>
+                `
+            };
+            return svgs[id] || svgs.MIXED;
+        }
+
+        /**
+         * 啟動指定課次的改錯字練習
+         * @param {string} lessonId - 課次代碼（G4A07～G4A12）
+         */
+        function startLesson(lessonId) {
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            clearTransitionTimer();
+            activeLessonId = lessonId;
+            activeQuestions = lesson.questions;
+            currentIndex = 0;
+            activeTypoIndex = null;
+            fixedIndices = new Set();
+            sessionTotalTypos = activeQuestions.reduce((sum, q) => sum + q.totalTypos, 0);
+            sessionFirstTryCorrect = 0;
+            currentTypoHadMistake = false;
+            viewMode = 'quiz';
+
+            applyTheme(lesson.theme);
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * 啟動「六課綜合隨機挑戰」（從 99 題中隨機抽選 15 題）
+         */
+        function startMixedChallenge() {
+            clearTransitionTimer();
+            const allQuestions = lessons.flatMap(l => l.questions);
+            const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+            const picked = shuffled.slice(0, 15);
+
+            activeLessonId = 'MIXED';
+            activeQuestions = picked;
+            currentIndex = 0;
+            activeTypoIndex = null;
+            fixedIndices = new Set();
+            sessionTotalTypos = activeQuestions.reduce((sum, q) => sum + q.totalTypos, 0);
+            sessionFirstTryCorrect = 0;
+            currentTypoHadMistake = false;
+            viewMode = 'quiz';
+
+            applyTheme(HUB_THEME);
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * 返回首頁選課大廳
+         */
+        function backToMenu() {
+            clearTransitionTimer();
+            confirmingReset = false;
+            viewMode = 'menu';
+            activeLessonId = null;
+            activeTypoIndex = null;
+            fixedIndices = new Set();
+            applyTheme(HUB_THEME);
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * 重新挑戰目前課次或綜合測驗
+         */
+        function restartCurrent() {
+            if (activeLessonId === 'MIXED') {
+                startMixedChallenge();
+            } else if (activeLessonId) {
+                startLesson(activeLessonId);
+            } else {
+                backToMenu();
+            }
+        }
+
+        /**
+         * 取得下一課物件（若目前為最後一課或綜合測驗則回傳 null）
+         * @returns {Object|null}
+         */
+        function getNextLesson() {
+            if (!activeLessonId || activeLessonId === 'MIXED') return null;
+            const idx = lessons.findIndex(l => l.id === activeLessonId);
+            if (idx === -1 || idx >= lessons.length - 1) return null;
+            return lessons[idx + 1];
+        }
+
+        /**
+         * 計算鼓勵性質的星星數（完成即保底 1 顆星）
+         * @param {number} accuracyPercent - 一次答對率 (0-100)
+         * @returns {number} 1～3 顆星
+         */
+        function calcStars(accuracyPercent) {
+            if (accuracyPercent >= 85) return 3;
+            if (accuracyPercent >= 60) return 2;
+            return 1;
+        }
+
+        /**
+         * 清除所有學習紀錄
+         */
+        function confirmClearAllProgress() {
+            progressData = {};
+            saveProgress(progressData);
+            confirmingReset = false;
+            showToast('已清除所有課次完成紀錄！', true);
+            render();
+        }
+
+        /**
+         * 渲染首頁選課大廳
+         * @param {HTMLElement} app - 主容器元素
+         */
+        function renderMenu(app) {
+            const completedCount = lessons.filter(l => progressData[l.id]).length;
+
+            // 首頁標題區
+            const header = document.createElement('div');
+            header.className = 'hub-header';
+            header.innerHTML = `
+                <div class="hub-pill">📚 國小四年級國語上學期 • 六課合輯</div>
+                <h1 class="hub-title">改錯字大挑戰總題庫</h1>
+                <p class="hub-subtitle">點選下方想練習的課名，一起把錯字全部揪出來！</p>
+            `;
+            app.appendChild(header);
+
+            // 總進度摘要條
+            const summary = document.createElement('div');
+            summary.className = 'summary-bar';
+            summary.innerHTML = `
+                <div class="summary-stat">已過關課次：<span>${completedCount} / ${lessons.length}</span> 課</div>
+                <div class="summary-divider"></div>
+                <div class="summary-stat">收錄總題數：<span>${TOTAL_ALL_QUESTIONS}</span> 題</div>
+            `;
+
+            if (completedCount > 0) {
+                const divider = document.createElement('div');
+                divider.className = 'summary-divider';
+                summary.appendChild(divider);
+
+                if (!confirmingReset) {
+                    const resetBtn = document.createElement('button');
+                    resetBtn.className = 'reset-inline-btn';
+                    resetBtn.textContent = '清除紀錄';
+                    resetBtn.onclick = () => {
+                        confirmingReset = true;
+                        render();
+                    };
+                    summary.appendChild(resetBtn);
+                } else {
+                    const group = document.createElement('div');
+                    group.className = 'reset-confirm-group';
+                    group.innerHTML = `<span>確定清除？</span>`;
+
+                    const yesBtn = document.createElement('button');
+                    yesBtn.className = 'reset-confirm-yes';
+                    yesBtn.textContent = '確定';
+                    yesBtn.onclick = confirmClearAllProgress;
+
+                    const noBtn = document.createElement('button');
+                    noBtn.className = 'reset-confirm-no';
+                    noBtn.textContent = '取消';
+                    noBtn.onclick = () => {
+                        confirmingReset = false;
+                        render();
+                    };
+
+                    group.appendChild(yesBtn);
+                    group.appendChild(noBtn);
+                    summary.appendChild(group);
+                }
+            }
+            app.appendChild(summary);
+
+            // 六課卡片網格
+            const grid = document.createElement('div');
+            grid.className = 'lesson-grid';
+
+            lessons.forEach(lesson => {
+                const record = progressData[lesson.id];
+                const card = document.createElement('button');
+                card.className = `lesson-card${record ? ' completed' : ''}`;
+                card.style.setProperty('--card-primary', lesson.theme.primary);
+                card.style.setProperty('--card-bg', lesson.theme.bgColor);
+                card.style.setProperty('--card-border', lesson.theme.cardBorder);
+                card.onclick = () => startLesson(lesson.id);
+
+                const starsHtml = record
+                    ? [1, 2, 3].map(n => getStarSvg(n <= record.stars, 18)).join('')
+                    : '';
+
+                card.innerHTML = `
+                    <div class="card-top-row">
+                        <span class="lesson-code-badge">${lesson.id}・${lesson.lessonNo}</span>
+                        ${record ? '<span class="done-badge">✓ 已過關</span>' : ''}
+                    </div>
+                    <div class="card-icon">${getLessonBadgeSvg(lesson.id, 68)}</div>
+                    <div class="lesson-card-title">${lesson.title}</div>
+                    <div class="lesson-card-meta">${lesson.questions.length} 題（含 ${lesson.multiCount} 篇短文）</div>
+                    ${record ? `<div class="lesson-stars" title="最佳成績">${starsHtml}</div>` : ''}
+                    <div class="card-cta">${record ? '再次挑戰 →' : '開始練習 →'}</div>
+                `;
+
+                grid.appendChild(card);
+            });
+            app.appendChild(grid);
+
+            // 六課綜合隨機挑戰按鈕卡片
+            const mixedBtn = document.createElement('button');
+            mixedBtn.className = 'mixed-banner';
+            mixedBtn.onclick = startMixedChallenge;
+            mixedBtn.innerHTML = `
+                <div class="mixed-left">
+                    <div>${getLessonBadgeSvg('MIXED', 64)}</div>
+                    <div class="mixed-text">
+                        <h2>🎲 六課綜合隨機挑戰</h2>
+                        <p>從 G4A07～G4A12 全部 ${TOTAL_ALL_QUESTIONS} 題中隨機抽出 15 題，考前複習最適合！</p>
+                    </div>
+                </div>
+                <div class="mixed-btn-pill">隨機抽題開始 →</div>
+            `;
+            app.appendChild(mixedBtn);
+        }
+
+        /**
+         * 渲染單題改錯字測驗畫面
+         * @param {HTMLElement} app - 主容器元素
+         */
+        function renderQuiz(app) {
+            const currentLesson = lessons.find(l => l.id === activeLessonId);
+            const displayTitle = activeLessonId === 'MIXED'
+                ? '六課綜合隨機挑戰'
+                : currentLesson.fullTitle;
+
+            const currentQ = activeQuestions[currentIndex];
+            const isMulti = currentQ.totalTypos > 1;
+            const isStep2 = activeTypoIndex !== null;
+
+            // 頂部導覽列（返回選課 / 重新開始）
+            const topbar = document.createElement('div');
+            topbar.className = 'quiz-topbar';
+
+            const backBtn = document.createElement('button');
+            backBtn.className = 'nav-btn';
+            backBtn.innerHTML = '← 返回選課';
+            backBtn.onclick = backToMenu;
+            topbar.appendChild(backBtn);
+
+            const restartBtn = document.createElement('button');
+            restartBtn.className = 'nav-btn subtle';
+            restartBtn.innerHTML = '↺ 重新開始';
+            restartBtn.onclick = restartCurrent;
+            topbar.appendChild(restartBtn);
+
+            app.appendChild(topbar);
+
+            // 1. 標題
+            const title = document.createElement('h1');
+            title.className = 'quiz-title';
+            title.textContent = displayTitle;
+            app.appendChild(title);
+
+            // 2. 視覺進度條
+            const progressTrack = document.createElement('div');
+            progressTrack.className = 'progress-track';
+            const progressFill = document.createElement('div');
+            progressFill.className = 'progress-fill';
+            progressFill.style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+            progressTrack.appendChild(progressFill);
+            app.appendChild(progressTrack);
+
+            // 3. 進度文字、題目來源標籤（綜合模式）與多錯字提示徽章
+            const progressWrap = document.createElement('div');
+            progressWrap.className = 'progress-bar-wrap';
+
+            const progress = document.createElement('div');
+            progress.className = 'progress';
+            progress.textContent = `第 ${currentIndex + 1} / ${activeQuestions.length} 題`;
+            progressWrap.appendChild(progress);
+
+            if (activeLessonId === 'MIXED') {
+                const sourceBadge = document.createElement('div');
+                sourceBadge.className = 'source-badge';
+                sourceBadge.textContent = `來源：${currentQ.lessonTitle}`;
+                progressWrap.appendChild(sourceBadge);
+            }
+
+            if (isMulti) {
+                const badge = document.createElement('div');
+                badge.className = 'multi-badge';
+                badge.textContent = `✨ 短文挑戰：已修正 ${fixedIndices.size} / ${currentQ.totalTypos} 個錯字`;
+                progressWrap.appendChild(badge);
+            }
+            app.appendChild(progressWrap);
+
+            // 4. 步驟說明
+            const instruction = document.createElement('div');
+            instruction.className = 'instruction';
+            if (!isStep2) {
+                instruction.innerHTML = isMulti
+                    ? '👉 <b>第一步：</b>讀一讀短文，點出其中一個錯字！'
+                    : '👉 <b>第一步：</b>讀一讀，點擊句子中奇怪的字。';
+            } else {
+                instruction.innerHTML = '👉 <b>第二步：</b>看看提示，選出正確的字！';
+            }
+            app.appendChild(instruction);
+
+            // 5. 渲染句子或短文字元
+            const sentenceBox = document.createElement('div');
+            sentenceBox.className = 'sentence-box';
+            if (currentQ.chars.length > 32) {
+                sentenceBox.classList.add('paragraph-mode');
+            }
+
+            currentQ.chars.forEach((origChar, idx) => {
+                const span = document.createElement('span');
+                span.className = 'char';
+
+                const isTypo = Object.prototype.hasOwnProperty.call(currentQ.typoMap, idx);
+                const isFixed = fixedIndices.has(idx);
+
+                if (isFixed) {
+                    // 已經改對的字，顯示正字並標綠
+                    span.textContent = currentQ.typoMap[idx].correctChar;
+                    span.classList.add('fixed-char');
+                } else {
+                    span.textContent = origChar;
+
+                    if (!isStep2 && !isTransitioning) {
+                        // 第一步：允許點擊找錯字
+                        span.classList.add('interactive');
+                        span.onclick = () => {
+                            if (isTypo) {
+                                activeTypoIndex = idx;
+                                currentTypoHadMistake = false;
+                                render();
+                            } else if (/[，。、！；？：:「」『』（）…\.\s]/.test(origChar)) {
+                                showToast('這是標點符號喔！找找看國字。');
+                            } else if (/[０-９0-9]/.test(origChar)) {
+                                showToast('這是數字喔！找找看國字。');
+                            } else {
+                                showToast('這個字沒錯喔，再仔細看一看！');
+                            }
+                        };
+                    } else if (idx === activeTypoIndex) {
+                        // 第二步：標紅目前選中的錯字
+                        span.classList.add('wrong-found');
+                    }
+                }
+
+                sentenceBox.appendChild(span);
+            });
+            app.appendChild(sentenceBox);
+
+            // 6. 第二步：顯示該錯字的提示與隨機排列選項
+            if (isStep2) {
+                const activeTypo = currentQ.typoMap[activeTypoIndex];
+
+                const hintBox = document.createElement('div');
+                hintBox.className = 'hint-box';
+                hintBox.innerHTML = `💡 <b>提示思考：</b><br>${activeTypo.hint}`;
+                app.appendChild(hintBox);
+
+                const optionsBox = document.createElement('div');
+                optionsBox.className = 'options-box';
+
+                // 每次進入第二步隨機打亂選項順序，避免學生只記按鈕位置
+                const shuffledOptions = [...activeTypo.options].sort(() => Math.random() - 0.5);
+
+                shuffledOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = opt;
+                    btn.onclick = () => {
+                        if (isTransitioning) return;
+
+                        if (opt === activeTypo.correctChar) {
+                            if (!currentTypoHadMistake) {
+                                sessionFirstTryCorrect++;
+                            }
+                            fixedIndices.add(activeTypoIndex);
+                            activeTypoIndex = null;
+                            currentTypoHadMistake = false;
+
+                            // 檢查本題是否已將所有錯字修正完畢
+                            if (fixedIndices.size >= currentQ.totalTypos) {
+                                isTransitioning = true;
+                                render(); // 先顯示綠色正字回饋
+
+                                if (currentIndex + 1 >= activeQuestions.length) {
+                                    showToast('全部完成囉！太厲害了 🎉', true);
+                                } else {
+                                    showToast('答對了！準備進入下一題 🎉', true);
+                                }
+
+                                transitionTimer = setTimeout(() => {
+                                    currentIndex++;
+                                    fixedIndices = new Set();
+                                    isTransitioning = false;
+                                    transitionTimer = null;
+
+                                    if (currentIndex >= activeQuestions.length) {
+                                        viewMode = 'finish';
+                                    }
+                                    render();
+                                }, 750);
+                            } else {
+                                const remain = currentQ.totalTypos - fixedIndices.size;
+                                showToast(`改對了！這段還有 ${remain} 個錯字喔 👍`, true);
+                                render();
+                            }
+                        } else {
+                            currentTypoHadMistake = true;
+                            btn.classList.remove('shake-wrong');
+                            void btn.offsetWidth; // 重新觸發震動動畫
+                            btn.classList.add('shake-wrong');
+                            showToast('哎呀，選錯囉！再看一次提示想想看部首。');
+                        }
+                    };
+                    optionsBox.appendChild(btn);
+                });
+
+                app.appendChild(optionsBox);
+            }
+        }
+
+        /**
+         * 渲染單課或綜合挑戰完成過關畫面
+         * @param {HTMLElement} app - 主容器元素
+         */
+        function renderFinish(app) {
+            const currentLesson = lessons.find(l => l.id === activeLessonId);
+            const displayTitle = activeLessonId === 'MIXED'
+                ? '六課綜合隨機挑戰'
+                : currentLesson.fullTitle;
+
+            const accuracy = sessionTotalTypos > 0
+                ? Math.round((sessionFirstTryCorrect / sessionTotalTypos) * 100)
+                : 100;
+            const stars = calcStars(accuracy);
+
+            // 若為單課模式，保存最佳通關紀錄
+            if (activeLessonId !== 'MIXED') {
+                const prev = progressData[activeLessonId];
+                if (!prev || stars > prev.stars || (stars === prev.stars && accuracy > prev.bestAccuracy)) {
+                    progressData[activeLessonId] = { stars, bestAccuracy: accuracy };
+                    saveProgress(progressData);
+                }
+            }
+
+            const starsHtml = [1, 2, 3].map(n => getStarSvg(n <= stars, 36)).join('');
+            const nextLesson = getNextLesson();
+
+            const finishDiv = document.createElement('div');
+            finishDiv.className = 'finish-screen';
+            finishDiv.innerHTML = `
+                <div class="finish-icon">${getLessonBadgeSvg(activeLessonId, 118)}</div>
+                <div class="finish-stars">${starsHtml}</div>
+                <h1 class="quiz-title">太棒了！挑戰成功！</h1>
+                <p class="progress">你已經完成了「${displayTitle}」全部 ${activeQuestions.length} 題改錯字挑戰！</p>
+                <div class="finish-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">${activeQuestions.length}</div>
+                        <div class="stat-label">完成題數</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${sessionTotalTypos}</div>
+                        <div class="stat-label">修正錯字</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${accuracy}%</div>
+                        <div class="stat-label">一次選對率</div>
+                    </div>
+                </div>
+            `;
+
+            const actions = document.createElement('div');
+            actions.className = 'finish-actions';
+
+            const menuBtn = document.createElement('button');
+            menuBtn.className = 'action-btn secondary';
+            menuBtn.textContent = '← 返回選課';
+            menuBtn.onclick = backToMenu;
+            actions.appendChild(menuBtn);
+
+            const replayBtn = document.createElement('button');
+            replayBtn.className = nextLesson ? 'action-btn secondary' : 'action-btn primary';
+            replayBtn.textContent = '↺ 再玩一次';
+            replayBtn.onclick = restartCurrent;
+            actions.appendChild(replayBtn);
+
+            if (nextLesson) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'action-btn primary';
+                nextBtn.textContent = `挑戰下一課：${nextLesson.title} →`;
+                nextBtn.onclick = () => startLesson(nextLesson.id);
+                actions.appendChild(nextBtn);
+            }
+
+            finishDiv.appendChild(actions);
+            app.appendChild(finishDiv);
+        }
+
+        /**
+         * 根據目前狀態重新渲染主畫面
+         */
+        function render() {
+            try {
+                const app = document.getElementById('app');
+                if (!app) throw new Error('找不到主容器元素 #app');
+
+                app.innerHTML = '';
+
+                if (viewMode === 'menu') {
+                    renderMenu(app);
+                } else if (viewMode === 'quiz') {
+                    renderQuiz(app);
+                } else if (viewMode === 'finish') {
+                    renderFinish(app);
+                }
+            } catch (error) {
+                console.error('畫面渲染發生錯誤：', error);
+                showToast('畫面載入發生錯誤，請重新整理頁面。');
+            }
+        }
+
+        // 頁面載入完成後啟動應用
+        window.onload = function () {
+            applyTheme(HUB_THEME);
+            render();
+        };
+    </script>
+</body>
+</html>
