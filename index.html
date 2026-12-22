@@ -528,6 +528,7 @@
             <div class="card-sub">開始配對</div>
           </a>
 
+          <!-- 已重新以標準 UTF-8 字元確認連結檔名：G3A12語詞配對.html -->
           <a href="G3A12語詞配對.html" target="_blank" class="card vocab">
             <span class="badge">第 12 課</span>
             <div class="card-title">不一樣的團圓</div>
@@ -549,7 +550,7 @@
           </button>
         </div>
 
-        <!-- 新增：四年級改錯字總題庫入口 -->
+        <!-- 四年級改錯字總題庫入口 -->
         <a href="g4a07_g4a12改錯字大挑戰總題庫.html" target="_blank" class="featured-banner">
           <div class="featured-content">
             <span class="featured-badge">第 7～12 課合輯</span>
@@ -701,22 +702,45 @@
   </div>
 
   <script>
-    // 切換三年級 / 四年級分頁
+    /**
+     * 切換三年級 / 四年級分頁顯示
+     * @param {string} gradeId - 目標區塊 ID ('grade-3' 或 'grade-4')
+     * @param {HTMLElement} btnElement - 被點擊的分頁按鈕元素
+     */
     function switchGrade(gradeId, btnElement) {
-      document.querySelectorAll('.grade-tab').forEach(tab => tab.classList.remove('active'));
-      document.querySelectorAll('.grade-panel').forEach(panel => panel.classList.remove('active'));
-      
-      btnElement.classList.add('active');
-      document.getElementById(gradeId).classList.add('active');
+      try {
+        document.querySelectorAll('.grade-tab').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.grade-panel').forEach(panel => panel.classList.remove('active'));
+
+        if (btnElement) {
+          btnElement.classList.add('active');
+        }
+        const targetPanel = document.getElementById(gradeId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+      } catch (error) {
+        console.error('切換年級分頁時發生錯誤：', error);
+      }
     }
 
-    // 依照「指定年級」與「題型類別」，只從該範圍的卡片中隨機抽一課開啟
+    /**
+     * 依照「指定年級」與「題型類別」，只從該範圍的卡片中隨機抽一課開啟
+     * @param {string} gradeId - 年級區塊 ID ('grade-3' 或 'grade-4')
+     * @param {string} categoryClass - 題型類別 class ('typo'、'vocab' 或 'reading')
+     */
     function randomByCategory(gradeId, categoryClass) {
-      const categoryCards = document.querySelectorAll('#' + gradeId + ' .card.' + categoryClass);
-      if (categoryCards.length === 0) return;
-      const randomIndex = Math.floor(Math.random() * categoryCards.length);
-      const chosenCard = categoryCards[randomIndex];
-      window.open(chosenCard.href, '_blank');
+      try {
+        const categoryCards = document.querySelectorAll('#' + gradeId + ' .card.' + categoryClass);
+        if (categoryCards.length === 0) return;
+        const randomIndex = Math.floor(Math.random() * categoryCards.length);
+        const chosenCard = categoryCards[randomIndex];
+        if (chosenCard && chosenCard.href) {
+          window.open(chosenCard.href, '_blank');
+        }
+      } catch (error) {
+        console.error('隨機抽課開啟時發生錯誤：', error);
+      }
     }
   </script>
 
