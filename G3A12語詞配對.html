@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>四年級第12課：語詞與解釋配對大挑戰</title>
+  <title>三年級第12課：語詞與解釋配對大挑戰</title>
   
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -16,7 +16,7 @@
   <style>
     body {
       font-family: 'Iansui', 'Noto Sans TC', sans-serif;
-      background: linear-gradient(135deg, #ede9fe 0%, #e0e7ff 50%, #fef3c7 100%);
+      background: linear-gradient(135deg, #ffedd5 0%, #fef3c7 50%, #e0f2fe 100%);
       min-height: 100vh;
       color: #1e293b;
       touch-action: manipulation;
@@ -35,9 +35,9 @@
 
     /* 選中發光效果 */
     .card-selected-word {
-      border-color: #4f46e5 !important;
-      background-color: #eef2ff !important;
-      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.28), 0 10px 20px -5px rgba(79, 70, 229, 0.25);
+      border-color: #0284c7 !important;
+      background-color: #e0f2fe !important;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.28), 0 10px 20px -5px rgba(2, 132, 199, 0.25);
       transform: scale(1.02);
     }
     .card-selected-def {
@@ -99,23 +99,23 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-200 selection:text-indigo-950 pb-16">
+<body class="antialiased selection:bg-sky-200 selection:text-sky-950 pb-16">
 
   <!-- 慶祝彩帶畫布 -->
   <canvas id="confetti-canvas"></canvas>
 
   <!-- 頂部計分與狀態儀表板 -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-sm border-b-2 border-indigo-300">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-sm border-b-2 border-orange-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
       
       <!-- 標題區塊 -->
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md text-2xl shrink-0">
-          <span class="float-bob">🎵</span>
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-rose-600 text-white flex items-center justify-center shadow-md text-2xl shrink-0">
+          <span class="float-bob">🧧</span>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-sm font-bold">四年級第12課</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-800 text-sm font-bold">三年級第12課</span>
             <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-wide">
               語詞與解釋配對大挑戰
             </h1>
@@ -129,11 +129,11 @@
       <!-- 計分板與音效控制 -->
       <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
         <!-- 進度顯示 -->
-        <div class="bg-indigo-50 border-2 border-indigo-200 px-3.5 py-1.5 rounded-2xl flex items-center gap-2">
+        <div class="bg-sky-50 border-2 border-sky-200 px-3.5 py-1.5 rounded-2xl flex items-center gap-2">
           <span class="text-lg">🧭</span>
           <div class="text-left">
             <div class="text-xs text-slate-500 font-bold">完成進度</div>
-            <div id="progress-text" class="text-lg sm:text-xl font-bold text-indigo-900">0 / 12 題</div>
+            <div id="progress-text" class="text-lg sm:text-xl font-bold text-sky-900">0 / 12 題</div>
           </div>
         </div>
 
@@ -166,7 +166,7 @@
           <span>總複習表</span>
         </button>
         <button id="restart-top-btn" type="button" onclick="startQuiz(isWrongOnlySession)"
-          class="hidden px-3.5 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-base sm:text-lg font-bold shadow-sm flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
+          class="hidden px-3.5 py-2 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-base sm:text-lg font-bold shadow-sm flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
           <span>🔀</span>
           <span>重新洗牌</span>
         </button>
@@ -175,7 +175,7 @@
 
     <!-- 頂部細進度條 -->
     <div class="w-full h-2 bg-slate-100">
-      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 via-violet-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-orange-500 via-rose-500 to-teal-500 transition-all duration-500" style="width: 0%"></div>
     </div>
   </header>
 
@@ -195,9 +195,9 @@
          ========================================== -->
     <section id="intro-review-screen" class="max-w-6xl mx-auto">
       <!-- 複習引導與上方開始測驗橫幅 -->
-      <div class="bg-white/95 backdrop-blur-sm border-2 border-indigo-300 rounded-3xl p-6 sm:p-7 mb-6 flex flex-col lg:flex-row items-center justify-between gap-5 shadow-md">
+      <div class="bg-white/95 backdrop-blur-sm border-2 border-orange-300 rounded-3xl p-6 sm:p-7 mb-6 flex flex-col lg:flex-row items-center justify-between gap-5 shadow-md">
         <div class="flex items-start sm:items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-3xl flex items-center justify-center shrink-0">
+          <div class="w-14 h-14 rounded-2xl bg-orange-100 text-3xl flex items-center justify-center shrink-0">
             📚
           </div>
           <div>
@@ -205,7 +205,7 @@
               出發前先複習：第12課全部 12 個語詞總複習表
             </h2>
             <p class="text-base sm:text-lg text-slate-600 mt-1">
-              請先熟記語詞、解釋與造句（可點擊 <strong class="text-indigo-700">🔊</strong> 聽發音）。選擇測驗模式並開始後，總複習表會自動隱藏喔！
+              請先熟記語詞、解釋與例句（可點擊 <strong class="text-sky-700">🔊</strong> 聽發音）。選擇測驗模式並開始後，總複習表會自動隱藏喔！
             </p>
           </div>
         </div>
@@ -224,7 +224,7 @@
           </div>
 
           <button type="button" onclick="startQuiz(false)"
-            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xl sm:text-2xl font-bold shadow-lg flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer shrink-0">
+            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 hover:from-orange-700 hover:to-rose-700 text-white text-xl sm:text-2xl font-bold shadow-lg flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer shrink-0">
             <span>🚀</span>
             <span>開始測驗</span>
           </button>
@@ -237,18 +237,18 @@
       </div>
 
       <!-- 底部開始測驗按鈕（方便學生瀏覽完所有語詞後直接選擇模式挑戰） -->
-      <div class="bg-white/90 border-2 border-indigo-200 rounded-3xl p-6 text-center shadow-sm">
+      <div class="bg-white/90 border-2 border-orange-200 rounded-3xl p-6 text-center shadow-sm">
         <p class="text-xl font-bold text-slate-800 mb-4">
           12 個語詞都複習完了嗎？選擇喜歡的模式開始挑戰配對吧！
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4">
           <button type="button" onclick="startQuiz(false, 'rounds')"
-            class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white text-xl sm:text-2xl font-bold shadow-lg gap-2.5 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+            class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white text-xl sm:text-2xl font-bold shadow-lg gap-2.5 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
             <span>🧩</span>
             <span>分回合測驗（每回合 4 題）</span>
           </button>
           <button type="button" onclick="startQuiz(false, 'all')"
-            class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xl sm:text-2xl font-bold shadow-lg gap-2.5 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+            class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 hover:from-orange-700 hover:to-rose-700 text-white text-xl sm:text-2xl font-bold shadow-lg gap-2.5 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
             <span>🔥</span>
             <span>一次全部語詞（12 題挑戰）</span>
           </button>
@@ -261,9 +261,9 @@
          ========================================== -->
     <section id="quiz-screen" class="hidden">
       <!-- 關卡回合指示條與模式切換 -->
-      <div class="bg-white/90 backdrop-blur-sm border-2 border-indigo-200 rounded-3xl p-4 sm:p-5 mb-6 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-sm">
+      <div class="bg-white/90 backdrop-blur-sm border-2 border-sky-200 rounded-3xl p-4 sm:p-5 mb-6 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-          <span id="round-badge" class="px-4 py-1.5 rounded-2xl bg-indigo-600 text-white text-lg sm:text-xl font-bold shadow-sm">
+          <span id="round-badge" class="px-4 py-1.5 rounded-2xl bg-sky-600 text-white text-lg sm:text-xl font-bold shadow-sm">
             第 1 / 3 回合
           </span>
           <span id="mode-label" class="text-lg sm:text-xl font-bold text-slate-800">
@@ -286,7 +286,7 @@
 
           <div class="hidden sm:flex items-center gap-1.5 text-base text-slate-600 bg-amber-50 px-3.5 py-1.5 rounded-2xl border border-amber-200">
             <span>💡</span>
-            <span>點 <strong class="text-indigo-700">🔊</strong> 聽發音</span>
+            <span>點 <strong class="text-sky-700">🔊</strong> 聽發音</span>
           </div>
         </div>
       </div>
@@ -295,13 +295,13 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 items-start">
         
         <!-- 左欄：語詞卡片區 (iPad 佔 5 欄、桌機佔 4 欄) -->
-        <div id="words-panel" class="md:col-span-5 lg:col-span-4 bg-white/85 rounded-3xl p-3.5 sm:p-5 border-2 border-indigo-200 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-3.5 pb-2 border-b border-indigo-100">
-            <h2 class="text-lg sm:text-xl lg:text-2xl font-bold text-indigo-950 flex items-center gap-1.5">
+        <div id="words-panel" class="md:col-span-5 lg:col-span-4 bg-white/85 rounded-3xl p-3.5 sm:p-5 border-2 border-sky-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3.5 pb-2 border-b border-sky-100">
+            <h2 class="text-lg sm:text-xl lg:text-2xl font-bold text-sky-950 flex items-center gap-1.5">
               <span>🏷️</span>
               <span>語詞區</span>
             </h2>
-            <span class="text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-xl shrink-0">選一個語詞</span>
+            <span class="text-xs sm:text-sm font-bold text-sky-700 bg-sky-100 px-2.5 py-1 rounded-xl shrink-0">選一個語詞</span>
           </div>
           <div id="words-column" class="flex flex-col gap-3">
             <!-- 動態生成語詞卡 -->
@@ -325,22 +325,22 @@
       </div>
 
       <!-- 測驗開始頁面下方的全部 12 個語詞總複習（可展開檢視） -->
-      <div class="mt-8 bg-white/95 rounded-3xl border-2 border-indigo-200 p-6 shadow-sm">
+      <div class="mt-8 bg-white/95 rounded-3xl border-2 border-sky-200 p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 cursor-pointer" onclick="toggleQuizReview()">
           <div>
-            <h3 class="text-xl sm:text-2xl font-bold text-indigo-950 flex items-center gap-2">
+            <h3 class="text-xl sm:text-2xl font-bold text-sky-950 flex items-center gap-2">
               <span>📚</span>
               <span>第12課全部 12 個語詞總複習表</span>
             </h3>
             <p class="text-base text-slate-600 mt-0.5">
-              挑戰前可以先展開預習語詞、解釋與造句，作答時建議收合起來測試實力喔！
+              挑戰前可以先展開預習語詞、解釋與例句，作答時建議收合起來測試實力喔！
             </p>
           </div>
-          <button id="toggle-quiz-review-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-lg transition cursor-pointer shrink-0">
+          <button id="toggle-quiz-review-btn" type="button" class="px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-lg transition cursor-pointer shrink-0">
             展開檢視 ▼
           </button>
         </div>
-        <div id="quiz-vocab-review-list" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 mt-5 pt-5 border-t border-indigo-100">
+        <div id="quiz-vocab-review-list" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 mt-5 pt-5 border-t border-sky-100">
           <!-- 動態生成全部12個語詞卡 -->
         </div>
       </div>
@@ -373,9 +373,9 @@
             <div class="text-base text-emerald-800 font-bold">一次答對題數</div>
             <div id="final-first-try" class="text-3xl sm:text-4xl font-bold text-emerald-600 mt-1">0 / 12</div>
           </div>
-          <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
-            <div class="text-base text-indigo-800 font-bold">一次答對率</div>
-            <div id="final-accuracy" class="text-3xl sm:text-4xl font-bold text-indigo-600 mt-1">100%</div>
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+            <div class="text-base text-sky-800 font-bold">一次答對率</div>
+            <div id="final-accuracy" class="text-3xl sm:text-4xl font-bold text-sky-600 mt-1">100%</div>
           </div>
           <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
             <div class="text-base text-rose-800 font-bold">需複習錯題數</div>
@@ -386,13 +386,13 @@
         <!-- 操作按鈕群 -->
         <div class="flex flex-wrap items-center justify-center gap-4">
           <button type="button" onclick="startQuiz(false, 'rounds')"
-            class="px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white text-xl sm:text-2xl font-bold shadow-lg flex items-center gap-2.5 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+            class="px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-700 hover:to-cyan-700 text-white text-xl sm:text-2xl font-bold shadow-lg flex items-center gap-2.5 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
             <span>🧩</span>
             <span>分回合重新測驗</span>
           </button>
 
           <button type="button" onclick="startQuiz(false, 'all')"
-            class="px-7 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xl sm:text-2xl font-bold shadow-lg flex items-center gap-2.5 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+            class="px-7 py-4 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xl sm:text-2xl font-bold shadow-lg flex items-center gap-2.5 transition transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
             <span>🔥</span>
             <span>一次全部語詞挑戰</span>
           </button>
@@ -417,17 +417,17 @@
       </div>
 
       <!-- 全部 12 個語詞總複習（可展開檢視） -->
-      <div class="bg-white/95 rounded-3xl border-2 border-indigo-200 p-6 shadow-sm">
+      <div class="bg-white/95 rounded-3xl border-2 border-sky-200 p-6 shadow-sm">
         <div class="flex items-center justify-between cursor-pointer" onclick="toggleAllReview()">
-          <h3 class="text-2xl font-bold text-indigo-950 flex items-center gap-2">
+          <h3 class="text-2xl font-bold text-sky-950 flex items-center gap-2">
             <span>📚</span>
             <span>第12課全部 12 個語詞總複習表</span>
           </h3>
-          <button id="toggle-all-btn" type="button" class="px-4 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-lg transition cursor-pointer">
+          <button id="toggle-all-btn" type="button" class="px-4 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-lg transition cursor-pointer">
             展開檢視 ▼
           </button>
         </div>
-        <div id="all-vocab-review-list" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 mt-5 pt-5 border-t border-indigo-100">
+        <div id="all-vocab-review-list" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 mt-5 pt-5 border-t border-sky-100">
           <!-- 動態生成全部12個語詞卡 -->
         </div>
       </div>
@@ -438,80 +438,80 @@
 
   <script>
     // ==========================================
-    // 1. G4A12 完整 12 個語詞資料庫
+    // 1. G3A12 完整 12 個語詞資料庫
     // ==========================================
     const allVocabData = [
       {
         id: 1,
-        word: "寧靜",
-        definition: "安靜、平和。",
-        sentence: "走在寧靜的街道上，晚風徐徐吹來，舒服極了。"
+        word: "團圓",
+        definition: "親屬團聚。",
+        sentence: "除夕時，家人會回家團圓，一起吃年夜飯，並且守歲到天亮。"
       },
       {
         id: 2,
-        word: "翻譯",
-        definition: "將某種語言文字用另外一種語言文字表達。",
-        sentence: "姐姐找到一份有關翻譯的工作。"
+        word: "剩下",
+        definition: "剩餘、殘留。",
+        sentence: "放學後，同學都走光了，只剩下他一個人在教室裡。"
       },
       {
         id: 3,
-        word: "嘴脣",
-        definition: "脣。",
-        sentence: "弟弟剛吃完蛋糕，嘴脣還沾著不少奶油呢！"
+        word: "默默",
+        definition: "沉靜不說話。",
+        sentence: "她默默坐在一旁，整個下午都沒說話。"
       },
       {
         id: 4,
-        word: "傳達",
-        definition: "轉達，將一方的意思轉告給另一方。",
-        sentence: "除言語之外，手語也可以傳達內心的意思。"
+        word: "樓",
+        definition: "樓房的一層。",
+        sentence: "他家就住在超市的樓上，購物十分方便。"
       },
       {
         id: 5,
-        word: "愉悅",
-        definition: "快樂、喜悅。",
-        sentence: "他親切的服務態度，令顧客感到愉悅。"
+        word: "視訊",
+        definition: "此指人們透過即時的語音和動態畫面，不必聚在同一處就可以看到對方並交談。",
+        sentence: "現代智慧型大樓使用社區共同天線，既可接收外來視訊，也可播放內設頻道的節目。"
       },
       {
         id: 6,
-        word: "章魚",
-        definition: "動物名。外觀像球狀，有八腕，體內有墨囊，是常見的可食用軟體動物。",
-        sentence: "弟弟在圖畫紙上畫了一隻可愛的章魚。"
+        word: "叔叔",
+        definition: "稱父親的弟弟或泛稱與父親同輩，年紀較小的男子。",
+        sentence: "爸爸與叔叔年齡相近，從小感情就很好。"
       },
       {
         id: 7,
-        word: "一齊",
-        definition: "一同、同時。",
-        sentence: "他與好友約好一齊出遊。"
+        word: "鏡頭",
+        definition: "攝影機或放映機上，由透鏡組成的光學裝置。",
+        sentence: "攝影師在拍團體照前，要求大家將目光看向鏡頭。"
       },
       {
         id: 8,
-        word: "載歌載舞",
-        definition: "邊唱歌，邊跳舞。",
-        sentence: "今晚的晚會節目非常精彩，表演者載歌載舞，觀眾掌聲不斷。"
+        word: "逗",
+        definition: "招惹、引弄。",
+        sentence: "隨意逗弄路邊的小狗，是很危險的行為。"
       },
       {
         id: 9,
-        word: "嘉賓",
-        definition: "尊稱客人或來賓。",
-        sentence: "蒞臨這場盛會的嘉賓有很多是政、商界的名人。"
+        word: "娃",
+        definition: "小孩。",
+        sentence: "阿姨上星期生了一個白白胖胖的娃。"
       },
       {
         id: 10,
-        word: "舉辦",
-        definition: "推動、興辦。",
-        sentence: "本校在這學期一共舉辦了三次教學觀摩會。"
+        word: "壓歲錢",
+        definition: "農曆除夕時，長輩給晚輩的錢。有為對方求福求壽的意思。",
+        sentence: "他將每一年收到的壓歲錢存起來，數目十分可觀。"
       },
       {
         id: 11,
-        word: "優美",
-        definition: "良好、美妙。",
-        sentence: "此地山明水秀，風景優美，值得一遊。"
+        word: "透過",
+        definition: "經由、通過。",
+        sentence: "透過職業介紹所，她找到一份合適的工作。"
       },
       {
         id: 12,
-        word: "天籟",
-        definition: "自然的聲音，指不藉任何人為所產生的聲音。",
-        sentence: "夏夜裡，鄉村的蛙鳴蟲叫是最美的天籟。"
+        word: "握",
+        definition: "用手拿著或抓緊。",
+        sentence: "他和在場的客人逐一握手寒暄。"
       }
     ];
 
@@ -558,7 +558,7 @@
       } else if (mode === 'def') {
         speakWord(`${item.word}。${item.definition}`);
       } else {
-        const sentencePart = item.sentence ? `。造句：${item.sentence}` : '';
+        const sentencePart = item.sentence ? `。例句：${item.sentence}` : '';
         speakWord(`${item.word}。解釋：${item.definition}${sentencePart}`);
       }
     }
@@ -587,7 +587,7 @@
           osc.start(now);
           osc.stop(now + 0.09);
         } else if (type === 'correct') {
-          const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+          const notes = [523.25, 659.25, 783.99];
           notes.forEach((freq, idx) => {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
@@ -649,13 +649,13 @@
 
     let score = 0;
     let combo = 0;
-    let mistakeRecords = {};    // 紀錄每題錯誤資訊: { [wordId]: { item, wrongGuesses: Set<string>, errorCount: number } }
+    let mistakeRecords = {};
     let feedbackTimer = null;
 
     // 設定測驗模式並同步更新按鈕外觀
     function setQuizMode(mode) {
       quizMode = mode;
-      const activeCls = 'bg-indigo-600 text-white shadow-sm';
+      const activeCls = 'bg-orange-600 text-white shadow-sm';
       const inactiveCls = 'text-slate-700 hover:text-slate-900 hover:bg-white/60';
 
       const btnPairs = [
@@ -689,7 +689,7 @@
       return arr;
     }
 
-    // 依目前測驗模式建立題組（'all' 為一次全部語詞；'rounds' 為每回合 3~5 題均衡分配，12 題分為 4+4+4）
+    // 依目前測驗模式建立題組
     function buildRounds(items) {
       const shuffled = shuffleArray(items);
       if (quizMode === 'all') {
@@ -756,23 +756,23 @@
       list.innerHTML = '';
       allVocabData.forEach(item => {
         const card = document.createElement('div');
-        card.className = 'rounded-2xl bg-white/95 border-2 border-indigo-200 hover:border-indigo-400 p-5 shadow-sm transition';
+        card.className = 'rounded-2xl bg-white/95 border-2 border-orange-200 hover:border-orange-400 p-5 shadow-sm transition';
         const sentenceHtml = item.sentence
           ? `<div class="text-base sm:text-lg text-amber-950 bg-amber-50/90 px-3.5 py-2 rounded-xl border border-amber-200 mt-3">
-              <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-600 text-white text-xs font-bold mr-1.5">造句</span>
+              <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-600 text-white text-xs font-bold mr-1.5">例句</span>
               ${item.sentence.replaceAll(item.word, `<strong class="text-rose-600 underline decoration-amber-400 decoration-2 underline-offset-4">${item.word}</strong>`)}
             </div>`
           : '';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-100">
             <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+              <span class="w-9 h-9 rounded-xl bg-orange-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
                 ${item.id}
               </span>
               <span class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-wider">${item.word}</span>
             </div>
             <button type="button" onclick="speakVocabById(${item.id}, 'full', event)"
-              class="px-3 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-base font-bold flex items-center gap-1 transition cursor-pointer shrink-0">
+              class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-base font-bold flex items-center gap-1 transition cursor-pointer shrink-0">
               <span>🔊</span>
               <span>朗讀</span>
             </button>
@@ -787,7 +787,7 @@
       });
     }
 
-    // 切換至「總複習表」畫面（並重置測驗進度，避免作答中途偷看）
+    // 切換至「總複習表」畫面
     function showIntroReview() {
       activePool = [...allVocabData];
       totalMatchedCount = 0;
@@ -832,7 +832,6 @@
       selectedDefId = null;
       isChecking = false;
 
-      // 隱藏總複習表與成績畫面，進入測驗畫面
       document.getElementById('intro-review-screen').classList.add('hidden');
       document.getElementById('quiz-screen').classList.remove('hidden');
       document.getElementById('result-screen').classList.add('hidden');
@@ -878,7 +877,6 @@
           ? `全盤挑戰（共 ${roundItems.length} 題）`
           : `第 ${currentRoundIndex + 1} / ${rounds.length} 回合`;
 
-      // 左右兩欄各自獨立隨機洗牌！
       const shuffledWords = shuffleArray(roundItems);
       const shuffledDefs = shuffleArray(roundItems);
 
@@ -890,10 +888,10 @@
 
       // 一次全部語詞模式下，調整左欄版面讓 iPad 與桌機皆能固定於左側並流暢捲動對照
       if (quizMode === 'all' && roundItems.length > 6) {
-        wordsPanel.className = 'md:col-span-5 lg:col-span-4 md:sticky md:top-24 bg-white/85 rounded-3xl p-3.5 sm:p-5 border-2 border-indigo-200 shadow-sm';
+        wordsPanel.className = 'md:col-span-5 lg:col-span-4 md:sticky md:top-24 bg-white/85 rounded-3xl p-3.5 sm:p-5 border-2 border-sky-200 shadow-sm';
         wordsCol.className = 'flex flex-col gap-2.5 md:max-h-[calc(100vh-13rem)] md:overflow-y-auto md:pr-1';
       } else {
-        wordsPanel.className = 'md:col-span-5 lg:col-span-4 bg-white/85 rounded-3xl p-3.5 sm:p-5 border-2 border-indigo-200 shadow-sm';
+        wordsPanel.className = 'md:col-span-5 lg:col-span-4 bg-white/85 rounded-3xl p-3.5 sm:p-5 border-2 border-sky-200 shadow-sm';
         wordsCol.className = 'flex flex-col gap-3';
       }
 
@@ -905,10 +903,10 @@
         btn.id = `word-card-${item.id}`;
         btn.dataset.id = item.id;
         btn.onclick = () => handleSelectWord(item.id);
-        btn.className = `match-card cursor-pointer rounded-2xl bg-white border-2 border-slate-200 hover:border-indigo-400 ${isCompact ? 'p-2.5 sm:p-3' : 'p-3 sm:p-4'} flex items-center justify-between gap-2 shadow-sm`;
+        btn.className = `match-card cursor-pointer rounded-2xl bg-white border-2 border-slate-200 hover:border-sky-400 ${isCompact ? 'p-2.5 sm:p-3' : 'p-3 sm:p-4'} flex items-center justify-between gap-2 shadow-sm`;
         btn.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
-            <span class="${isCompact ? 'w-7 h-7 sm:w-8 sm:h-8 text-sm sm:text-base' : 'w-8 h-8 sm:w-9 sm:h-9 text-base sm:text-lg'} rounded-xl bg-indigo-100 text-indigo-800 font-bold flex items-center justify-center shrink-0">
+            <span class="${isCompact ? 'w-7 h-7 sm:w-8 sm:h-8 text-sm sm:text-base' : 'w-8 h-8 sm:w-9 sm:h-9 text-base sm:text-lg'} rounded-xl bg-sky-100 text-sky-800 font-bold flex items-center justify-center shrink-0">
               詞
             </span>
             <span class="${isCompact ? 'text-lg sm:text-xl lg:text-2xl' : 'text-xl sm:text-2xl lg:text-3xl'} font-bold text-slate-900 tracking-wide">
@@ -920,7 +918,7 @@
               已配對 ✓
             </span>
             <button type="button" onclick="speakVocabById(${item.id}, 'word', event)" title="聽語詞發音"
-              class="${isCompact ? 'w-8 h-8 sm:w-9 sm:h-9 text-base sm:text-lg' : 'w-9 h-9 sm:w-10 sm:h-10 text-lg sm:text-xl'} rounded-xl bg-indigo-50 hover:bg-indigo-200 text-indigo-700 flex items-center justify-center transition shrink-0">
+              class="${isCompact ? 'w-8 h-8 sm:w-9 sm:h-9 text-base sm:text-lg' : 'w-9 h-9 sm:w-10 sm:h-10 text-lg sm:text-xl'} rounded-xl bg-sky-50 hover:bg-sky-200 text-sky-700 flex items-center justify-center transition shrink-0">
               🔊
             </button>
           </div>
@@ -928,7 +926,7 @@
         wordsCol.appendChild(btn);
       });
 
-      // 建立右欄解釋卡片（支援 A~Z 編號，確保 12 題同時出現時各有獨立代號）
+      // 建立右欄解釋卡片
       shuffledDefs.forEach((item, index) => {
         const label = index < 26 ? String.fromCharCode(65 + index) : `${index + 1}`;
         const btn = document.createElement('div');
@@ -958,7 +956,6 @@
       if (isChecking || matchedInRound.has(id)) return;
       playTone('select');
 
-      // 取消先前的語詞選取樣式
       if (selectedWordId !== null) {
         const prev = document.getElementById(`word-card-${selectedWordId}`);
         if (prev) prev.classList.remove('card-selected-word');
@@ -1011,13 +1008,11 @@
       const chosenDefItem = activePool.find(v => v.id === selectedDefId);
 
       if (selectedWordId === selectedDefId) {
-        // ✅ 配對正確！
         playTone('correct');
         matchedInRound.add(selectedWordId);
         totalMatchedCount++;
         combo++;
 
-        // 計分：無錯誤記錄者得滿分 100 + 連擊加分；曾答錯後修正者得 60 分
         const hadMistake = Boolean(mistakeRecords[selectedWordId]);
         const basePoints = hadMistake ? 60 : 100;
         const comboBonus = combo >= 2 ? (combo - 1) * 15 : 0;
@@ -1040,7 +1035,6 @@
         isChecking = false;
         updateScoreBoard();
 
-        // 檢查本回合是否全部配對完成
         if (matchedInRound.size === rounds[currentRoundIndex].length) {
           setTimeout(() => {
             if (currentRoundIndex < rounds.length - 1) {
@@ -1054,7 +1048,6 @@
         }
 
       } else {
-        // ❌ 配對錯誤！記錄錯題與誤選內容
         playTone('wrong');
         combo = 0;
         updateScoreBoard();
@@ -1157,7 +1150,7 @@
                 <span>錯誤題目重點整理（共 ${mistakeList.length} 題）</span>
               </h3>
               <p class="text-lg text-rose-800 mt-1">
-                對照「你曾誤選的解釋」與「正確解釋」，搭配造句更容易記住喔！
+                對照「你曾誤選的解釋」與「正確解釋」，搭配例句更容易記住喔！
               </p>
             </div>
           </div>
@@ -1173,7 +1166,7 @@
         const sentenceHtml = item.sentence
           ? `<div class="rounded-2xl bg-amber-50/90 border border-amber-200 p-3.5 mt-4">
               <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-600 text-white text-sm font-bold mr-2">
-                ✏️ 課文造句
+                ✏️ 課文例句
               </span>
               <span class="text-lg sm:text-xl text-slate-800">
                 ${item.sentence.replaceAll(item.word, `<strong class="text-rose-600 underline decoration-amber-400 decoration-2 underline-offset-4">${item.word}</strong>`)}
@@ -1191,7 +1184,7 @@
               </span>
               <span class="text-3xl font-bold text-slate-900">${item.word}</span>
               <button type="button" onclick="speakVocabById(${item.id}, 'full', event)"
-                class="px-3.5 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-base font-bold flex items-center gap-1 transition cursor-pointer">
+                class="px-3.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-base font-bold flex items-center gap-1 transition cursor-pointer">
                 <span>🔊</span>
                 <span>聽完整朗讀</span>
               </button>
@@ -1231,7 +1224,7 @@
       });
     }
 
-    // 渲染全部 12 個語詞總複習表（同步更新測驗頁與結果頁）
+    // 渲染全部 12 個語詞總複習表
     function renderVocabReviewInto(containerId) {
       const list = document.getElementById(containerId);
       if (!list) return;
@@ -1241,14 +1234,14 @@
         div.className = 'rounded-2xl bg-slate-50 border border-slate-200 p-4';
         const sentenceHtml = item.sentence
           ? `<p class="text-base text-amber-900 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200 mt-2">
-              造句：${item.sentence}
+              例句：${item.sentence}
             </p>`
           : '';
         div.innerHTML = `
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-2xl font-bold text-indigo-900">${item.id}. ${item.word}</span>
+            <span class="text-2xl font-bold text-sky-900">${item.id}. ${item.word}</span>
             <button type="button" onclick="speakVocabById(${item.id}, 'def', event)"
-              class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-sm font-bold cursor-pointer">
+              class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 text-sm font-bold cursor-pointer">
               🔊 朗讀
             </button>
           </div>
@@ -1301,7 +1294,7 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const colors = ['#4f46e5', '#7c3aed', '#10b981', '#f59e0b', '#e11d48'];
+      const colors = ['#ea580c', '#e11d48', '#10b981', '#0284c7', '#f59e0b'];
       const particles = Array.from({ length: 90 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height - canvas.height,
@@ -1348,7 +1341,6 @@
         showFeedback(soundEnabled ? '已開啟遊戲音效' : '已靜音遊戲音效', soundEnabled ? '🔊' : '🔇');
       });
 
-      // 預設先顯示總複習表，等待學生點擊「開始測驗」
       setQuizMode('rounds');
       renderIntroReviewList();
       renderAllVocabReview();
